@@ -1,0 +1,63 @@
+---
+interface Props {
+  value: string;
+  label: string;
+  id: string;
+  hint?: string;
+}
+const { value, label, id, hint } = Astro.props;
+---
+
+<div class="copy-field" data-copy-field>
+  <label class="field-label" for={id}>{label}</label>
+  <div class="copy-field__row">
+    <input id={id} class="field copy-field__input" type="text" value={value} readonly spellcheck="false" />
+    <button class="btn btn--outline btn--small copy-field__btn" type="button" data-copy-button data-copy-value={value}>
+      Copy
+    </button>
+  </div>
+  {hint && <p class="copy-field__hint">{hint}</p>}
+  <p class="visually-hidden" role="status" aria-live="polite" data-copy-status></p>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-copy-field]').forEach((field) => {
+    const button = field.querySelector<HTMLButtonElement>('[data-copy-button]');
+    const status = field.querySelector<HTMLElement>('[data-copy-status]');
+    if (!button) return;
+    let timer: number | undefined;
+    const announce = (message: string) => {
+      if (status) status.textContent = message;
+    };
+    button.addEventListener('click', async () => {
+      const value = button.dataset.copyValue || '';
+      let copied = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(value);
+          copied = true;
+        }
+      } catch {
+        copied = false;
+      }
+      if (!copied) {
+        const input = field.querySelector<HTMLInputElement>('.copy-field__input');
+        if (input) {
+          input.focus();
+          input.select();
+          try {
+            copied = document.execCommand('copy');
+          } catch {
+            copied = false;
+          }
+        }
+      }
+      button.textContent = copied ? 'Copied' : 'Select';
+      announce(copied ? `${value} copied to clipboard.` : 'Could not copy automatically. The address is selected for manual copying.');
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        button.textContent = 'Copy';
+      }, 2200);
+    });
+  });
+</script>

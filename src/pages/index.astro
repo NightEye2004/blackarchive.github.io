@@ -1,0 +1,1625 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import OrnamentRule from '@/components/OrnamentRule.astro';
+import CopyField from '@/components/CopyField.astro';
+import { currentKingdoms, kingdomStyle } from '@/lib/kingdoms';
+import { formatDate } from '@/lib/content';
+import announcements from '@/content/site/announcements.json';
+import voting from '@/content/site/voting.json';
+import { site } from '@/lib/site';
+import { url, absoluteUrl } from '@/lib/url';
+
+const latest = [...announcements].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4);
+const realmCount = currentKingdoms.length;
+const voteCount = voting.links.length;
+
+const features = [
+  {
+    numeral: 'I',
+    title: 'A living political world',
+    body: 'Claim land in the overworld, raise a nexus, turrets, and structures, and take your disputes to the battlefield through invasions. Peace treaties can end a war with reparations, vassalage, or land terms. Every kingdom also trains a champion to fight on its behalf.',
+    note: 'KingdomsX configuration, claims, invasions and peace treaty files',
+  },
+  {
+    numeral: 'II',
+    title: 'Open lore and evolving chapters',
+    body: 'The story of Sepherune is told in Acts. The rise of the four kingdoms after the First Requiem, the fall of Hushpierre, and the quiet spread of the Descendants are all recorded in the open. Players shape what the Archive remembers next.',
+    note: 'Act I and Act II narratives in the official Discord',
+  },
+  {
+    numeral: 'III',
+    title: 'A deeper arsenal',
+    body: 'Progress through AuraSkills and EcoSkills, forge MMOItems gear, and build around 202 custom enchantments. Twenty-two crates and a 31-day daily reward cycle feed the economy with money, Vote Keys, Crownfall Keys, Conqueror Keys, and more.',
+    note: 'AdvancedEnchantments, ExcellentCrates, AuraSkills and EcoSkills server files',
+  },
+  {
+    numeral: 'IV',
+    title: 'A calendar that gathers the realm',
+    body: 'Hosted activities include King of the Hill, vote-driven Piñata Parties, Ghast Wars, seasonal build competitions, and concerts in a dedicated arena. Proximity voice chat adds another layer of company, in character or out.',
+    note: 'AxKoth, PinataParty, events worlds, Simple Voice Chat server files',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'BlackArchive',
+    alternateName: 'BlackArchive Fantasy Roleplay',
+    url: absoluteUrl('/'),
+    description: 'The community archive of BlackArchive, a Minecraft 1.21.11 fantasy roleplay server.',
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: { '@type': 'EntryPoint', urlTemplate: `${absoluteUrl('/wiki/')}?q={search_term_string}#index` },
+      'query-input': 'required name=search_term_string',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'BlackArchive',
+    url: absoluteUrl('/'),
+    logo: absoluteUrl('/images/brand/blackarchive-logo.png'),
+    sameAs: [site.links.discord, site.links.tiktok],
+  },
+];
+---
+
+<BaseLayout
+  title="BlackArchive | Fantasy Roleplay"
+  description="Enter BlackArchive, a Minecraft 1.21.11 fantasy roleplay realm of kingdoms, open lore, custom cosmetics, and evolving stories. Java and Bedrock welcome."
+  jsonLd={jsonLd}
+>
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__stars" aria-hidden="true"></div>
+    <div class="shell shell--wide hero__grid">
+      <div class="hero__copy">
+        <p class="hero__kicker">
+          <span class="hero__kicker-mark" aria-hidden="true">✦</span>
+          A Minecraft fantasy roleplay realm
+        </p>
+        <h1 id="hero-title" class="hero__title">
+          <span class="hero__title-main">BLACK<span class="hero__title-accent">ARCHIVE</span></span>
+          <span class="hero__title-sub">Every choice leaves a mark.</span>
+        </h1>
+        <p class="hero__lede">
+          The Archive stirs. Seals begin to weaken. Beyond the silence, a forgotten world prepares to awaken once more.
+          Step into Sepherune, choose a crown, and write a story the realm will remember.
+        </p>
+
+        <div class="btn-row hero__actions">
+          <a class="btn btn--gold" href="#join">Join the Realm</a>
+          <a class="btn btn--outline" href={url('/kingdoms/')}>Explore the Kingdoms</a>
+        </div>
+
+        <dl class="hero__facts">
+          <div>
+            <dt>Server address</dt>
+            <dd>{site.server.javaIp}</dd>
+          </div>
+          <div>
+            <dt>Version</dt>
+            <dd>Minecraft {site.server.version}</dd>
+          </div>
+          <div>
+            <dt>Editions</dt>
+            <dd>{site.server.edition}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <figure class="hero__plate">
+        <div class="hero__halo" aria-hidden="true"></div>
+        <div class="hero__arch">
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${url('/images/art/lilaac-720.webp')} 720w, ${url('/images/art/lilaac-1080.webp')} 1080w`}
+              sizes="(max-width: 920px) 68vw, 26vw"
+            />
+            <img
+              src={url('/images/art/lilaac-1080.webp')}
+              alt="Lilaac, a crowned figure in a white gown among red roses and golden clouds, from BlackArchive's in-game map-wall artwork"
+              width="1080"
+              height="1920"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </picture>
+        </div>
+        <figcaption>
+          <span>Plate I</span>
+          <span class="hero__caption-text"><em>Lilaac</em>, original artwork from the BlackArchive map wall</span>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="hero__scroll" aria-hidden="true">
+      <span></span>
+    </div>
+  </section>
+
+  <!-- Prologue -->
+  <section class="section prologue" aria-labelledby="prologue-title">
+    <div class="shell shell--wide">
+      <div class="prologue__grid">
+        <div class="prologue__lead">
+          <p class="eyebrow">Prologue</p>
+          <h2 id="prologue-title">A realm written by those who step into the unknown.</h2>
+        </div>
+        <div class="prologue__body">
+          <p class="has-dropcap">
+            BlackArchive is a fantasy roleplay server built on immersion, open lore, and discovery. It is a world
+            shaped by hidden knowledge, rising forces, and the stories of those who choose to uncover what lies
+            beneath. Every secret found brings you closer to the truth. Every path you take shapes your legacy.
+          </p>
+          <p>
+            The continent is Sepherune, and at its heart stands the Black Archive: a tower of obsidian stone veined
+            with silver, sealed after a catastrophe known as the First Requiem. Around its wounded heart, kingdoms
+            rose, fell, and rose again. Their crowns, rivalries, and quiet fears are the living record of the realm.
+          </p>
+        </div>
+        <aside class="prologue__aside" aria-label="Realm facts">
+          <p class="prologue__aside-title">The realm at a glance</p>
+          <dl class="meta-list">
+            <div>
+              <dt>World</dt>
+              <dd>Sepherune</dd>
+            </div>
+            <div>
+              <dt>Founded</dt>
+              <dd>Discord opened {site.founded.discord}; Minecraft launched {site.founded.minecraft}</dd>
+            </div>
+            <div>
+              <dt>Play style</dt>
+              <dd>Fantasy roleplay, kingdoms, open lore, survival</dd>
+            </div>
+            <div>
+              <dt>Community</dt>
+              <dd>International, creator-friendly, Java and Bedrock</dd>
+            </div>
+          </dl>
+          <p class="prologue__motto">“{site.motto}”</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature ledger -->
+  <section class="section section--ink-deep ledger" aria-labelledby="ledger-title">
+    <div class="shell shell--wide">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">What waits beyond the gate</p>
+          <h2 id="ledger-title">Within the Archive</h2>
+        </div>
+        <div class="section-head__aside">
+          <p>
+            Not a list of every plugin on the server, but the systems a player actually meets: politics with
+            consequences, a story that moves, and a world built for both rivalry and company.
+          </p>
+        </div>
+      </div>
+
+      <div class="feature-ledger">
+        {features.map((feature, index) => (
+          <article class="feature-row" data-reveal style={`--reveal-delay:${index * 60}ms`}>
+            <div class="feature-row__num" aria-hidden="true">{feature.numeral}</div>
+            <div class="feature-row__title">
+              <h3>{feature.title}</h3>
+            </div>
+            <div class="feature-row__body">
+              <p>{feature.body}</p>
+              <p class="feature-row__note">{feature.note}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="ledger__foot">
+        <a class="text-link" href={url('/wiki/?category=gameplay-systems#index')}>Study the systems in the wiki</a>
+        <a class="text-link" href={url('/cosmetics/')}>Browse the cosmetics catalogue</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured kingdoms -->
+  <section class="section realms-showcase" aria-labelledby="realms-showcase-title">
+    <div class="shell shell--wide">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Featured kingdoms</p>
+          <h2 id="realms-showcase-title">Four crowns hold the continent</h2>
+        </div>
+        <div class="section-head__aside">
+          <p>
+            Each realm keeps its own banner, its own answer to the broken world, and its own seat in the chronicle.
+            Choose where your loyalty lies, or read them all before you decide.
+          </p>
+        </div>
+      </div>
+
+      <div class="banner-gallery">
+        {currentKingdoms.map((kingdom) => (
+          <a
+            class="banner-card"
+            href={url(`/kingdoms/${kingdom.slug}/`)}
+            style={kingdomStyle(kingdom)}
+            data-reveal
+          >
+            <div class="banner-card__glow" aria-hidden="true"></div>
+            <div class="banner-card__art">
+              <img
+                src={url(kingdom.heraldry.bannerImage || '')}
+                alt=""
+                width={kingdom.slug === 'arcania' ? 293 : kingdom.slug === 'sylpharis' ? 277 : kingdom.slug === 'frosthearth' ? 188 : 253}
+                height="624"
+                loading="lazy"
+              />
+            </div>
+            <div class="banner-card__copy">
+              <p class="banner-card__realm">{kingdom.realm}</p>
+              <h3>{kingdom.shortName}</h3>
+              <p class="banner-card__motto">{kingdom.motto ? `“${kingdom.motto}”` : 'Strength, resilience, and the black wolf.'}</p>
+              <span class="banner-card__link">Open the chronicle<span class="visually-hidden"> of {kingdom.name}</span></span>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <div class="realms-showcase__foot">
+        <p>{realmCount} current realms, plus the fallen records of Hushpierre and ancient Alcnaria.</p>
+        <a class="btn btn--outline btn--small" href={url('/kingdoms/')}>Enter the kingdom archive</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest news -->
+  <section class="section section--parchment chronicle-home" aria-labelledby="chronicle-title">
+    <div class="shell shell--wide">
+      <div class="chronicle-home__grid">
+        <div class="chronicle-home__intro">
+          <p class="eyebrow">The Chronicle</p>
+          <h2 id="chronicle-title">Latest from the realm</h2>
+          <p>
+            Changelogs, store notices, maintenance, milestones, and events, copied from BlackArchive's official
+            Discord with their dates and original links.
+          </p>
+          <a class="btn btn--charter" href={url('/news/')}>Read the full Chronicle</a>
+        </div>
+
+        <ol class="news-list">
+          {latest.map((item) => (
+            <li class="news-item">
+              <div class="news-item__meta">
+                <time datetime={item.date}>{formatDate(item.date)}</time>
+                <span>{item.category}</span>
+              </div>
+              <h3>
+                <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">{item.title}</a>
+              </h3>
+              <p>{item.summary}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Voting and community -->
+  <section class="section community-plate" aria-labelledby="community-title">
+    <div class="shell shell--wide">
+      <div class="community-broadside charter">
+        <div class="community-broadside__vote">
+          <p class="eyebrow">The Commonwealth Roll</p>
+          <h2 id="community-title">Lend the Archive your voice.</h2>
+          <p class="community-broadside__lede">
+            Voting lifts BlackArchive in the server lists and pays back into the realm. There are {voteCount} official
+            vote sites, each open once every 24 hours.
+          </p>
+          <ul class="reward-inline">
+            <li>$500 in-game money</li>
+            <li>+5 kingdom resource points</li>
+            <li>1 Vote Key</li>
+            <li>Piñata Party entry</li>
+            <li>Top 3 voters: shop vouchers</li>
+          </ul>
+          <div class="btn-row" style="margin-top: 1.4rem;">
+            <a class="btn btn--ink" href={url('/voting/')}>Open the voting roll</a>
+          </div>
+        </div>
+
+        <div class="community-broadside__join">
+          <div class="seal" aria-hidden="true">
+            <span class="seal__inner">BA</span>
+          </div>
+          <p class="eyebrow">The community</p>
+          <h3>More than a server. A living archive.</h3>
+          <p>
+            The Discord is the social heart of BlackArchive: announcements, lore, events, support, music, voice
+            hangouts, and a place for builders, artists, and creators to share their work.
+          </p>
+          <ul class="community-points">
+            <li>Safe, supportive, SFW and non-toxic atmosphere</li>
+            <li>Events, giveaways, and a platform for creators</li>
+            <li>Official announcements, lore, and voting reminders</li>
+          </ul>
+          <div class="btn-row" style="margin-top: 1.4rem;">
+            <a class="btn btn--gold" href={site.links.discord} target="_blank" rel="noopener noreferrer">Join the Discord</a>
+            <a class="btn btn--outline" href={site.links.tiktok} target="_blank" rel="noopener noreferrer">Follow on TikTok</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Join -->
+  <section class="section join-section" id="join" aria-labelledby="join-title">
+    <div class="shell shell--wide">
+      <div class="join-grid">
+        <div class="join-copy">
+          <p class="eyebrow">Enter the realm</p>
+          <h2 id="join-title">Your first step into Sepherune</h2>
+          <p class="lede">
+            Java and Bedrock players share the same world. Add the server, register or log in, then choose your
+            kingdom and begin.
+          </p>
+
+          <ol class="join-steps">
+            <li>
+              <span class="join-steps__num" aria-hidden="true">1</span>
+              <div>
+                <h3>Add BlackArchive</h3>
+                <p>Use the Java address or the Bedrock address with port 12009. The server runs Minecraft {site.server.version}.</p>
+              </div>
+            </li>
+            <li>
+              <span class="join-steps__num" aria-hidden="true">2</span>
+              <div>
+                <h3>Register or log in</h3>
+                <p>New Java players register with <code>/register</code> and return with <code>/login</code>. Bedrock players join through Geyser and Floodgate.</p>
+              </div>
+            </li>
+            <li>
+              <span class="join-steps__num" aria-hidden="true">3</span>
+              <div>
+                <h3>Choose a kingdom and read the rules</h3>
+                <p>Use <code>/kingdoms</code> to view the realm picker, and read the rules before you start writing your story.</p>
+              </div>
+            </li>
+          </ol>
+
+          <p class="join-note">
+            Before your first step, read the <a href={url('/rules/')}>rules and conduct</a> or browse the
+            <a href={url('/wiki/getting-started/')}>getting started guide</a>.
+          </p>
+        </div>
+
+        <div class="join-card charter">
+          <p class="eyebrow">Server addresses</p>
+          <h3>Copy and connect</h3>
+          <div class="join-fields">
+            <CopyField
+              id="join-java-ip"
+              label="Java Edition"
+              value={site.server.javaIp}
+              hint={`Alternate Java address: ${site.server.alternateIp}`}
+            />
+            <CopyField
+              id="join-bedrock-ip"
+              label="Bedrock Edition"
+              value={site.server.bedrockIp}
+              hint={`Port: ${site.server.bedrockPort} · Alternate Bedrock address: ${site.server.bedrockAlternateIp}`}
+            />
+          </div>
+          <OrnamentRule style="margin-block: 1.3rem 1.1rem; color: #8a6227;" />
+          <div class="join-card__meta">
+            <div>
+              <span>Version</span>
+              <strong>Minecraft {site.server.version}</strong>
+            </div>
+            <div>
+              <span>Editions</span>
+              <strong>{site.server.edition}</strong>
+            </div>
+          </div>
+          <div class="btn-row" style="margin-top: 1.25rem;">
+            <a class="btn btn--ink" href={site.links.discord} target="_blank" rel="noopener noreferrer">Get help in Discord</a>
+            <a class="btn btn--charter" href={url('/wiki/getting-started/')}>Read the first-hour guide</a>
+          </div>
+          <p class="join-card__fine">
+            Server details match the official BlackArchive Discord information post. Java accounts use AuthMe; Bedrock
+            players connect through Geyser and Floodgate.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* ==========================================================================
+     Hero
+     ========================================================================== */
+
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-block: clamp(3rem, 6vw, 5.75rem) clamp(3.5rem, 6vw, 5.5rem);
+    border-bottom: 1px solid var(--border-dark);
+    background:
+      radial-gradient(ellipse 55% 62% at 76% 42%, rgba(216, 181, 108, 0.14), transparent 68%),
+      radial-gradient(ellipse 45% 55% at 12% 18%, rgba(143, 48, 56, 0.08), transparent 65%),
+      linear-gradient(180deg, var(--ink-950) 0%, var(--ink-900) 75%, #0c1018 100%);
+  }
+
+  .hero__stars {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.45;
+    background-image:
+      radial-gradient(1px 1px at 12% 18%, rgba(244, 236, 220, 0.8), transparent),
+      radial-gradient(1px 1px at 24% 72%, rgba(244, 236, 220, 0.55), transparent),
+      radial-gradient(1.5px 1.5px at 39% 9%, rgba(216, 181, 108, 0.75), transparent),
+      radial-gradient(1px 1px at 57% 84%, rgba(244, 236, 220, 0.5), transparent),
+      radial-gradient(1px 1px at 68% 16%, rgba(244, 236, 220, 0.65), transparent),
+      radial-gradient(1.5px 1.5px at 88% 66%, rgba(216, 181, 108, 0.7), transparent),
+      radial-gradient(1px 1px at 92% 12%, rgba(244, 236, 220, 0.55), transparent);
+    background-repeat: no-repeat;
+  }
+
+  .hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(16rem, 0.72fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+  }
+
+  .hero__copy {
+    position: relative;
+    z-index: 2;
+    min-width: 0;
+  }
+
+  .hero__kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin: 0;
+    color: var(--gilt-300);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .hero__kicker-mark {
+    color: var(--gilt-400);
+    font-size: 0.8rem;
+  }
+
+  .hero__title {
+    margin-top: 1.15rem;
+    font-size: inherit;
+    line-height: 1;
+  }
+
+  .hero__title-main {
+    display: block;
+    color: var(--vellum-50);
+    font-family: var(--font-display);
+    font-size: clamp(2.9rem, 1.5rem + 5.7vw, 6.6rem);
+    font-weight: 700;
+    letter-spacing: 0.045em;
+    line-height: 0.92;
+    text-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+  }
+
+  .hero__title-accent {
+    color: var(--gilt-300);
+  }
+
+  .hero__title-sub {
+    display: block;
+    margin-top: 1rem;
+    color: var(--vellum-200);
+    font-family: var(--font-editorial);
+    font-size: clamp(1.45rem, 1.15rem + 1.25vw, 2.15rem);
+    font-weight: 500;
+    font-style: italic;
+    letter-spacing: 0.01em;
+    line-height: 1.25;
+  }
+
+  .hero__lede {
+    max-width: 39rem;
+    margin-top: 1.35rem;
+    color: var(--vellum-300);
+    font-size: clamp(1rem, 0.95rem + 0.25vw, 1.1rem);
+    line-height: 1.78;
+  }
+
+  .hero__actions {
+    margin-top: 1.9rem;
+  }
+
+  .hero__actions .btn {
+    min-height: 3.15rem;
+    padding-inline: 1.65rem;
+  }
+
+  .hero__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem 2.4rem;
+    margin: 2.25rem 0 0;
+    padding-top: 1.3rem;
+    border-top: 1px solid var(--border-dark);
+  }
+
+  .hero__facts div {
+    display: grid;
+    gap: 0.18rem;
+  }
+
+  .hero__facts dt {
+    color: var(--vellum-500);
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .hero__facts dd {
+    margin: 0;
+    color: var(--vellum-200);
+    font-size: 0.86rem;
+    letter-spacing: 0.02em;
+  }
+
+  .hero__plate {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    margin: 0;
+    justify-self: center;
+  }
+
+  .hero__halo {
+    position: absolute;
+    top: 42%;
+    left: 50%;
+    width: min(32rem, 118%);
+    aspect-ratio: 1;
+    border: 1px solid rgba(216, 181, 108, 0.24);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow:
+      0 0 0 1.6rem rgba(216, 181, 108, 0.045),
+      0 0 0 3.8rem rgba(216, 181, 108, 0.025),
+      inset 0 0 80px rgba(216, 181, 108, 0.08);
+    pointer-events: none;
+  }
+
+  .hero__halo::before,
+  .hero__halo::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -2.5rem;
+    right: -2.5rem;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(216, 181, 108, 0.32), transparent);
+  }
+
+  .hero__halo::after {
+    transform: rotate(90deg);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__halo {
+      animation: halo-breathe 14s var(--ease-soft) infinite alternate;
+    }
+
+    .hero__plate {
+      animation: plate-arrive 1.1s var(--ease-out) both;
+    }
+
+    .hero__copy > * {
+      animation: copy-arrive 0.9s var(--ease-out) both;
+    }
+
+    .hero__copy > *:nth-child(1) { animation-delay: 80ms; }
+    .hero__copy > *:nth-child(2) { animation-delay: 160ms; }
+    .hero__copy > *:nth-child(3) { animation-delay: 260ms; }
+    .hero__copy > *:nth-child(4) { animation-delay: 360ms; }
+    .hero__copy > *:nth-child(5) { animation-delay: 460ms; }
+  }
+
+  @keyframes halo-breathe {
+    from { opacity: 0.75; transform: translate(-50%, -50%) scale(0.98); }
+    to { opacity: 1; transform: translate(-50%, -50%) scale(1.025); }
+  }
+
+  @keyframes plate-arrive {
+    from { opacity: 0; transform: translateY(22px) scale(0.985); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @keyframes copy-arrive {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .hero__arch {
+    position: relative;
+    z-index: 1;
+    width: clamp(16rem, 26vw, 22.5rem);
+    aspect-ratio: 9 / 16;
+    padding: 0.55rem;
+    border: 1px solid var(--gilt-400);
+    border-radius: 11rem 11rem 4px 4px;
+    background: linear-gradient(180deg, #1a1712, #0b0d13);
+    box-shadow:
+      0 30px 70px rgba(0, 0, 0, 0.65),
+      0 0 0 0.45rem rgba(6, 8, 12, 0.85),
+      0 0 0 calc(0.45rem + 1px) rgba(216, 181, 108, 0.34);
+  }
+
+  .hero__arch::before {
+    content: '';
+    position: absolute;
+    inset: -1.1rem;
+    border: 1px solid rgba(216, 181, 108, 0.34);
+    border-radius: 12rem 12rem 6px 6px;
+    pointer-events: none;
+  }
+
+  .hero__arch picture,
+  .hero__arch img {
+    width: 100%;
+    height: 100%;
+    border-radius: 10.5rem 10.5rem 2px 2px;
+    overflow: hidden;
+  }
+
+  .hero__arch img {
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .hero__plate figcaption {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 0.55rem;
+    margin-top: 1.5rem;
+    color: var(--vellum-400);
+    font-size: 0.78rem;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .hero__plate figcaption > span:first-child {
+    color: var(--gilt-300);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .hero__plate figcaption em {
+    color: var(--vellum-200);
+  }
+
+  .hero__caption-text {
+    display: inline;
+    color: var(--vellum-400);
+    font-size: 0.78rem;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .hero__scroll {
+    position: absolute;
+    bottom: 1.35rem;
+    left: 50%;
+    width: 1px;
+    height: 2.2rem;
+    background: linear-gradient(180deg, transparent, rgba(216, 181, 108, 0.6));
+    transform: translateX(-50%);
+  }
+
+  .hero__scroll span {
+    position: absolute;
+    left: -2px;
+    bottom: 0;
+    width: 5px;
+    height: 5px;
+    background: var(--gilt-400);
+    transform: rotate(45deg);
+  }
+
+  /* ==========================================================================
+     Prologue
+     ========================================================================== */
+
+  .prologue {
+    position: relative;
+  }
+
+  .prologue__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.2fr) minmax(15rem, 0.72fr);
+    gap: clamp(2rem, 4.5vw, 4.25rem);
+    align-items: start;
+  }
+
+  .prologue__lead h2 {
+    margin-top: 0.85rem;
+    max-width: 14ch;
+    font-size: clamp(2rem, 1.55rem + 1.8vw, 3.15rem);
+    line-height: 1.12;
+  }
+
+  .prologue__body p {
+    color: var(--vellum-300);
+    font-size: 1.02rem;
+    line-height: 1.82;
+  }
+
+  .prologue__body p + p {
+    margin-top: 1.05rem;
+  }
+
+  .prologue__body .has-dropcap::first-letter {
+    float: left;
+    margin: 0.06em 0.14em 0 0;
+    color: var(--gilt-300);
+    font-family: var(--font-display);
+    font-size: 4rem;
+    font-weight: 700;
+    line-height: 0.82;
+  }
+
+  .prologue__aside {
+    padding: 1.35rem 1.4rem 1.3rem;
+    border-top: 2px solid var(--gilt-400);
+    background: linear-gradient(180deg, rgba(20, 25, 37, 0.85), rgba(11, 14, 21, 0.6));
+  }
+
+  .prologue__aside-title {
+    margin-bottom: 1rem;
+    color: var(--gilt-300);
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .prologue__aside :global(.meta-list > div) {
+    grid-template-columns: 5rem minmax(0, 1fr);
+    gap: 0.35rem 0.85rem;
+    padding-bottom: 0.65rem;
+  }
+
+  .prologue__aside :global(.meta-list dt) {
+    font-size: 0.64rem;
+  }
+
+  .prologue__aside :global(.meta-list dd) {
+    font-size: 0.86rem;
+    line-height: 1.55;
+  }
+
+  .prologue__motto {
+    margin-top: 1.15rem;
+    color: var(--gilt-200);
+    font-family: var(--font-editorial);
+    font-size: 1.25rem;
+    font-style: italic;
+    line-height: 1.4;
+  }
+
+  /* ==========================================================================
+     Feature ledger
+     ========================================================================== */
+
+  .feature-ledger {
+    border-top: 1px solid var(--border-dark-strong);
+  }
+
+  .feature-row {
+    display: grid;
+    grid-template-columns: 4rem minmax(11rem, 0.7fr) minmax(0, 1.3fr);
+    gap: 1rem clamp(1.25rem, 3vw, 3rem);
+    padding-block: clamp(1.5rem, 3vw, 2.1rem);
+    border-bottom: 1px solid var(--border-dark);
+  }
+
+  .feature-row__num {
+    color: var(--gilt-500);
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    line-height: 1.5;
+  }
+
+  .feature-row__title h3 {
+    font-size: clamp(1.32rem, 1.15rem + 0.7vw, 1.72rem);
+    line-height: 1.2;
+  }
+
+  .feature-row__body p {
+    color: var(--vellum-300);
+    font-size: 0.97rem;
+    line-height: 1.75;
+  }
+
+  .feature-row__body .feature-row__note {
+    margin-top: 0.6rem;
+    color: var(--vellum-500);
+    font-size: 0.74rem;
+    letter-spacing: 0.02em;
+    line-height: 1.5;
+  }
+
+  .ledger__foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2.5rem;
+    margin-top: 1.8rem;
+  }
+
+  /* ==========================================================================
+     Featured kingdoms
+     ========================================================================== */
+
+  .realms-showcase {
+    background:
+      radial-gradient(ellipse 50% 35% at 50% 8%, rgba(216, 181, 108, 0.06), transparent 70%),
+      var(--ink-900);
+  }
+
+  .banner-gallery {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(0.9rem, 2vw, 1.6rem);
+    align-items: stretch;
+  }
+
+  .banner-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    padding: 1.5rem 1rem 1.25rem;
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-sm);
+    background:
+      radial-gradient(ellipse 85% 42% at 50% 25%, color-mix(in srgb, var(--realm-accent) 20%, transparent), transparent 72%),
+      linear-gradient(180deg, #10131c, var(--ink-950));
+    color: var(--vellum-200);
+    text-decoration: none;
+    overflow: hidden;
+    transition:
+      border-color var(--dur-mid) var(--ease-out),
+      transform var(--dur-mid) var(--ease-out),
+      box-shadow var(--dur-mid) var(--ease-out);
+  }
+
+  .banner-card::before {
+    content: '';
+    position: absolute;
+    inset: 0.5rem;
+    border: 1px solid color-mix(in srgb, var(--realm-accent) 20%, transparent);
+    border-radius: var(--radius-xs);
+    pointer-events: none;
+  }
+
+  .banner-card:hover {
+    border-color: color-mix(in srgb, var(--realm-accent) 55%, transparent);
+    transform: translateY(-6px);
+    box-shadow: 0 26px 46px rgba(0, 0, 0, 0.42);
+  }
+
+  .banner-card__glow {
+    position: absolute;
+    top: 16%;
+    left: 50%;
+    width: 11rem;
+    height: 11rem;
+    border: 1px solid color-mix(in srgb, var(--realm-accent) 26%, transparent);
+    border-radius: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 0 1.1rem color-mix(in srgb, var(--realm-accent) 5%, transparent);
+    pointer-events: none;
+  }
+
+  .banner-card__art {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: clamp(17rem, 26vw, 24rem);
+    min-height: 0;
+  }
+
+  .banner-card__art img {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 16px 20px rgba(0, 0, 0, 0.52));
+    transition: transform var(--dur-mid) var(--ease-out);
+  }
+
+  .banner-card:hover .banner-card__art img {
+    transform: scale(1.025);
+  }
+
+  .banner-card__copy {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin-top: 1.1rem;
+    text-align: center;
+  }
+
+  .banner-card__realm {
+    color: var(--realm-soft);
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .banner-card h3 {
+    margin-top: 0.3rem;
+    color: var(--vellum-50);
+    font-size: clamp(1.4rem, 1.15rem + 0.8vw, 1.9rem);
+    letter-spacing: 0.07em;
+  }
+
+  .banner-card__motto {
+    margin-top: 0.4rem;
+    color: var(--vellum-400);
+    font-family: var(--font-editorial);
+    font-size: 1.05rem;
+    font-style: italic;
+    line-height: 1.4;
+  }
+
+  .banner-card__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.35rem;
+    margin-top: auto;
+    padding-top: 0.85rem;
+    color: var(--realm-soft);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .banner-card__link::after {
+    content: '';
+    width: 1rem;
+    height: 1px;
+    margin-left: 0.5rem;
+    background: currentColor;
+    transition: width var(--dur-fast) var(--ease-out);
+  }
+
+  .banner-card:hover .banner-card__link::after {
+    width: 1.7rem;
+  }
+
+  .realms-showcase__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.9rem 2rem;
+    margin-top: 1.8rem;
+    padding-top: 1.3rem;
+    border-top: 1px solid var(--border-dark);
+  }
+
+  .realms-showcase__foot p {
+    color: var(--vellum-400);
+    font-size: 0.86rem;
+  }
+
+  /* ==========================================================================
+     Home chronicle
+     ========================================================================== */
+
+  .chronicle-home__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+  }
+
+  .chronicle-home__intro h2 {
+    margin-top: 0.8rem;
+    max-width: 12ch;
+  }
+
+  .chronicle-home__intro p:not(.eyebrow) {
+    margin-top: 1rem;
+    color: #3d3327;
+    font-size: 0.96rem;
+    line-height: 1.72;
+  }
+
+  .chronicle-home__intro .btn {
+    margin-top: 1.4rem;
+  }
+
+  .news-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid rgba(33, 27, 20, 0.26);
+  }
+
+  .news-item {
+    margin: 0;
+    padding-block: 1.15rem 1.25rem;
+    border-bottom: 1px solid rgba(33, 27, 20, 0.2);
+  }
+
+  .news-item__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.9rem;
+    color: #7a5622;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .news-item__meta span {
+    padding-left: 0.9rem;
+    border-left: 1px solid rgba(33, 27, 20, 0.3);
+  }
+
+  .news-item h3 {
+    margin-top: 0.45rem;
+    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.58rem);
+    line-height: 1.24;
+  }
+
+  .news-item h3 a {
+    color: var(--ink-text) !important;
+    text-decoration: none;
+  }
+
+  .news-item h3 a:hover {
+    color: #6a4b1b !important;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  .news-item p {
+    margin-top: 0.4rem;
+    color: #3d3327;
+    font-size: 0.9rem;
+    line-height: 1.66;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* ==========================================================================
+     Community broadside
+     ========================================================================== */
+
+  .community-plate {
+    background:
+      radial-gradient(ellipse 55% 55% at 50% 0%, rgba(216, 181, 108, 0.08), transparent 70%),
+      var(--ink-900);
+  }
+
+  .community-broadside {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    overflow: hidden;
+  }
+
+  .community-broadside::before {
+    z-index: 1;
+  }
+
+  .community-broadside__vote,
+  .community-broadside__join {
+    position: relative;
+    z-index: 2;
+    padding: clamp(1.6rem, 4vw, 3rem);
+  }
+
+  .community-broadside__vote h2 {
+    margin-top: 0.7rem;
+    max-width: 14ch;
+    font-size: clamp(1.85rem, 1.45rem + 1.5vw, 2.75rem);
+  }
+
+  .community-broadside__lede {
+    max-width: 35rem;
+    margin-top: 1rem;
+    color: #3d3327;
+    font-size: 0.97rem;
+    line-height: 1.7;
+  }
+
+  .reward-inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .reward-inline li {
+    margin: 0;
+    padding: 0.28rem 0.6rem;
+    border: 1px solid rgba(33, 27, 20, 0.24);
+    border-radius: var(--radius-xs);
+    color: var(--ink-text);
+    font-size: 0.78rem;
+    line-height: 1.4;
+  }
+
+  .community-broadside__join {
+    background:
+      linear-gradient(160deg, rgba(7, 9, 14, 0.96), rgba(12, 16, 24, 0.98)),
+      var(--ink-950);
+    color: var(--vellum-300);
+  }
+
+  .community-broadside__join::before {
+    content: '';
+    position: absolute;
+    inset: 0.5rem;
+    border: 1px solid rgba(216, 181, 108, 0.22);
+    pointer-events: none;
+  }
+
+  .community-broadside__join .eyebrow {
+    color: var(--gilt-300);
+  }
+
+  .community-broadside__join .eyebrow::before {
+    background: var(--gilt-300);
+  }
+
+  .community-broadside__join h3 {
+    margin-top: 0.65rem;
+    max-width: 16ch;
+    color: var(--vellum-50);
+    font-size: clamp(1.5rem, 1.25rem + 1vw, 2.05rem);
+  }
+
+  .community-broadside__join > p:not(.eyebrow) {
+    margin-top: 0.85rem;
+    color: var(--vellum-400);
+    font-size: 0.94rem;
+    line-height: 1.7;
+  }
+
+  .community-points {
+    margin: 1.1rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .community-points li {
+    position: relative;
+    margin: 0;
+    padding-left: 1.3rem;
+    color: var(--vellum-300);
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+
+  .community-points li::before {
+    content: '';
+    position: absolute;
+    left: 0.12rem;
+    top: 0.52rem;
+    width: 0.42rem;
+    height: 0.24rem;
+    border-left: 1.5px solid var(--gilt-400);
+    border-bottom: 1.5px solid var(--gilt-400);
+    transform: rotate(-45deg);
+  }
+
+  .seal {
+    position: absolute;
+    top: 1.4rem;
+    right: 1.4rem;
+    display: grid;
+    place-items: center;
+    width: 3.4rem;
+    height: 3.4rem;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #b04a52, var(--wax-600) 70%);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45), inset 0 0 0 2px rgba(255, 220, 210, 0.16);
+    transform: rotate(-8deg);
+  }
+
+  .seal__inner {
+    display: grid;
+    place-items: center;
+    width: 2.45rem;
+    height: 2.45rem;
+    border: 1px solid rgba(255, 225, 215, 0.45);
+    border-radius: 50%;
+    color: #f6d9d4;
+    font-family: var(--font-display);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  /* ==========================================================================
+     Join
+     ========================================================================== */
+
+  .join-section {
+    background:
+      radial-gradient(ellipse 45% 55% at 85% 50%, rgba(216, 181, 108, 0.08), transparent 70%),
+      var(--ink-950);
+    border-top: 1px solid var(--border-dark);
+  }
+
+  .join-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(19rem, 0.82fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+  }
+
+  .join-copy h2 {
+    margin-top: 0.8rem;
+    max-width: 15ch;
+  }
+
+  .join-copy .lede {
+    margin-top: 1.05rem;
+    max-width: 38rem;
+  }
+
+  .join-steps {
+    margin: 1.9rem 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--border-dark);
+  }
+
+  .join-steps li {
+    display: grid;
+    grid-template-columns: 2.4rem minmax(0, 1fr);
+    gap: 0.9rem;
+    padding-block: 1.05rem;
+    border-bottom: 1px solid var(--border-dark);
+  }
+
+  .join-steps__num {
+    display: grid;
+    place-items: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    border: 1px solid var(--border-dark-strong);
+    border-radius: 50%;
+    color: var(--gilt-300);
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .join-steps h3 {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.4;
+  }
+
+  .join-steps p {
+    margin-top: 0.25rem;
+    color: var(--vellum-400);
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  .join-steps code,
+  .join-note code {
+    padding: 0.08em 0.36em;
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-xs);
+    background: var(--ink-900);
+    color: var(--gilt-200);
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 0.84em;
+  }
+
+  .join-note {
+    margin-top: 1.2rem;
+    color: var(--vellum-400);
+    font-size: 0.86rem;
+  }
+
+  .join-note a {
+    color: var(--gilt-300);
+  }
+
+  .join-card {
+    padding: clamp(1.5rem, 3.5vw, 2.25rem);
+  }
+
+  .join-card h3 {
+    margin-top: 0.6rem;
+    font-size: clamp(1.5rem, 1.3rem + 0.8vw, 1.9rem);
+  }
+
+  .join-fields {
+    display: grid;
+    gap: 1.05rem;
+    margin-top: 1.25rem;
+  }
+
+  .join-card :global(.field-label),
+  .join-card :global(.copy-field__hint) {
+    color: var(--seasoned-ink);
+  }
+
+  .join-card :global(.field) {
+    border-color: rgba(33, 27, 20, 0.32);
+    background: rgba(255, 252, 244, 0.55);
+    color: var(--ink-text);
+    font-weight: 500;
+  }
+
+  .join-card :global(.copy-field__btn) {
+    border-color: rgba(33, 27, 20, 0.45);
+    color: var(--ink-text);
+  }
+
+  .join-card :global(.copy-field__btn:hover) {
+    background: var(--ink-900);
+    color: var(--gilt-200);
+  }
+
+  .join-card__meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 0.2rem;
+  }
+
+  .join-card__meta div {
+    display: grid;
+    gap: 0.18rem;
+  }
+
+  .join-card__meta span {
+    color: var(--seasoned-ink);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .join-card__meta strong {
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+
+  .join-card__fine {
+    margin-top: 1rem;
+    color: var(--seasoned-ink);
+    font-size: 0.78rem;
+    line-height: 1.6;
+  }
+
+  /* ==========================================================================
+     Responsive
+     ========================================================================== */
+
+  @media (max-width: 1080px) {
+    .hero__grid {
+      grid-template-columns: minmax(0, 1.12fr) minmax(14rem, 0.72fr);
+      gap: 2rem;
+    }
+
+    .hero__arch {
+      width: clamp(14rem, 27vw, 19rem);
+    }
+
+    .prologue__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    }
+
+    .prologue__aside {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(11rem, 0.5fr) minmax(0, 1.5fr);
+      gap: 0.5rem 2rem;
+      align-items: start;
+    }
+
+    .prologue__aside-title {
+      margin-bottom: 0;
+    }
+
+    .prologue__aside :global(.meta-list) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.8rem 1.5rem;
+      display: grid;
+    }
+
+    .prologue__motto {
+      grid-column: 1 / -1;
+      margin-top: 0.4rem;
+    }
+
+    .banner-gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .banner-card__art {
+      height: clamp(18rem, 40vw, 24rem);
+    }
+  }
+
+  @media (max-width: 920px) {
+    .hero {
+      padding-top: 2rem;
+      padding-bottom: 3.5rem;
+    }
+
+    .hero__grid {
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+    }
+
+    .hero__plate {
+      order: -1;
+    }
+
+    .hero__arch {
+      width: clamp(13rem, 48vw, 18rem);
+    }
+
+    .hero__halo {
+      width: min(24rem, 110%);
+    }
+
+    .hero__title-main {
+      font-size: clamp(2rem, 9.1vw, 4.4rem);
+      letter-spacing: 0.035em;
+    }
+
+    .hero__copy {
+      text-align: left;
+    }
+
+    .hero__scroll {
+      display: none;
+    }
+
+    .prologue__grid,
+    .chronicle-home__grid,
+    .community-broadside,
+    .join-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .prologue__aside {
+      display: block;
+    }
+
+    .prologue__aside-title {
+      margin-bottom: 1rem;
+    }
+
+    .prologue__aside :global(.meta-list) {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    .feature-row {
+      grid-template-columns: 2.75rem minmax(0, 1fr);
+    }
+
+    .feature-row__title {
+      grid-column: 2;
+    }
+
+    .feature-row__body {
+      grid-column: 2;
+    }
+
+    .chronicle-home__intro {
+      max-width: 38rem;
+    }
+
+    .community-broadside__join::before {
+      border-color: rgba(216, 181, 108, 0.28);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hero__facts {
+      gap: 0.8rem 1.6rem;
+    }
+
+    .hero__actions .btn {
+      flex: 1 1 100%;
+    }
+
+    .banner-gallery {
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+    }
+
+    .banner-card {
+      padding-bottom: 1.15rem;
+    }
+
+    .banner-card__art {
+      height: clamp(20rem, 95vw, 26rem);
+    }
+
+    .community-broadside__vote,
+    .community-broadside__join {
+      padding: 1.5rem 1.3rem;
+    }
+
+    .seal {
+      width: 2.9rem;
+      height: 2.9rem;
+      top: 1rem;
+      right: 1rem;
+    }
+
+    .seal__inner {
+      width: 2.05rem;
+      height: 2.05rem;
+      font-size: 0.64rem;
+    }
+
+    .join-card__meta {
+      grid-template-columns: 1fr;
+      gap: 0.7rem;
+    }
+  }
+</style>

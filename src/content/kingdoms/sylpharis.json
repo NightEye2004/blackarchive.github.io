@@ -1,0 +1,115 @@
+{
+  "slug": "sylpharis",
+  "name": "Kingdom of Sylpharis",
+  "shortName": "Sylpharis",
+  "house": "House Sylpharis",
+  "status": "current",
+  "statusLabel": "Current kingdom",
+  "act": "Act II realm",
+  "order": 2,
+  "realm": "The East",
+  "accent": "#d9b45e",
+  "accentSoft": "#f4e2b0",
+  "accentDeep": "#3c2c12",
+  "summary": "The eastern kingdom of desert canyons, shadow councils, and truths recovered in secret from the edges of the Corrupted Zone.",
+  "motto": "Where wisdom is veiled, and purpose endures.",
+  "mottoSource": "Displayed on the official kingdom banner artwork",
+  "overview": [
+    "Sylpharis rules the East from a land of arid deserts, active volcanic fields, rocky badlands, and winding canyons rich with mineral deposits. Beneath the desert surface lie vast passages, hidden workshops, research facilities, and secluded testing grounds. Citizens commonly wear masks in public, concealing their expressions and intentions.",
+    "A monarch sits at the head of an intricate network of shadow councils, intelligence agencies, and covert operatives. Leadership values effectiveness, discretion, and results above popularity, rewarding cunning minds who can advance the kingdom's interests from behind the scenes. While other kingdoms watched the Corrupted Zone from a distance, Sylpharis sent its scouts into its outer reaches."
+  ],
+  "pullQuote": "While the other kingdoms watched the Corrupted Zone from a distance, Sylpharis sent its scouts into its outer reaches.",
+  "profile": {
+    "location": "Eastern shadowed canyons and underground networks",
+    "climate": "Arid deserts, active volcanic fields, rocky badlands, and winding canyons rich with mineral deposits.",
+    "capital": "Not recorded. The official profile lists the capital as N/A.",
+    "highlights": [
+      { "name": "Golden dunes and red rock", "description": "Endless golden sand dunes and towering red rock formations." },
+      { "name": "Volcanic forges", "description": "Active volcanoes utilised as natural forges and industrial centres." },
+      { "name": "Underground passages", "description": "Vast passages hidden beneath the desert surface." },
+      { "name": "Hidden workshops", "description": "Massive workshops, research facilities, and secluded testing grounds." }
+    ],
+    "culture": "Mysterious, secretive, and highly observant. Citizens commonly wear masks in public to conceal their expressions and intentions.",
+    "governance": "A monarchy supported by an intricate network of shadow councils, intelligence agencies, and covert operatives. Leadership values effectiveness, discretion, and results above popularity, rewarding cunning minds capable of advancing the kingdom's interests from behind the scenes.",
+    "strengths": [
+      "Masterful intelligence networks and espionage operations",
+      "Expertise in forbidden, obscure, and shadow-based knowledge",
+      "Exceptional resilience in harsh and unforgiving environments",
+      "Highly effective covert agents, infiltrators, and saboteurs"
+    ],
+    "weaknesses": [
+      "Deep mistrust can exist even among allies and members of the royal court",
+      "Tendency toward paranoia and excessive secrecy",
+      "Moral flexibility may create internal and external conflicts",
+      "Smaller population compared to rival kingdoms"
+    ],
+    "currentFocus": "Deploying elite shadow expeditions into the Corrupted Zone to recover samples of the mysterious Requiem corruption and uncover ancient relics hidden within the outer reaches of the Black Archive.",
+    "values": ["Mystery", "Shadows", "Intrigue", "Espionage", "Secrecy", "Hidden power"]
+  },
+  "history": [
+    {
+      "heading": "The Eastern House",
+      "paragraphs": [
+        "Elyineth Ar'Grace vi Sylpharis was one of the four heirs of the Four Great Houses trained by the 33rd Divine Keeper, Magnus, in the lower chambers of the Black Archive. When the First Requiem shattered the peace and Alcnaria collapsed, the Four Houses turned away from one another and raised their own realms.",
+        "Sylpharis took the East. The desert kingdom never believed that knowledge should simply be placed on a table for anyone to take. Under Queen Elyineth, it embraced secrecy, intelligence, and the pursuit of truth through shadows."
+      ]
+    },
+    {
+      "heading": "Canyons and Shadow Councils",
+      "paragraphs": [
+        "After Alcnaria's collapse, canyon settlements expanded deeper into the eastern territories. Underground workshops and hidden chambers became research centres, shadow councils grew, and elite operatives were trained in the arts of infiltration and information.",
+        "Sylpharis sent its scouts into the outer reaches of the Corrupted Zone. They returned carrying fragments of corrupted matter, strange remains, ancient relics, and pieces of information recovered from the outer layers of the Black Archive."
+      ]
+    },
+    {
+      "heading": "The Descendants",
+      "paragraphs": [
+        "During the tenth year, a Sylpharian scouting party found a trail outside the Zone. The creature they encountered was corrupted, yet adapted: it watched the scouts, studied them, and retreated. The report reached the intelligence network, old sightings were re-examined, and more were found.",
+        "Sylpharian scholars eventually gave these creatures the name Descendants. Queen Elyineth was informed, the intelligence network compiled every sighting, and scouts were sent to monitor rather than destroy. The information passed through trusted diplomatic channels to the other kingdoms."
+      ]
+    }
+  ],
+  "culture": [
+    "Sylpharis is a society of masks, veiled intentions, and careful observation. Its people prize resilience in harsh environments, and its courts and councils are shaped by the constant interplay of secrecy and effectiveness.",
+    "That same culture carries a cost: mistrust can reach even into the royal court, paranoia can harden into isolation, and moral flexibility can breed conflict both within and beyond the kingdom's borders."
+  ],
+  "figures": [
+    {
+      "name": "Queen Elyineth Ar'Grace vi Sylpharis",
+      "role": "First Ruler",
+      "description": "First ruler of the Kingdom of Sylpharis. Trained under Magnus with the other heirs, she built a monarchy supported by shadow councils and intelligence networks, and directed the kingdom's covert exploration of the Corrupted Zone.",
+      "portrayer": "cokemefleas \"coke\" (@cokemefleas)"
+    }
+  ],
+  "locations": [
+    { "name": "Eastern desert and badlands", "description": "Golden dunes, towering red rock formations, arid wastes, and volcanic fields used as natural forges." },
+    { "name": "Underground network", "description": "Vast passages beneath the desert holding workshops, research facilities, and hidden chambers." },
+    { "name": "Corrupted Zone outer reaches", "description": "The frontier where Sylpharian scouts recovered corrupted matter, relics, and records from the outer Black Archive." },
+    { "name": "Secluded testing grounds", "description": "Hidden facilities where the kingdom's operatives and researchers work away from public view." }
+  ],
+  "heraldry": {
+    "symbol": "A silver vine forming a circle around a blooming lotus upon a deep yellow field.",
+    "crestImage": "/images/kingdoms/sylpharis-crest.webp",
+    "crestAlt": "Sylpharis crest: a pale lotus encircled by a silver laurel wreath on a round gold medallion, crowned and framed in gold",
+    "bannerImage": "/images/kingdoms/sylpharis-banner.png",
+    "bannerAlt": "Sylpharis kingdom banner showing a golden desert citadel above a crowned lotus medallion, with the motto, Queen Elyineth Ar'Grace VI Sylpharis, and portrait credit to Cokemefleas",
+    "cityImage": "/images/kingdoms/sylpharis-citadel.webp",
+    "cityAlt": "Sylpharis citadel vista from the kingdom's long banner artwork: golden domes and minarets among desert palms",
+    "colors": ["Deep yellow", "Gold", "Silver", "Ivory"],
+    "notes": []
+  },
+  "recordNotes": [
+    "Act I's opening chronicle describes Sylpharis as forming in the lush, mystical East, graceful, intuitive, and deeply connected to the hidden rhythms of the natural and unseen world. The detailed kingdom profile published the same day describes eastern deserts, canyons, and a culture of masks and espionage. Both are official statements; this page follows the detailed profile and preserves the Act I framing in the Chronicle."
+  ],
+  "gaps": [
+    "Capital (listed as N/A)",
+    "Second ruler (listed as N/A)",
+    "Official tagline",
+    "Founding date and population"
+  ],
+  "sources": [
+    { "label": "Kingdom of Sylpharis profile", "url": "https://discord.com/channels/947166375573598298/1519358228566249645/1519358228566249645" },
+    { "label": "ACT I: The Rise of Kingdoms", "url": "https://discord.com/channels/947166375573598298/1519351385068535890/1519354286302298262" },
+    { "label": "ACT II: Descendants of the Withered Rose", "url": "https://discord.com/channels/947166375573598298/1560311689461637170/1560313397461913784" }
+  ]
+}

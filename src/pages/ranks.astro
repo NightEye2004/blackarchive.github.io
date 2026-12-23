@@ -1,0 +1,1011 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import OrnamentRule from '@/components/OrnamentRule.astro';
+import ranks from '@/content/site/ranks.json';
+import { site } from '@/lib/site';
+import { url, absoluteUrl } from '@/lib/url';
+
+const description = 'BlackArchive Noble Titles: all six peerages, their published prices in PHP, benefits, server perks, included rewards, purchase policy, and unresolved price notes.';
+
+const formatPhp = (value: number) => `${value.toLocaleString('en-US')} PHP`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'BlackArchive Noble Titles',
+  description,
+  url: absoluteUrl('/ranks/'),
+  isPartOf: { '@type': 'WebSite', name: 'BlackArchive', url: absoluteUrl('/') },
+};
+---
+
+<BaseLayout title="Noble Titles | BlackArchive" description={description} jsonLd={jsonLd}>
+  <PageHero
+    eyebrow="The Noble Titles Store"
+    title="Noble Titles"
+    lede="Prestige is not merely inherited. Through the Noble Titles Store, members of the realm may take up distinguished peerages that carry a voice in kingdom affairs, a place in the royal record, and tangible perks in-game."
+    crumbs={[{ label: 'Home', href: url('/') }, { label: 'Noble Titles' }]}
+    meta={[`${ranks.tiers.length} peerages`, 'From 150 PHP', 'Lesser and High Nobility', 'Official Discord record']}
+  />
+
+  <!-- Purchase essentials -->
+  <section class="section ranks-essentials" aria-labelledby="essentials-title">
+    <div class="shell shell--wide">
+      <div class="essentials-grid">
+        <div class="essentials-copy">
+          <p class="eyebrow">Before you kneel</p>
+          <h2 id="essentials-title">How a title is taken</h2>
+          <p class="lede">
+            Noble Titles are lore-integrated positions, not ordinary rank prefixes. The crown and the realm's customs
+            still have a say in who stands among the nobility.
+          </p>
+          <ol class="purchase-steps">
+            <li>
+              <span class="purchase-steps__num" aria-hidden="true">I</span>
+              <div>
+                <h3>Choose your peerage</h3>
+                <p>Compare the six titles below. Lesser Nobility can be obtained directly through the store. High Nobility is described by the official wiki as requiring the approval of the reigning King or Queen.</p>
+              </div>
+            </li>
+            <li>
+              <span class="purchase-steps__num" aria-hidden="true">II</span>
+              <div>
+                <h3>Confirm the current price with staff</h3>
+                <p>High Nobility prices differ between two official posts. Ask in the ticket channel before sending anything.</p>
+              </div>
+            </li>
+            <li>
+              <span class="purchase-steps__num" aria-hidden="true">III</span>
+              <div>
+                <h3>Follow the instructions in Discord</h3>
+                <p>There is no web checkout on this site. The Nobility Notice directs buyers to the <strong>pay-here</strong> channel; time-limited offers use <strong>create-ticket</strong>.</p>
+              </div>
+            </li>
+          </ol>
+          <div class="btn-row" style="margin-top: 1.6rem;">
+            <a class="btn btn--gold" href={ranks.purchase.channelUrl} target="_blank" rel="noopener noreferrer">Open pay-here in Discord</a>
+            <a class="btn btn--outline" href={site.links.discord} target="_blank" rel="noopener noreferrer">Join the Discord</a>
+          </div>
+          <p class="essentials-hint">Channel links open inside Discord and require server membership. This website never asks for payment details.</p>
+        </div>
+
+        <aside class="essentials-notices" aria-label="Important purchase notices">
+          <div class="callout callout--wax">
+            <span class="callout__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 4l9 16H3L12 4z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.3v.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </span>
+            <div>
+              <span class="callout__title">{ranks.priceConflict.title}</span>
+              <p>{ranks.priceConflict.detail}</p>
+              <p style="margin-top: 0.65rem;"><a href={ranks.priceConflict.newspaperUrl} target="_blank" rel="noopener noreferrer">Read the 12 December announcement</a></p>
+            </div>
+          </div>
+
+          <div class="charter notice-charter">
+            <p class="eyebrow">The sovereign's authority</p>
+            <h3>Titles can be revoked</h3>
+            <p>
+              Noble titles are described as permanent and lifetime titles, but the King or Queen may revoke or strip a
+              title for violations of kingdom law, noble conduct policies, or royal decrees. A removed noble forfeits
+              all privileges and may be barred from holding future titles.
+            </p>
+            <a class="text-link" href="#nobility-law" style="color:#6a4b1b;">Read the full policy</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison ledger -->
+  <section class="section section--ink-deep ranks-compare" aria-labelledby="compare-title">
+    <div class="shell shell--wide">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">The peerage roll</p>
+          <h2 id="compare-title">Six titles, one ascending stair</h2>
+        </div>
+        <div class="section-head__aside">
+          <p>Prices are shown exactly as published in the two official sources. Where they disagree, both figures appear so you can raise the difference with staff before buying.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table compare-table">
+          <caption>Noble Titles comparison, compiled from the titles channel (1 December 2026) and the newspaper announcement (12 December 2026)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Peerage</th>
+              <th scope="col">Station</th>
+              <th scope="col">Titles channel<br /><span class="th-sub">1 Dec 2026</span></th>
+              <th scope="col">Newspaper<br /><span class="th-sub">12 Dec 2026</span></th>
+              <th scope="col">PlayerVaults</th>
+              <th scope="col">Commands added</th>
+            </tr>
+          </thead>
+          <tbody>
+            {ranks.tiers.map((tier) => (
+              <tr>
+                <th scope="row"><a href={`#${tier.slug}`}>{tier.name}</a></th>
+                <td><span class="station">{tier.group}</span><br /><span class="rank-num">Rank {tier.rank} of 6</span></td>
+                <td class="price-cell">{formatPhp(tier.postedPrice)}</td>
+                <td class:list={['price-cell', { 'price-cell--diff': tier.postedPrice !== tier.announcementPrice }]}>
+                  {formatPhp(tier.announcementPrice)}
+                  {tier.postedPrice !== tier.announcementPrice && <span class="diff-note">Differs from titles channel</span>}
+                </td>
+                <td>{tier.perks.vaults}</td>
+                <td>{tier.perks.commands.join(', ')}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="table-footnote">
+        Rewards, privileges, and benefits for each peerage are listed in full in the charters below. The 12 December
+        newspaper announcement also states that December High Nobility purchases include exclusive time-limited
+        cosmetics.
+      </p>
+    </div>
+  </section>
+
+  <!-- Tier charters -->
+  <section class="section ranks-tiers" aria-labelledby="tiers-title">
+    <div class="shell shell--wide">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Charters of the peerage</p>
+          <h2 id="tiers-title">What each title carries</h2>
+        </div>
+        <div class="section-head__aside">
+          <p>Every entry below reproduces the official post for that title. Perks are cumulative where the post says a tier inherits the privileges of the one before it.</p>
+        </div>
+      </div>
+
+      <div class="tier-list">
+        {ranks.tiers.map((tier, index) => (
+          <article class:list={['tier-charter', { 'tier-charter--high': tier.group === 'High Nobility' }]} id={tier.slug}>
+            <header class="tier-charter__head">
+              <div class="tier-charter__seal" aria-hidden="true">
+                <span>{String(tier.rank).padStart(2, '0')}</span>
+              </div>
+              <div class="tier-charter__title">
+                <p class="eyebrow">{index === 0 ? 'Entry' : index === 5 ? 'Apex' : `Rank ${tier.rank}`} <span class="dot">·</span> {tier.group}</p>
+                <h3>{tier.name}</h3>
+                <p class="tier-charter__subtitle">{tier.subtitle}</p>
+              </div>
+              <div class="tier-charter__price">
+                {tier.postedPrice === tier.announcementPrice ? (
+                  <>
+                    <span class="price-main">{formatPhp(tier.postedPrice)}</span>
+                    <span class="price-label">Both official sources agree</span>
+                  </>
+                ) : (
+                  <>
+                    <span class="price-main">{formatPhp(tier.postedPrice)}</span>
+                    <span class="price-label">Titles channel, 1 Dec</span>
+                    <span class="price-alt">{formatPhp(tier.announcementPrice)} <small>newspaper, 12 Dec</small></span>
+                  </>
+                )}
+              </div>
+            </header>
+
+            <div class="tier-charter__body">
+              <section aria-label={`${tier.name} privileges`}>
+                <h4>Noble Privileges</h4>
+                <ul class="tick-list">
+                  {tier.privileges.map((item) => <li>{item}</li>)}
+                </ul>
+              </section>
+              <section aria-label={`${tier.name} benefits`}>
+                <h4>Noble Benefits</h4>
+                <ul class="tick-list">
+                  {tier.benefits.map((item) => <li>{item}</li>)}
+                </ul>
+              </section>
+              <section aria-label={`${tier.name} server perks and rewards`} class="tier-charter__perks">
+                <h4>Server Perks</h4>
+                <dl class="perk-list">
+                  {tier.perks.inherits && (
+                    <div><dt>Inherits</dt><dd>{tier.perks.inherits}</dd></div>
+                  )}
+                  <div><dt>Chat colours</dt><dd>{tier.perks.chatColors}</dd></div>
+                  <div><dt>Commands</dt><dd>{tier.perks.commands.map((cmd) => <code>{cmd}</code>)}</dd></div>
+                  <div><dt>Vaults</dt><dd>{tier.perks.vaults}</dd></div>
+                </dl>
+                <h4 style="margin-top: 1.1rem;">Included Rewards</h4>
+                <ul class="reward-tags">
+                  {tier.rewards.map((reward) => <li>{reward}</li>)}
+                </ul>
+              </section>
+            </div>
+
+            <footer class="tier-charter__foot">
+              <a href={tier.sourceUrl} target="_blank" rel="noopener noreferrer">View the {tier.name} post in Discord</a>
+              <span>Posted 1 December 2026 in the titles channel</span>
+            </footer>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Nobility law -->
+  <section class="section section--parchment ranks-law" id="nobility-law" aria-labelledby="law-title">
+    <div class="shell shell--wide">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">The law of nobility</p>
+          <h2 id="law-title">Three orders, one crown</h2>
+        </div>
+        <div class="section-head__aside">
+          <p>The official Noble Titles wiki defines how the aristocracy is structured and where a monarch's approval is required.</p>
+        </div>
+      </div>
+
+      <div class="orders-grid">
+        {ranks.policy.categories.map((cat, i) => (
+          <article class="order">
+            <span class="order__num" aria-hidden="true">{['I', 'II', 'III'][i]}</span>
+            <h3>{cat.name}</h3>
+            <p class="order__titles">{cat.titles.join(' · ')}</p>
+            <p>{cat.detail}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="law-columns">
+        <div class="law-quote charter">
+          <p class="eyebrow">Nobility Notice</p>
+          <blockquote>
+            <p>“{ranks.policy.notice}”</p>
+          </blockquote>
+          <a class="btn btn--charter" href={ranks.source.policyUrl} target="_blank" rel="noopener noreferrer">Read the Noble Titles wiki entry</a>
+        </div>
+        <div class="law-integration">
+          <h3>Integration with the lore</h3>
+          <ul class="tick-list tick-list--ink">
+            {ranks.policy.integration.map((item) => <li>{item}</li>)}
+          </ul>
+          <p class="law-note">{ranks.policy.wiki}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Time limited offers -->
+  <section class="section ranks-limited" aria-labelledby="limited-title">
+    <div class="shell shell--wide">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Limited offers</p>
+          <h2 id="limited-title">Time-limited cosmetics</h2>
+        </div>
+        <div class="section-head__aside">
+          <p>{ranks.timeLimited.intro}</p>
+        </div>
+      </div>
+
+      <div class="callout callout--wax" style="margin-bottom: 1.6rem;">
+        <span class="callout__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 4l9 16H3L12 4z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.3v.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </span>
+        <div>
+          <span class="callout__title">Check before ordering</span>
+          <p>{ranks.timeLimited.warning}</p>
+        </div>
+      </div>
+
+      <div class="limited-grid">
+        {ranks.timeLimited.offers.map((offer) => (
+          <article class="limited-offer">
+            <p class="limited-offer__type">{offer.type}</p>
+            <h3>{offer.name}</h3>
+            <p class="limited-offer__price">{formatPhp(offer.price)}</p>
+            <p class="limited-offer__dates"><strong>Listed dates:</strong> {offer.listedDates}</p>
+            <p>{offer.summary}</p>
+            <a class="text-link" href={offer.sourceUrl} target="_blank" rel="noopener noreferrer">Open offer thread</a>
+          </article>
+        ))}
+      </div>
+
+      <div class="limited-foot">
+        <a class="btn btn--outline" href={ranks.purchase.ticketChannelUrl} target="_blank" rel="noopener noreferrer">Open create-ticket in Discord</a>
+        <p>Time-limited offers direct buyers to the <strong>create-ticket</strong> channel. Confirm availability, final dates, and contents with staff.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Disclaimers -->
+  <section class="section section--ink-deep ranks-disclaimers" aria-labelledby="disclaimer-title">
+    <div class="shell shell--wide">
+      <div class="disclaimer-grid">
+        <div>
+          <p class="eyebrow">Purchase notes</p>
+          <h2 id="disclaimer-title">Read before you buy</h2>
+        </div>
+        <ul class="disclaimer-list">
+          {ranks.disclaimers.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+      <OrnamentRule style="margin-block: 2.2rem 1.6rem;" />
+      <p class="disclaimer-foot">
+        All prices and inclusions come from the official BlackArchive Discord and were reviewed on 23 December 2026.
+        BlackArchive staff may change store offerings at any time. This page is an independent static record and does
+        not process payments. <a href={url('/wiki/noble-titles/')}>Read the wiki guide to Noble Titles</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .ranks-essentials {
+    background:
+      radial-gradient(ellipse 50% 50% at 15% 0%, rgba(216, 181, 108, 0.07), transparent 65%),
+      var(--ink-900);
+  }
+
+  .essentials-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(19rem, 0.8fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+  }
+
+  .essentials-copy h2 {
+    margin-top: 0.8rem;
+  }
+
+  .essentials-copy .lede {
+    margin-top: 1.1rem;
+    max-width: 40rem;
+  }
+
+  .purchase-steps {
+    margin: 1.7rem 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--border-dark);
+  }
+
+  .purchase-steps li {
+    display: grid;
+    grid-template-columns: 2.4rem minmax(0, 1fr);
+    gap: 0.9rem;
+    padding-block: 1.05rem;
+    border-bottom: 1px solid var(--border-dark);
+  }
+
+  .purchase-steps__num {
+    color: var(--gilt-400);
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .purchase-steps h3 {
+    font-family: var(--font-body);
+    font-size: 0.98rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.4;
+  }
+
+  .purchase-steps p {
+    margin-top: 0.25rem;
+    color: var(--vellum-400);
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  .essentials-hint {
+    margin-top: 0.9rem;
+    color: var(--vellum-500);
+    font-size: 0.8rem;
+  }
+
+  .essentials-notices {
+    display: grid;
+    gap: 1.2rem;
+  }
+
+  .notice-charter {
+    padding: 1.5rem 1.6rem;
+  }
+
+  .notice-charter h3 {
+    margin-top: 0.55rem;
+    font-size: 1.35rem;
+  }
+
+  .notice-charter p:not(.eyebrow) {
+    margin-top: 0.6rem;
+    color: #3d3327;
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  .notice-charter .text-link {
+    margin-top: 0.6rem;
+    color: #6a4b1b;
+  }
+
+  .notice-charter .text-link:hover {
+    color: var(--ink-text);
+  }
+
+  .section--ink-deep .section-head__aside p {
+    color: var(--vellum-400);
+  }
+
+  .compare-table a {
+    color: var(--vellum-100);
+    text-decoration-color: rgba(216, 181, 108, 0.5);
+  }
+
+  .compare-table a:hover {
+    color: var(--gilt-300);
+  }
+
+  .th-sub {
+    color: var(--vellum-500);
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+  }
+
+  .station {
+    color: var(--vellum-100);
+    font-weight: 500;
+  }
+
+  .rank-num {
+    color: var(--vellum-500);
+    font-size: 0.76rem;
+  }
+
+  .price-cell {
+    color: var(--gilt-200);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .price-cell--diff {
+    color: var(--vellum-100);
+  }
+
+  .diff-note {
+    display: block;
+    margin-top: 0.15rem;
+    color: #e8a9ae;
+    font-size: 0.68rem;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+  }
+
+  .table-footnote {
+    max-width: 56rem;
+    margin-top: 1rem;
+    color: var(--vellum-400);
+    font-size: 0.84rem;
+    line-height: 1.65;
+  }
+
+  .tier-list {
+    display: grid;
+    gap: 1.35rem;
+  }
+
+  .tier-charter {
+    position: relative;
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-sm);
+    background:
+      linear-gradient(120deg, rgba(216, 181, 108, 0.045), transparent 38%),
+      var(--ink-850);
+    overflow: hidden;
+  }
+
+  .tier-charter--high {
+    border-color: rgba(216, 181, 108, 0.34);
+    background:
+      linear-gradient(120deg, rgba(216, 181, 108, 0.09), transparent 42%),
+      var(--ink-850);
+  }
+
+  .tier-charter--high::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-top: 1px solid rgba(216, 181, 108, 0.28);
+    pointer-events: none;
+  }
+
+  .tier-charter__head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 1rem 1.4rem;
+    align-items: center;
+    padding: clamp(1.25rem, 2.6vw, 1.9rem) clamp(1.2rem, 3vw, 2.2rem);
+    border-bottom: 1px solid var(--border-dark);
+  }
+
+  .tier-charter__seal {
+    display: grid;
+    place-items: center;
+    width: 3.4rem;
+    height: 3.4rem;
+    border: 1px solid var(--border-dark-strong);
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #2b2a31, var(--ink-950));
+    color: var(--gilt-300);
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 700;
+    box-shadow: 0 0 0 4px rgba(216, 181, 108, 0.06);
+  }
+
+  .tier-charter__title .eyebrow {
+    font-size: 0.66rem;
+  }
+
+  .tier-charter__title .eyebrow::before {
+    display: none;
+  }
+
+  .tier-charter__title .dot {
+    color: var(--gilt-600);
+    margin-inline: 0.15rem;
+  }
+
+  .tier-charter__title h3 {
+    margin-top: 0.3rem;
+    font-size: clamp(1.55rem, 1.3rem + 1vw, 2.15rem);
+  }
+
+  .tier-charter__subtitle {
+    margin-top: 0.3rem;
+    color: var(--vellum-400);
+    font-family: var(--font-editorial);
+    font-size: 1.12rem;
+    font-style: italic;
+    line-height: 1.35;
+  }
+
+  .tier-charter__price {
+    display: grid;
+    justify-items: end;
+    gap: 0.15rem;
+    text-align: right;
+  }
+
+  .price-main {
+    color: var(--gilt-200);
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.8rem);
+    font-weight: 600;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+
+  .price-label,
+  .price-alt small {
+    color: var(--vellum-500);
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+  }
+
+  .price-alt {
+    margin-top: 0.25rem;
+    color: var(--vellum-200);
+    font-size: 0.86rem;
+    font-weight: 500;
+  }
+
+  .price-alt small {
+    display: block;
+  }
+
+  .tier-charter__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.08fr);
+    gap: 1.5rem clamp(1.4rem, 3vw, 2.6rem);
+    padding: clamp(1.25rem, 3vw, 2rem) clamp(1.2rem, 3vw, 2.2rem);
+  }
+
+  .tier-charter__body h4 {
+    margin-bottom: 0.8rem;
+    color: var(--gilt-400);
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .tick-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .tick-list li {
+    position: relative;
+    margin: 0;
+    padding-left: 1.25rem;
+    color: var(--vellum-300);
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+
+  .tick-list li::before {
+    content: '';
+    position: absolute;
+    left: 0.1rem;
+    top: 0.52rem;
+    width: 0.42rem;
+    height: 0.24rem;
+    border-left: 1.5px solid var(--gilt-400);
+    border-bottom: 1.5px solid var(--gilt-400);
+    transform: rotate(-45deg);
+  }
+
+  .perk-list {
+    display: grid;
+    gap: 0.45rem;
+    margin: 0;
+  }
+
+  .perk-list div {
+    display: grid;
+    grid-template-columns: 5.6rem minmax(0, 1fr);
+    gap: 0.5rem;
+    align-items: baseline;
+  }
+
+  .perk-list dt {
+    color: var(--vellum-500);
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .perk-list dd {
+    margin: 0;
+    color: var(--vellum-200);
+    font-size: 0.84rem;
+    line-height: 1.55;
+  }
+
+  .perk-list code {
+    display: inline-block;
+    margin: 0.12rem 0.2rem 0.12rem 0;
+    padding: 0.05em 0.35em;
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-xs);
+    background: var(--ink-950);
+    color: var(--gilt-200);
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 0.78rem;
+  }
+
+  .reward-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .reward-tags li {
+    margin: 0;
+    padding: 0.24rem 0.5rem;
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-xs);
+    background: rgba(6, 8, 12, 0.35);
+    color: var(--vellum-300);
+    font-size: 0.76rem;
+    line-height: 1.4;
+  }
+
+  .tier-charter__foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.4rem 1.5rem;
+    padding: 0.9rem clamp(1.2rem, 3vw, 2.2rem);
+    border-top: 1px solid var(--border-dark);
+    color: var(--vellum-500);
+    font-size: 0.78rem;
+  }
+
+  .tier-charter__foot a {
+    color: var(--gilt-300);
+    text-decoration: none;
+  }
+
+  .tier-charter__foot a:hover {
+    color: var(--vellum-50);
+    text-decoration: underline;
+  }
+
+  .orders-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    border-top: 1px solid rgba(33, 27, 20, 0.22);
+    border-bottom: 1px solid rgba(33, 27, 20, 0.22);
+  }
+
+  .order {
+    padding: 1.5rem 1.6rem 1.6rem 0;
+  }
+
+  .order + .order {
+    padding-left: 1.6rem;
+    border-left: 1px solid rgba(33, 27, 20, 0.2);
+  }
+
+  .order__num {
+    color: #8a6227;
+    font-family: var(--font-display);
+    font-size: 0.86rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  .order h3 {
+    margin-top: 0.45rem;
+    font-size: clamp(1.25rem, 1.12rem + 0.55vw, 1.55rem);
+  }
+
+  .order__titles {
+    margin-top: 0.45rem;
+    color: #6a4b1b;
+    font-family: var(--font-editorial);
+    font-size: 1.13rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .order p:last-child {
+    margin-top: 0.65rem;
+    color: #3d3327;
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  .law-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    margin-top: 2.4rem;
+    align-items: start;
+  }
+
+  .law-quote {
+    padding: 1.6rem 1.7rem;
+  }
+
+  .law-quote blockquote {
+    margin: 0.7rem 0 1.2rem;
+  }
+
+  .law-quote blockquote p {
+    color: var(--ink-text);
+    font-family: var(--font-editorial);
+    font-size: 1.25rem;
+    line-height: 1.52;
+  }
+
+  .law-quote blockquote p::first-letter {
+    color: #8a6227;
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    font-weight: 700;
+    float: left;
+    line-height: 0.9;
+    margin: 0.1em 0.14em 0 0;
+  }
+
+  .law-integration h3 {
+    font-size: 1.4rem;
+  }
+
+  .tick-list--ink li {
+    color: #2d251c;
+  }
+
+  .tick-list--ink li::before {
+    border-color: #8a6227;
+  }
+
+  .law-note {
+    margin-top: 1.2rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(33, 27, 20, 0.2);
+    color: var(--seasoned-ink);
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+
+  .limited-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.1rem;
+  }
+
+  .limited-offer {
+    display: flex;
+    flex-direction: column;
+    padding: 1.4rem 1.35rem 1.25rem;
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-sm);
+    background: var(--ink-850);
+  }
+
+  .limited-offer__type {
+    color: var(--gilt-400);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .limited-offer h3 {
+    margin-top: 0.5rem;
+    font-size: 1.28rem;
+    line-height: 1.25;
+  }
+
+  .limited-offer__price {
+    margin-top: 0.55rem;
+    color: var(--gilt-200);
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 600;
+  }
+
+  .limited-offer__dates {
+    margin-top: 0.4rem;
+    color: var(--vellum-300);
+    font-size: 0.82rem;
+    line-height: 1.55;
+  }
+
+  .limited-offer p:not(.limited-offer__type, .limited-offer__price, .limited-offer__dates) {
+    margin-top: 0.7rem;
+    color: var(--vellum-400);
+    font-size: 0.86rem;
+    line-height: 1.62;
+  }
+
+  .limited-offer .text-link {
+    margin-top: auto;
+    padding-top: 1rem;
+  }
+
+  .limited-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .limited-foot p {
+    flex: 1;
+    min-width: 15rem;
+    color: var(--vellum-400);
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+
+  .disclaimer-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    gap: 2rem 5rem;
+    align-items: start;
+  }
+
+  .disclaimer-grid h2 {
+    margin-top: 0.8rem;
+    max-width: 12ch;
+  }
+
+  .disclaimer-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.8rem;
+  }
+
+  .disclaimer-list li {
+    position: relative;
+    margin: 0;
+    padding-left: 1.5rem;
+    color: var(--vellum-300);
+    font-size: 0.92rem;
+    line-height: 1.68;
+  }
+
+  .disclaimer-list li::before {
+    content: '';
+    position: absolute;
+    left: 0.15rem;
+    top: 0.58rem;
+    width: 0.42rem;
+    height: 0.42rem;
+    background: var(--gilt-500);
+    transform: rotate(45deg);
+  }
+
+  .disclaimer-foot {
+    max-width: 58rem;
+    color: var(--vellum-400);
+    font-size: 0.84rem;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 1080px) {
+    .tier-charter__body {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tier-charter__perks {
+      grid-column: 1 / -1;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border-dark);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .essentials-grid,
+    .law-columns,
+    .disclaimer-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .orders-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .order {
+      padding: 1.3rem 0;
+    }
+
+    .order + .order {
+      padding-left: 0;
+      border-left: 0;
+      border-top: 1px solid rgba(33, 27, 20, 0.2);
+    }
+
+    .limited-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .tier-charter__head {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .tier-charter__price {
+      grid-column: 2;
+      justify-items: start;
+      text-align: left;
+    }
+
+    .tier-charter__body {
+      grid-template-columns: 1fr;
+    }
+
+    .tier-charter__perks {
+      grid-column: auto;
+    }
+  }
+</style>

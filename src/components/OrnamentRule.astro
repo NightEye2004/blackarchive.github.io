@@ -1,0 +1,15 @@
+---
+interface Props {
+  class?: string;
+  label?: string;
+  style?: string;
+}
+const { class: className = '', label, style } = Astro.props;
+---
+
+<div class={`ornament-rule ${className}`} style={style} role={label ? 'separator' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}>
+  <svg class="ornament-rule__mark" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+    <path d="M10 1L12 8L19 10L12 12L10 19L8 12L1 10L8 8L10 1Z" stroke="currentColor" stroke-width="1" />
+    <circle cx="10" cy="10" r="1.7" fill="currentColor" />
+  </svg>
+</div>

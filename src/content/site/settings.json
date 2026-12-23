@@ -1,0 +1,25 @@
+{
+  "name": "BlackArchive",
+  "tagline": "A realm where every story is written by those who dare to step into the unknown.",
+  "motto": "Create your story. Leave your legacy.",
+  "server": {
+    "javaIp": "play.blackarchive.fun",
+    "alternateIp": "blackarchive.usga.me",
+    "bedrockIp": "play.blackarchive.fun",
+    "bedrockAlternateIp": "blackarchive.usga.me",
+    "bedrockPort": 12009,
+    "version": "1.21.11",
+    "edition": "Java & Bedrock"
+  },
+  "founded": {
+    "discord": "28 March 2026",
+    "minecraft": "26 May 2026"
+  },
+  "links": {
+    "discord": "https://discord.com/invite/RVp4VkS6TP",
+    "discordInviteCode": "RVp4VkS6TP",
+    "tiktok": "https://www.tiktok.com/@official.blackarchive",
+    "email": "official.blackarchive@gmail.com"
+  },
+  "reviewed": "December 2026"
+}

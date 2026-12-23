@@ -1,0 +1,57 @@
+---
+import BrandMark from '@/components/BrandMark.astro';
+import { NAV_ITEMS } from '@/lib/site';
+import { isCurrent, url } from '@/lib/url';
+
+const current = Astro.url.pathname;
+const base = import.meta.env.BASE_URL || '/';
+const currentWithoutBase = base !== '/' && current.startsWith(base)
+  ? `/${current.slice(base.length)}`
+  : current;
+---
+
+<header class="site-header" data-site-header>
+  <div class="shell shell--wide header-inner">
+    <a class="brand" href={url('/')}>
+      <BrandMark class="brand__mark" />
+      <span class="brand__text">
+        <span class="brand__name">BLACKARCHIVE</span>
+        <span class="brand__sub">Fantasy Roleplay Archive</span>
+      </span>
+    </a>
+
+    <nav class="primary-nav" aria-label="Primary">
+      <button
+        class="nav-toggle"
+        type="button"
+        popovertarget="site-menu"
+        popovertargetaction="toggle"
+        aria-controls="site-menu"
+        aria-expanded="false"
+        data-nav-toggle
+      >
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+          <path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+        <span>Menu</span>
+      </button>
+
+      <ul id="site-menu" class="nav-list" popover="auto">
+        {NAV_ITEMS.map((item) => (
+          <li>
+            <a
+              class="nav-link"
+              href={url(item.href)}
+              aria-current={isCurrent(currentWithoutBase, item.href) ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+        <li class="nav-cta">
+          <a class="btn btn--gold btn--small" href={url('/#join')}>Join the Realm</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>

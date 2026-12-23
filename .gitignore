@@ -1,0 +1,28 @@
+# Build output
+dist/
+.astro/
+
+# Dependencies
+node_modules/
+
+# Local environment and editor files
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# QA artifacts (generated locally)
+qa-artifacts/
+playwright-report/
+test-results/
+
+# Research working cache (raw extracts may include server-private material)
+research/cache/
+research/imageframe_raw/
+research/extracted/
+research/discord-assets/
+research/scripts/_work/
+research/scripts/__pycache__/

@@ -1,0 +1,121 @@
+---
+import '@fontsource-variable/cinzel';
+import '@fontsource-variable/cormorant-garamond';
+import '@fontsource/spectral/400.css';
+import '@fontsource/spectral/400-italic.css';
+import '@fontsource/spectral/500.css';
+import '@fontsource/spectral/600.css';
+import '@/styles/global.css';
+
+import BaseHead from '@/components/BaseHead.astro';
+import SiteHeader from '@/components/SiteHeader.astro';
+import SiteFooter from '@/components/SiteFooter.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  imageAlt?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  bodyClass?: string;
+  hideFooterCta?: boolean;
+}
+
+const { title, description, image, imageAlt, type, noindex, jsonLd, bodyClass = '' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+    <BaseHead title={title} description={description} image={image} imageAlt={imageAlt} type={type} noindex={noindex} jsonLd={jsonLd} />
+    <slot name="head" />
+  </head>
+  <body class={bodyClass}>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <SiteHeader />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter />
+    <script>
+      const header = document.querySelector<HTMLElement>('[data-site-header]');
+      const navToggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+      const navList = document.getElementById('site-menu');
+
+      // Fallback for browsers without the native Popover API.
+      if (header && navToggle && navList && !Object.hasOwn(HTMLElement.prototype, 'popover')) {
+        header.classList.add('no-popover');
+        navToggle.addEventListener('click', () => {
+          const open = navList.classList.toggle('is-open');
+          header.classList.toggle('is-open', open);
+          navToggle.setAttribute('aria-expanded', String(open));
+        });
+      }
+
+      if (navToggle && navList) {
+        const syncExpanded = () => {
+          const open = navList.matches(':popover-open') || navList.classList.contains('is-open');
+          navToggle.setAttribute('aria-expanded', String(open));
+        };
+        navList.addEventListener('toggle', syncExpanded);
+        navList.addEventListener('click', (event) => {
+          const target = event.target as HTMLElement | null;
+          if (!target?.closest('a')) return;
+          if (Object.hasOwn(HTMLElement.prototype, 'popover') && navList.matches(':popover-open')) {
+            (navList as HTMLElement & { hidePopover: () => void }).hidePopover();
+          }
+          navList.classList.remove('is-open');
+          if (header) header.classList.remove('is-open');
+          syncExpanded();
+        });
+        window.addEventListener('resize', () => {
+          if (window.innerWidth > 1080) {
+            if (Object.hasOwn(HTMLElement.prototype, 'popover') && navList.matches(':popover-open')) {
+              (navList as HTMLElement & { hidePopover: () => void }).hidePopover();
+            }
+            navList.classList.remove('is-open');
+            if (header) header.classList.remove('is-open');
+            syncExpanded();
+          }
+        });
+      }
+
+      if (header) {
+        const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 10);
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+      }
+
+      const revealItems = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!revealItems.length) {
+        // no-op
+      } else if (reduced || !('IntersectionObserver' in window)) {
+        revealItems.forEach((item) => item.classList.add('is-visible'));
+      } else {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+        );
+        revealItems.forEach((item) => observer.observe(item));
+        // Safety net: never leave content hidden if an observer callback is missed
+        // (fast jumps, restored scroll positions, or a backgrounded tab).
+        window.setTimeout(() => {
+          revealItems.forEach((item) => item.classList.add('is-visible'));
+        }, 2600);
+      }
+    </script>
+  </body>
+</html>

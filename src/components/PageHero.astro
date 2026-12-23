@@ -1,0 +1,62 @@
+---
+import OrnamentRule from '@/components/OrnamentRule.astro';
+
+interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lede?: string;
+  crumbs?: Crumb[];
+  meta?: string[];
+  accent?: string;
+}
+
+const { eyebrow, title, lede, crumbs = [], meta = [], accent } = Astro.props;
+const style = accent ? `--realm-accent: ${accent};` : undefined;
+---
+
+<section class="page-hero" style={style}>
+  <div class="shell shell--wide">
+    <div class="page-hero__inner">
+      <div class="page-hero__copy">
+        {crumbs.length > 0 && (
+          <nav aria-label="Breadcrumb">
+            <ol class="breadcrumbs">
+              {crumbs.map((crumb, index) => (
+                <li>
+                  {crumb.href ? (
+                    <a href={crumb.href}>{crumb.label}</a>
+                  ) : (
+                    <span aria-current={index === crumbs.length - 1 ? 'page' : undefined}>{crumb.label}</span>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
+        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+        <h1>{title}</h1>
+        {lede && <p class="lede page-hero__lede">{lede}</p>}
+        {meta.length > 0 && (
+          <div class="page-hero__meta" style="margin-top: 1.35rem; justify-content: flex-start;">
+            {meta.map((item) => <span class="tag tag--muted">{item}</span>)}
+          </div>
+        )}
+      </div>
+      <div class="page-hero__aside" aria-hidden="true">
+        <svg class="page-hero__mark" viewBox="0 0 160 160" fill="none">
+          <circle cx="80" cy="80" r="64" stroke="currentColor" stroke-width="1" />
+          <circle cx="80" cy="80" r="56" stroke="currentColor" stroke-width="0.6" opacity="0.6" />
+          <path d="M80 22V36M80 124V138M22 80H36M124 80H138" stroke="currentColor" stroke-width="1" />
+          <path d="M80 54L87 73L106 80L87 87L80 106L73 87L54 80L73 73L80 54Z" stroke="currentColor" stroke-width="1.2" />
+          <circle cx="80" cy="80" r="5" stroke="currentColor" stroke-width="1.2" />
+        </svg>
+      </div>
+    </div>
+    <OrnamentRule class="" />
+  </div>
+</section>

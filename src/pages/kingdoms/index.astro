@@ -1,0 +1,689 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import OrnamentRule from '@/components/OrnamentRule.astro';
+import { currentKingdoms, archiveKingdoms, kingdomStyle } from '@/lib/kingdoms';
+import { url, absoluteUrl } from '@/lib/url';
+
+const description = 'The kingdoms of BlackArchive: Vlossaire, Sylpharis, Arcania, and Frosthearth, plus the fallen records of Hushpierre and ancient Alcnaria. Lore from the official Discord.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Kingdoms of BlackArchive',
+  description,
+  url: absoluteUrl('/kingdoms/'),
+  isPartOf: { '@type': 'WebSite', name: 'BlackArchive', url: absoluteUrl('/') },
+  hasPart: currentKingdoms.map((k) => ({
+    '@type': 'Article',
+    headline: k.name,
+    url: absoluteUrl(`/kingdoms/${k.slug}/`),
+    description: k.summary,
+  })),
+};
+---
+
+<BaseLayout title="Kingdoms | BlackArchive" description={description} jsonLd={jsonLd}>
+  <PageHero
+    eyebrow="The Crowns of Sepherune"
+    title="Kingdoms"
+    lede="Four realms stand across Sepherune after the fall of Alcnaria. Each answers the broken world in its own way. Two older crowns remain in the archive: one disbanded, one ancient beyond memory."
+    crumbs={[{ label: 'Home', href: url('/') }, { label: 'Kingdoms' }]}
+    meta={[`${currentKingdoms.length} current realms`, `${archiveKingdoms.length} fallen records`, 'Official Discord lore']}
+  />
+
+  <!-- Current realms -->
+  <section class="section realms-section" aria-labelledby="realms-title">
+    <div class="shell shell--wide">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">The Act II realms</p>
+          <h2 id="realms-title">Four crowns, four answers</h2>
+        </div>
+        <div class="section-head__aside">
+          <p>
+            Ten years after the rise of the kingdoms, the First Requiem remains unanswered. Vlossaire listens to
+            nature, Sylpharis follows the shadows, Arcania engineers a way through, and Frosthearth prepares to endure.
+          </p>
+        </div>
+      </div>
+
+      <div class="realm-roll">
+        {currentKingdoms.map((kingdom, index) => (
+          <article
+            class:list={['realm-row', { 'realm-row--reverse': index % 2 === 1 }]}
+            style={kingdomStyle(kingdom)}
+            aria-labelledby={`realm-${kingdom.slug}`}
+          >
+            <div class="realm-plate">
+              {kingdom.heraldry.cityImage && (
+                <img class="realm-plate__vista" src={url(kingdom.heraldry.cityImage)} alt="" width="512" height="896" loading="lazy" aria-hidden="true" />
+              )}
+              <div class="realm-plate__glow" aria-hidden="true"></div>
+              <figure class="realm-banner">
+                {kingdom.heraldry.bannerImage && (
+                  <img
+                    src={url(kingdom.heraldry.bannerImage)}
+                    alt={kingdom.heraldry.bannerAlt || `Banner of ${kingdom.name}`}
+                    width={kingdom.slug === 'arcania' ? 293 : kingdom.slug === 'sylpharis' ? 277 : kingdom.slug === 'frosthearth' ? 188 : 253}
+                    height="624"
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                  />
+                )}
+              </figure>
+              {kingdom.heraldry.crestImage && (
+                <figure class="realm-crest">
+                  <img
+                    src={url(kingdom.heraldry.crestImage)}
+                    alt={kingdom.heraldry.crestAlt || ''}
+                    width="431"
+                    height="431"
+                    loading="lazy"
+                  />
+                </figure>
+              )}
+            </div>
+
+            <div class="realm-copy">
+              <div class="realm-copy__meta">
+                <span class="tag tag--realm">{kingdom.realm}</span>
+                <span class="realm-index" aria-hidden="true">{String(index + 1).padStart(2, '0')} / 04</span>
+              </div>
+              <h3 id={`realm-${kingdom.slug}`}>
+                <a href={url(`/kingdoms/${kingdom.slug}/`)}>{kingdom.name}</a>
+              </h3>
+              {kingdom.motto && (
+                <p class="realm-motto">“{kingdom.motto}”</p>
+              )}
+              <p class="realm-summary">{kingdom.summary}</p>
+
+              <dl class="realm-ledger">
+                <div>
+                  <dt>Sovereign</dt>
+                  <dd>{kingdom.figures[0]?.name}</dd>
+                </div>
+                <div>
+                  <dt>Known for</dt>
+                  <dd>{kingdom.profile?.values.slice(0, 4).join(', ') || 'Strength, resilience, independence, protection'}</dd>
+                </div>
+                {'profile' in kingdom && kingdom.profile && (
+                  <div>
+                    <dt>Current focus</dt>
+                    <dd>{kingdom.profile.currentFocus}</dd>
+                  </div>
+                )}
+                {!kingdom.profile && (
+                  <div>
+                    <dt>Current focus</dt>
+                    <dd>Preparation: strengthening infrastructure, institutions, and defence in the frozen West.</dd>
+                  </div>
+                )}
+              </dl>
+
+              <div class="realm-copy__foot">
+                <a class="btn btn--outline btn--small" href={url(`/kingdoms/${kingdom.slug}/`)}>Open the {kingdom.shortName} chronicle</a>
+                {kingdom.heraldry.crestImage ? (
+                  <span class="realm-heraldry-note">Banner and crest from official artwork</span>
+                ) : (
+                  <span class="realm-heraldry-note">Banner from server map artwork; no crest published</span>
+                )}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Chronicle interlude -->
+  <section class="section section--ink-deep chronicle-interlude" aria-labelledby="sepherune-title">
+    <div class="shell shell--wide">
+      <div class="sephero-layout">
+        <div class="sephero-copy">
+          <p class="eyebrow">The Sepherune Chronicle</p>
+          <h2 id="sepherune-title">Before the crowns, there was the Archive.</h2>
+          <p class="lede">
+            The four realms were born from the collapse of ancient Alcnaria after the First Requiem, a wound that
+            corrupted everything within 105 kilometres of the Black Archive.
+          </p>
+          <p>
+            In Act I, four heirs of the Great Houses survive the fall of their kingdom and claim its broken continent.
+            In Act II, ten years later, reports reach the crowns of the Descendants: corrupted creatures that adapt,
+            watch, and learn.
+          </p>
+          <div class="btn-row" style="margin-top: 1.5rem;">
+            <a class="btn btn--gold" href={url('/wiki/act-i-rise-of-kingdoms/')}>Read Act I</a>
+            <a class="btn btn--outline" href={url('/wiki/act-ii-descendants-of-the-withered-rose/')}>Read Act II</a>
+          </div>
+        </div>
+        <figure class="chronicle-banner">
+          <img
+            src={url('/images/kingdoms/act2-plate.webp')}
+            alt="Act II archive title plate: Descendants of the Withered Rose, illustrated with a crimson rose, dark thorns, and falling petals in an ornate gilded frame"
+            width="1600"
+            height="640"
+            loading="lazy"
+          />
+          <figcaption>
+            Archive title plate for Act II, illustrated for this site. Read the original Act II thread in the official
+            BlackArchive Discord: <a href="https://discord.com/channels/947166375573598298/1560311689461637170/1560311689461637170" target="_blank" rel="noopener noreferrer">View the thread</a>.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fallen archive -->
+  <section class="section fallen-section" aria-labelledby="fallen-title">
+    <div class="shell shell--wide">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">The Fallen Archive</p>
+          <h2 id="fallen-title">Crowns that remain in the record</h2>
+        </div>
+        <div class="section-head__aside">
+          <p>
+            These pages preserve realms that no longer stand among the four. One was dissolved in August 2026. The
+            other survives only as the origin story of Sepherune.
+          </p>
+        </div>
+      </div>
+
+      <div class="fallen-grid">
+        {archiveKingdoms.map((kingdom) => (
+          <article class="fallen-card" style={kingdomStyle(kingdom)} aria-labelledby={`fallen-${kingdom.slug}`}>
+            <div class="fallen-card__art">
+              {kingdom.heraldry.bannerImage ? (
+                <img
+                  src={url(kingdom.heraldry.bannerImage)}
+                  alt={kingdom.heraldry.bannerAlt || `Banner of ${kingdom.name}`}
+                  width="253"
+                  height="624"
+                  loading="lazy"
+                />
+              ) : (
+                <div class="ancient-sigil" aria-hidden="true">
+                  <span class="ancient-sigil__ring"></span>
+                  <span class="ancient-sigil__star">✦</span>
+                  <span class="ancient-sigil__label">Alcnaria</span>
+                </div>
+              )}
+            </div>
+            <div class="fallen-card__body">
+              <p class="eyebrow">{kingdom.status === 'fallen' ? 'Disbanded 2026' : 'Ancient history'}</p>
+              <h3 id={`fallen-${kingdom.slug}`}>{kingdom.name}</h3>
+              <p class="fallen-card__realm">{kingdom.realm}</p>
+              <p>{kingdom.summary}</p>
+              <div class="fallen-card__foot">
+                <a class="btn btn--outline btn--small" href={url(`/kingdoms/${kingdom.slug}/`)}>Open the archive record</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <OrnamentRule style="margin-block: 2.6rem 1.5rem;" />
+      <div class="lore-standard">
+        <p>
+          <strong>How this record is kept.</strong> Kingdom names, profiles, Acts, and dates come from the official
+          BlackArchive Discord. Where the sources disagree, the disagreement is shown on the kingdom's page instead of
+          being smoothed over. Missing fields are marked as missing.
+        </p>
+        <a class="text-link" href={url('/wiki/sources-and-verification/')}>Read the editorial standard</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .realms-section {
+    background:
+      radial-gradient(ellipse 45% 30% at 12% 0%, rgba(216, 181, 108, 0.05), transparent 70%),
+      var(--ink-900);
+  }
+
+  .realm-roll {
+    display: grid;
+    gap: clamp(2.75rem, 6vw, 5.5rem);
+  }
+
+  .realm-row {
+    display: grid;
+    grid-template-columns: minmax(15rem, 0.62fr) minmax(0, 1.38fr);
+    gap: clamp(1.75rem, 4vw, 4rem);
+    align-items: center;
+    padding-top: clamp(2.5rem, 5vw, 4.5rem);
+    border-top: 1px solid var(--border-dark);
+  }
+
+  .realm-row:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .realm-row--reverse .realm-plate {
+    order: 2;
+  }
+
+  .realm-row--reverse .realm-copy {
+    order: 1;
+  }
+
+  .realm-plate {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    min-height: 31rem;
+    padding: 2rem 1.25rem;
+    border: 1px solid color-mix(in srgb, var(--realm-accent) 28%, var(--border-dark));
+    border-radius: var(--radius-sm);
+    background:
+      radial-gradient(ellipse 65% 50% at 50% 35%, color-mix(in srgb, var(--realm-accent) 24%, transparent), transparent 72%),
+      linear-gradient(180deg, #10131c, var(--ink-950));
+    overflow: hidden;
+  }
+
+  .realm-plate__vista {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 28%;
+    opacity: 0.24;
+    filter: saturate(0.8) blur(0.6px);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.65) 45%, transparent 92%);
+    mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.65) 45%, transparent 92%);
+    pointer-events: none;
+  }
+
+  .realm-plate::before {
+    content: '';
+    position: absolute;
+    inset: 0.6rem;
+    border: 1px solid color-mix(in srgb, var(--realm-accent) 22%, transparent);
+    pointer-events: none;
+  }
+
+  .realm-plate__glow {
+    position: absolute;
+    top: 12%;
+    left: 50%;
+    width: 16rem;
+    height: 16rem;
+    border: 1px solid color-mix(in srgb, var(--realm-accent) 22%, transparent);
+    border-radius: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 0 1.2rem color-mix(in srgb, var(--realm-accent) 5%, transparent);
+    pointer-events: none;
+  }
+
+  .realm-banner {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    filter: drop-shadow(0 20px 26px rgba(0, 0, 0, 0.55));
+  }
+
+  .realm-banner img {
+    width: auto;
+    height: clamp(24rem, 34vw, 29rem);
+    max-width: 100%;
+    object-fit: contain;
+  }
+
+  .realm-crest {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 2;
+    width: clamp(4.5rem, 7vw, 6rem);
+    margin: 0;
+    border-radius: 50%;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+  }
+
+  .realm-crest img {
+    width: 100%;
+    height: auto;
+    border-radius: 50%;
+  }
+
+  .realm-copy__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 1.5rem;
+  }
+
+  .realm-index {
+    color: var(--vellum-500);
+    font-family: var(--font-display);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+  }
+
+  .realm-copy h3 {
+    margin-top: 0.85rem;
+    font-size: clamp(2rem, 1.45rem + 2vw, 3.35rem);
+    line-height: 1.08;
+  }
+
+  .realm-copy h3 a {
+    color: var(--vellum-50);
+    text-decoration: none;
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+
+  .realm-copy h3 a:hover {
+    color: var(--realm-soft);
+  }
+
+  .realm-motto {
+    margin-top: 0.6rem;
+    color: var(--realm-soft);
+    font-family: var(--font-editorial);
+    font-size: clamp(1.18rem, 1.08rem + 0.45vw, 1.42rem);
+    font-style: italic;
+    line-height: 1.4;
+  }
+
+  .realm-summary {
+    max-width: 44rem;
+    margin-top: 1rem;
+    color: var(--vellum-300);
+    font-size: 1.02rem;
+    line-height: 1.75;
+  }
+
+  .realm-ledger {
+    display: grid;
+    gap: 0;
+    margin: 1.5rem 0 0;
+    border-top: 1px solid var(--border-dark);
+  }
+
+  .realm-ledger div {
+    display: grid;
+    grid-template-columns: 7.2rem minmax(0, 1fr);
+    gap: 0.5rem 1.25rem;
+    padding-block: 0.75rem;
+    border-bottom: 1px solid var(--border-dark);
+  }
+
+  .realm-ledger dt {
+    color: var(--realm-soft);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .realm-ledger dd {
+    margin: 0;
+    color: var(--vellum-300);
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .realm-copy__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin-top: 1.5rem;
+  }
+
+  .realm-copy__foot .btn {
+    border-color: color-mix(in srgb, var(--realm-accent) 50%, transparent);
+  }
+
+  .realm-copy__foot .btn:hover {
+    background: color-mix(in srgb, var(--realm-accent) 14%, transparent);
+    border-color: var(--realm-accent);
+  }
+
+  .realm-heraldry-note {
+    color: var(--vellum-500);
+    font-size: 0.78rem;
+  }
+
+  .sephero-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+
+  .sephero-copy h2 {
+    margin-top: 0.8rem;
+    max-width: 15ch;
+  }
+
+  .sephero-copy .lede {
+    margin-top: 1.15rem;
+  }
+
+  .sephero-copy > p:not(.eyebrow, .lede) {
+    margin-top: 1rem;
+    color: var(--vellum-400);
+    font-size: 0.95rem;
+    line-height: 1.72;
+  }
+
+  .chronicle-banner {
+    margin: 0;
+  }
+
+  .chronicle-banner img {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--border-dark-strong);
+    border-radius: var(--radius-xs);
+    box-shadow: var(--shadow-plate);
+  }
+
+  .chronicle-banner figcaption {
+    margin-top: 0.8rem;
+    color: var(--vellum-500);
+    font-size: 0.78rem;
+    line-height: 1.55;
+  }
+
+  .chronicle-banner figcaption a {
+    color: var(--gilt-300);
+  }
+
+  .fallen-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.35rem;
+  }
+
+  .fallen-card {
+    display: grid;
+    grid-template-columns: 10.5rem minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: stretch;
+    padding: 1.35rem;
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-sm);
+    background:
+      linear-gradient(140deg, color-mix(in srgb, var(--realm-accent) 7%, transparent), transparent 45%),
+      var(--ink-850);
+  }
+
+  .fallen-card__art {
+    display: grid;
+    place-items: center;
+    min-height: 18rem;
+    border: 1px solid color-mix(in srgb, var(--realm-accent) 22%, var(--border-dark));
+    border-radius: var(--radius-xs);
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 35%, color-mix(in srgb, var(--realm-accent) 16%, transparent), transparent 75%),
+      var(--ink-950);
+    overflow: hidden;
+  }
+
+  .fallen-card__art img {
+    width: auto;
+    height: 18rem;
+    max-width: 100%;
+    object-fit: contain;
+  }
+
+  .ancient-sigil {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 10rem;
+    aspect-ratio: 1;
+    text-align: center;
+  }
+
+  .ancient-sigil__ring {
+    position: absolute;
+    inset: 0;
+    border: 1px solid color-mix(in srgb, var(--realm-accent) 55%, transparent);
+    border-radius: 50%;
+    box-shadow: 0 0 0 0.6rem rgba(216, 181, 108, 0.04), inset 0 0 0 0.5rem rgba(216, 181, 108, 0.05);
+  }
+
+  .ancient-sigil__star {
+    color: var(--realm-soft);
+    font-size: 2.4rem;
+    line-height: 1;
+    transform: translateY(-0.7rem);
+  }
+
+  .ancient-sigil__label {
+    position: absolute;
+    bottom: 1.9rem;
+    color: var(--gilt-300);
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .fallen-card__body {
+    display: flex;
+    flex-direction: column;
+    padding-block: 0.35rem;
+  }
+
+  .fallen-card__body .eyebrow {
+    font-size: 0.64rem;
+  }
+
+  .fallen-card__body .eyebrow::before {
+    display: none;
+  }
+
+  .fallen-card h3 {
+    margin-top: 0.45rem;
+    font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+    line-height: 1.15;
+  }
+
+  .fallen-card__realm {
+    margin-top: 0.3rem;
+    color: var(--realm-soft);
+    font-family: var(--font-editorial);
+    font-size: 1.08rem;
+    font-style: italic;
+  }
+
+  .fallen-card__body > p:not(.eyebrow, .fallen-card__realm) {
+    margin-top: 0.75rem;
+    color: var(--vellum-400);
+    font-size: 0.9rem;
+    line-height: 1.68;
+  }
+
+  .fallen-card__foot {
+    margin-top: auto;
+    padding-top: 1.1rem;
+  }
+
+  .fallen-card__foot .btn {
+    border-color: color-mix(in srgb, var(--realm-accent) 45%, transparent);
+  }
+
+  .lore-standard {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem 2rem;
+  }
+
+  .lore-standard p {
+    flex: 1;
+    min-width: 16rem;
+    max-width: 52rem;
+    color: var(--vellum-400);
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+
+  .lore-standard strong {
+    color: var(--vellum-200);
+  }
+
+  @media (max-width: 1080px) {
+    .fallen-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .realm-row,
+    .sephero-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .realm-row--reverse .realm-plate,
+    .realm-row--reverse .realm-copy {
+      order: initial;
+    }
+
+    .realm-plate {
+      min-height: 0;
+      padding-block: 2.2rem;
+    }
+
+    .realm-banner img {
+      height: clamp(22rem, 62vw, 28rem);
+    }
+
+    .realm-crest {
+      width: 4.75rem;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .fallen-card {
+      grid-template-columns: 1fr;
+    }
+
+    .fallen-card__art {
+      min-height: 0;
+      padding-block: 1.5rem;
+    }
+
+    .fallen-card__art img {
+      height: 19rem;
+    }
+
+    .realm-ledger div {
+      grid-template-columns: 1fr;
+      gap: 0.15rem;
+    }
+  }
+</style>

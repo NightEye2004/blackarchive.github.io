@@ -1,0 +1,94 @@
+[
+  {
+    "id": "bedrock-resource-pack-presets",
+    "date": "2026-12-22",
+    "title": "Bedrock Resource Pack Presets",
+    "category": "Changelog",
+    "summary": "Bedrock players can now choose between Full Animation and No Animation through the /pickpack menu in the Quality dropdown. No Animation is the default preset.",
+    "sourceLabel": "Discord changelogs",
+    "sourceUrl": "https://discord.com/channels/947166375573598298/1510635000893014017",
+    "featured": true
+  },
+  {
+    "id": "java-resource-pack-presets",
+    "date": "2026-12-21",
+    "title": "Resource Pack Presets for Java",
+    "category": "Changelog",
+    "summary": "Java players can run /nexo multipack to open four presets: High quality, Balanced, Performance, and Low-end. Only one preset can be active at a time, and the pack rebuilds when the menu closes. The feature was still in testing at announcement, with Bedrock support listed as coming soon.",
+    "sourceLabel": "Discord changelogs",
+    "sourceUrl": "https://discord.com/channels/947166375573598298/1510635000893014017",
+    "featured": true
+  },
+  {
+    "id": "new-titles-and-cosmetics",
+    "date": "2026-12-12",
+    "title": "New Titles and Cosmetics for the Sixth Month",
+    "category": "Store",
+    "summary": "BlackArchive marked six months with new High Nobility titles, permanent price cuts for Lesser Nobility (Viscount 250 PHP, previously 300; Count 350 PHP, previously 420), and time-limited cosmetics. The announcement lists Marquess at 450 PHP, Duke at 550 PHP, and Grand Duke at 700 PHP for December, and says every peso spent goes directly toward server funds. The titles channel still shows different High Nobility prices, so confirm before buying.",
+    "sourceLabel": "Discord newspaper",
+    "sourceUrl": "https://discord.com/channels/947166375573598298/947166375972048917/1581278269158989965",
+    "featured": true
+  },
+  {
+    "id": "emergency-maintenance-kingdoms",
+    "date": "2026-12-08",
+    "title": "Emergency Maintenance: Kingdom Data Reset",
+    "category": "Maintenance",
+    "summary": "Kingdom plugin issues caused a total reset of kingdom claimed lands, resource points, banks, and other related features. The announcement states that player progress and builds were safe, and encouraged the community to use the downtime for events and rest.",
+    "sourceLabel": "Discord newspaper",
+    "sourceUrl": "https://discord.com/channels/947166375573598298/947166375972048917/1579960996909547606",
+    "featured": true
+  },
+  {
+    "id": "founder-note-november",
+    "date": "2026-11-27",
+    "title": "A Little Something from the Founder",
+    "category": "Community",
+    "summary": "A founder letter announced January 2027 giveaways of 3x Discord Nitro Boost and 3x Nitro Classic, a guaranteed Nitro Boost for the December Top Voter, and ₱100 GCash for each of the top 10 December players. Full conditions are in the giveaways channel, and the letter notes possible delays.",
+    "sourceLabel": "Discord newspaper",
+    "sourceUrl": "https://discord.com/channels/947166375573598298/947166375972048917/1575877977307349064",
+    "featured": false
+  },
+  {
+    "id": "christmas-build-competition",
+    "date": "2026-11-18",
+    "title": "Christmas Build Competition",
+    "category": "Event",
+    "summary": "A Christmas Tavern build competition opened for solo players or teams of up to three. Entries use a 35 by 35 block plot inspected by Event Staff before building, with judging on 19 December 2026. First place per player included the full set of new Christmas cosmetics, 30,000 in-game money, keys, and 15,000 kingdom resource points.",
+    "sourceLabel": "Discord events",
+    "sourceUrl": "https://discord.com/channels/947166375573598298/1572566584952623185/1572566584952623185",
+    "featured": false
+  },
+  {
+    "id": "one-thousand-players",
+    "date": "2026-11-10",
+    "title": "Happy 1K Players",
+    "category": "Milestone",
+    "summary": "BlackArchive shared a milestone graphic celebrating 1,000 players.",
+    "sourceLabel": "Discord newspaper",
+    "sourceUrl": "https://discord.com/channels/947166375573598298/947166375972048917/1569711453290627174",
+    "featured": false,
+    "image": "/images/news/happy-1k-players.webp",
+    "imageAlt": "Official BlackArchive graphic celebrating 1,000 players"
+  },
+  {
+    "id": "java-texture-pack",
+    "date": "2026-11-04",
+    "title": "BlackArchive Texture Pack for Java",
+    "category": "Guide",
+    "summary": "An official texture pack post for Java Edition players. It advises disabling the server resource pack first and links a download hosted on Dropbox.",
+    "sourceLabel": "Discord newspaper",
+    "sourceUrl": "https://discord.com/channels/947166375573598298/947166375972048917/1567680104090566827",
+    "featured": false
+  },
+  {
+    "id": "vote-and-leaderboards-changelog",
+    "date": "2026-05-31",
+    "title": "Rise of Kingdoms: Act I Tweak and Peak Update",
+    "category": "Changelog",
+    "summary": "Changelog v0.01 covered revamped crates, daily rewards, custom enchantments, PinataParty rewards, TimeVote, Graves, pickup for villagers and friendly mobs, a Queen rank, /vote, the Auction House, and monthly leaderboards. One Player Sleep was removed and performance settings were adjusted.",
+    "sourceLabel": "Discord changelogs",
+    "sourceUrl": "https://discord.com/channels/947166375573598298/1510635000893014017",
+    "featured": false
+  }
+]

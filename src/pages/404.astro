@@ -1,0 +1,118 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BrandMark from '@/components/BrandMark.astro';
+import { url } from '@/lib/url';
+---
+
+<BaseLayout
+  title="Page Not Found | BlackArchive"
+  description="This folio is missing from the BlackArchive. Return to the catalogue, the kingdoms, or the wiki."
+  noindex={true}
+>
+  <section class="missing">
+    <div class="shell shell--narrow missing__inner">
+      <BrandMark class="missing__mark" />
+      <p class="eyebrow">Folio not found</p>
+      <p class="missing__code" aria-hidden="true">404</p>
+      <h1>Lost in the Stacks</h1>
+      <p class="lede missing__lede">
+        This page has slipped from the catalogue. The seal is intact, but no folio answers to this address.
+      </p>
+      <div class="btn-row missing__actions">
+        <a class="btn btn--gold" href={url('/')}>Return to the Archive</a>
+        <a class="btn btn--outline" href={url('/wiki/')}>Search the Wiki</a>
+        <a class="btn btn--outline" href={url('/cosmetics/')}>Browse Cosmetics</a>
+      </div>
+      <nav class="missing__links" aria-label="Popular destinations">
+        <a href={url('/kingdoms/')}>Kingdoms</a>
+        <a href={url('/news/')}>Chronicle</a>
+        <a href={url('/voting/')}>Vote</a>
+        <a href={url('/rules/')}>Rules</a>
+      </nav>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .missing {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: clamp(36rem, 72dvh, 48rem);
+    padding-block: clamp(3rem, 7vw, 6rem);
+    background:
+      radial-gradient(ellipse 55% 60% at 50% 40%, rgba(216, 181, 108, 0.1), transparent 70%),
+      var(--ink-950);
+    overflow: hidden;
+  }
+
+  .missing__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  :global(.missing__mark) {
+    width: 4rem;
+    height: 4rem;
+    color: var(--gilt-400);
+    margin-bottom: 1.4rem;
+  }
+
+  .missing__inner .eyebrow::before {
+    display: none;
+  }
+
+  .missing__code {
+    margin: 1rem 0 -0.6rem;
+    color: transparent;
+    font-family: var(--font-display);
+    font-size: clamp(5.5rem, 13vw, 10.5rem);
+    font-weight: 700;
+    line-height: 1;
+    -webkit-text-stroke: 1px rgba(216, 181, 108, 0.32);
+    letter-spacing: 0.08em;
+    user-select: none;
+  }
+
+  .missing h1 {
+    font-size: var(--step-3);
+  }
+
+  .missing__lede {
+    max-width: 33rem;
+    margin-top: 1.1rem;
+    color: var(--vellum-300);
+  }
+
+  .missing__actions {
+    justify-content: center;
+    margin-top: 2rem;
+  }
+
+  .missing__links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem 1.6rem;
+    margin-top: 1.7rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--border-dark);
+  }
+
+  .missing__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    color: var(--vellum-300);
+    font-size: 0.78rem;
+    letter-spacing: 0.13em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .missing__links a:hover {
+    color: var(--gilt-300);
+  }
+</style>

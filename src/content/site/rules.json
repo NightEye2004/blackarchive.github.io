@@ -1,0 +1,160 @@
+{
+  "source": {
+    "channel": "rules",
+    "channelId": "947502283254534154",
+    "messageIds": [
+      "1484521791283269723",
+      "1484522011744145408",
+      "1484522199703355394",
+      "1484525916813135973"
+    ],
+    "url": "https://discord.com/channels/947166375573598298/947502283254534154/1484521791283269723",
+    "posted": "20 March 2026"
+  },
+  "intro": "These are the rules of BlackArchive as published in the official Discord rules channel. They are organised here into readable sections. The meaning has not been changed. Where the source uses a specific term or consequence, that wording is kept.",
+  "acknowledgment": {
+    "title": "Acknowledgment",
+    "text": "By reacting to the confirmation tick in the rules channel, you confirm that you have read, understood, and agreed to abide by these Terms and Conditions. You acknowledge that it is your responsibility to stay informed of any updates and to follow all rules at all times. Failure to comply may result in appropriate actions taken at the discretion of the staff.",
+    "sourceUrl": "https://discord.com/channels/947166375573598298/947502283254534154/1484525916813135973"
+  },
+  "categories": [
+    {
+      "id": "server-rules",
+      "title": "Server Rules & Guidelines",
+      "kicker": "General and text chat",
+      "groups": [
+        {
+          "title": "General Rules",
+          "rules": [
+            "No blank, inappropriate, sexually explicit, offensive, or unreadable nicknames.",
+            "No blank, inappropriate, sexually explicit, or offensive profile pictures.",
+            "Staff reserve the right to change nicknames if necessary.",
+            "Staff may act at their own discretion, even in situations not clearly covered by the rules.",
+            "Do not exploit loopholes in the rules; report them instead.",
+            "No direct messaging (DMs) other members without consent.",
+            "Rules apply to both server chats and DMs related to the server.",
+            "No inviting or using unofficial bots.",
+            "No bugs, exploits, glitches, hacks, or abuse of game or server mechanics."
+          ]
+        },
+        {
+          "title": "Text Chat Rules",
+          "rules": [
+            "Respect moderators and staff. Do not argue, harass, or publicly question decisions.",
+            "No asking to be granted roles or moderator roles.",
+            "@mention the moderators for support.",
+            "Contact the moderators under designated channels for support.",
+            "No @everyone or @here mentioning without permission.",
+            "Do not spam or repeatedly @mention moderators.",
+            "No sexually explicit, pornographic, NSFW, or illegal content.",
+            "No hacking, modding, homebrew, exploits, or cheat discussions.",
+            "No publishing of personal information (real names, addresses, emails, passwords, bank account and credit card information, etc.).",
+            "No harassment, threats, or personal attacks.",
+            "No racism, sexism, hate speech, or discrimination of any kind.",
+            "Avoid excessive profanity and keep language appropriate.",
+            "No religious or political discussions.",
+            "No flirting, dating, or romance.",
+            "No trolling, flaming, or flame wars."
+          ]
+        }
+      ],
+      "sourceUrl": "https://discord.com/channels/947166375573598298/947502283254534154/1484521791283269723"
+    },
+    {
+      "id": "general-etiquette",
+      "title": "General Etiquette",
+      "kicker": "Community conduct",
+      "intro": "While Discord's Terms of Service address severe violations, many other forms of behaviour must also be regulated to maintain order. These guidelines aim to foster a safe, welcoming, and respectful environment for all members, regardless of race, gender, or background, while balancing freedom of expression with the need for structure and moderation. In addition to Discord's rules, the behaviours listed below are strictly prohibited.",
+      "rules": [
+        {
+          "name": "Trolling",
+          "text": "Disrupting conversations, intentionally causing annoyance, making others uncomfortable, or deliberately attempting to provoke conflict. This rule allows staff to take action against general disruptive behaviour even when no specific rule is targeted."
+        },
+        {
+          "name": "Offensive or Controversial Topics",
+          "text": "Engaging in discussions involving politics, religion, violence, rape, suicide or self-harm, school shootings, hate speech, racial slurs, sexist, homophobic, or similar harmful remarks. The scope of enforcement may vary based on staff discretion and server policy."
+        },
+        {
+          "name": "Elitism",
+          "text": "Belittling or insulting members based on the games they play, their playstyle, or the version of a game they use, especially in servers with multiple regions or versions."
+        },
+        {
+          "name": "Disrespecting Server Staff",
+          "text": "Insulting moderators or staff members, or becoming aggressive or uncooperative after being warned. Constructive discussion may be allowed, but staff may require conversations to move to private messages or be ended when necessary."
+        },
+        {
+          "name": "Incitement",
+          "text": "Encouraging others to break rules, instigating hostility, or promoting conflicts between members either directly or indirectly."
+        },
+        {
+          "name": "Punishment Evasion",
+          "text": "Attempting to avoid disciplinary actions by using alternate accounts or other methods. This behaviour may result in immediate and severe punishment, including permanent bans, and may be reported to Discord Trust & Safety."
+        },
+        {
+          "name": "Inappropriate User Profiles",
+          "text": "Profile pictures, display names, and custom statuses must be readable, safe for work, and in line with server rules. Impersonation, offensive content, hoisted names, or profiles used for harassment, spam, or scams are not allowed."
+        },
+        {
+          "name": "Advertisement",
+          "text": "Promoting personal social media, Discord servers, or other content without staff approval. Members wishing to advertise should contact a moderator privately."
+        },
+        {
+          "name": "Use of Unofficial Languages",
+          "text": "Communicating in languages outside the server's official language is not permitted, as this prevents proper moderation and may be used to bypass staff oversight."
+        }
+      ],
+      "sourceUrl": "https://discord.com/channels/947166375573598298/947502283254534154/1484522011744145408"
+    },
+    {
+      "id": "other-offenses",
+      "title": "Other Rules & Offenses",
+      "kicker": "Additional rules across Discord and the server",
+      "intro": "By staying in BlackArchive, you agree to follow all rules below. Staff decisions are final. Public arguments may result in further punishment.",
+      "rules": [
+        { "name": "NSFW / Shocking Content", "text": "No pornographic, gore, or disturbing content." },
+        { "name": "Spam / Flood / Caps", "text": "Avoid repeated messages, unnecessary pings, or excessive caps." },
+        { "name": "Advertising", "text": "No promoting servers, links, or services without permission." },
+        { "name": "Impersonation", "text": "Do not pretend to be staff or another member." },
+        { "name": "Misinformation / Trolling", "text": "Intentionally misleading or baiting users is not allowed." },
+        { "name": "Respect Privacy", "text": "No sharing personal info (yours or others)." },
+        { "name": "Threats / Harm", "text": "Any threats (violence, doxxing, self-harm) are strictly prohibited." },
+        { "name": "Follow Discord TOS", "text": "All users must comply with Discord's official guidelines." }
+      ],
+      "sourceUrl": "https://discord.com/channels/947166375573598298/947502283254534154/1484522199703355394"
+    }
+  ],
+  "sanctions": {
+    "intro": "The official rules channel publishes the following action sequences for chat and in-game offences. They are reproduced in order.",
+    "chat": [
+      { "offense": "Minor Spam / Caps", "tiers": ["Warn", "15m", "30m", "2h"] },
+      { "offense": "Flood / Disruption", "tiers": ["15m", "30m", "1h", "24h"] },
+      { "offense": "Toxicity / Harassment", "tiers": ["30m", "1h", "24h", "3d Ban"] },
+      { "offense": "Advertising", "tiers": ["1h", "24h", "7d", "Permanent"] },
+      { "offense": "Filter Bypass", "tiers": ["15m", "30m", "1h", "24h"] },
+      { "offense": "Impersonation", "tiers": ["3h", "1d", "Permanent"] },
+      { "offense": "Lying to Staff", "tiers": ["3h", "12h", "3d", "7d"] },
+      { "offense": "Hate Speech", "tiers": ["7d", "30d", "Permanent"] },
+      { "offense": "Personal Info Leak", "tiers": ["15d", "30d", "Permanent"] },
+      { "offense": "Mute/Ban Evasion", "tiers": ["1d", "3d", "7d", "Permanent"] }
+    ],
+    "ingame": [
+      { "offense": "Hacking / Cheats", "tiers": ["7d", "30d", "Permanent"] },
+      { "offense": "Exploits / Bug Abuse", "tiers": ["1d", "7d", "30d", "Permanent"] },
+      { "offense": "Griefing / Stealing", "tiers": ["1d", "7d", "Permanent"] },
+      { "offense": "Insiding / Espionage", "tiers": ["12h", "1d", "3d", "7d"] },
+      { "offense": "Alt Abuse (Max 3)", "tiers": ["1d", "7d", "30d", "Permanent"] },
+      { "offense": "Server Lag / Abuse", "tiers": ["14d", "Permanent", "Blacklist"] },
+      { "offense": "IRL Scamming", "tiers": ["14d", "Permanent"] },
+      { "offense": "Ban Evasion", "tiers": ["Permanent Ban"] },
+      { "offense": "Cyber Attacks / Doxxing", "tiers": ["Permanent", "Blacklist"] }
+    ]
+  },
+  "enforcement": [
+    "Staff may skip punishment tiers depending on severity.",
+    "Repeated offenses result in harsher penalties.",
+    "Severe violations result in an immediate permanent ban.",
+    "Appeals may be submitted through proper channels only.",
+    "Ignorance of rules is not an excuse."
+  ],
+  "finalNotice": "All punishments are subject to staff discretion. If you have concerns, use the proper channels. Unnecessary complaints or public disputes may result in further action. BlackArchive is a living archive: your actions become part of its story. Choose wisely."
+}

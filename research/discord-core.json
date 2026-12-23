@@ -1,0 +1,508 @@
+{
+  "guild_id": "947166375573598298",
+  "guild_name": "BlackArchive",
+  "researched_at": "2026-12-23",
+  "access": "ba-mcp read-only Discord tools; all reads passed guild_id 947166375573598298",
+  "channels": {
+    "info": {"id": "1481278011067203687", "name": "˚⊹📚ଓ﹕info‧₊˚⤾", "type": "text"},
+    "rules": {"id": "947502283254534154", "name": "╭‧-∘࿔﹕rules﹕‧₊˚⤾", "type": "text"},
+    "vote_links": {"id": "1484134674719707227", "name": "┊✩‧﹕vote-links﹕‧₊˚⤾", "type": "text"},
+    "titles": {"id": "1577328573872611368", "name": "┊✩‧﹕titles﹕‧₊˚⤾", "type": "text"},
+    "time_limited": {"id": "1577345687538901022", "name": "┊✩‧﹕time—limited﹕‧₊˚⤾", "type": "forum"},
+    "wiki": {"id": "1484171168721145897", "name": "╭‧-∘࿔﹕wiki﹕‧₊˚⤾", "type": "forum"},
+    "newspaper": {"id": "947166375972048917", "name": "╭‧-∘࿔﹕newspaper﹕‧₊˚⤾", "type": "forum"},
+    "events": {"id": "1519645599417368726", "name": "┊✩‧﹕events﹕‧₊˚⤾", "type": "forum"},
+    "changelogs": {"id": "1510635000893014017", "name": "┊✩‧﹕changelogs﹕₊˚⤾", "type": "text"},
+    "create_ticket": {"id": "947166376940945471", "name": "╭‧-∘࿔﹕create—ticket﹕‧₊˚⤾", "type": "text"},
+    "pay_here": {"id": "1484503572824592384", "name": "╭‧-∘࿔﹕pay—here﹕‧₊˚⤾", "type": "text"}
+  },
+  "general_info": {
+    "channel_id": "1481278011067203687",
+    "message_count": 4,
+    "coverage": "complete",
+    "messages": [
+      {
+        "id": "1489224179092947076",
+        "date": "2026-04-02T11:25:12Z",
+        "edited": "2026-10-20T09:15:00Z",
+        "author": "Zanzhou",
+        "topic": "BlackArchive | Fantasy Roleplay",
+        "url": "https://discord.com/channels/947166375573598298/1481278011067203687/1489224179092947076",
+        "offers": [
+          "Fantasy Roleplay Experience",
+          "Open-Lore & Worldbuilding",
+          "Kingdoms, Politics, & Betrayals",
+          "Custom World & Hidden Locations",
+          "Custom Items, Mobs & Systems",
+          "Story-Driven Progression",
+          "Player Impact & Choices Matter",
+          "Evolving World Events",
+          "Unique Mechanics & Features",
+          "And much more waiting to be revealed…"
+        ],
+        "java_ips": ["play.blackarchive.fun", "blackarchive.usga.me"],
+        "bedrock_ips": ["play.blackarchive.fun", "blackarchive.usga.me"],
+        "bedrock_port": "12009",
+        "invite": "https://discord.com/invite/RVp4VkS6TP"
+      },
+      {
+        "id": "1481609364719534150",
+        "date": "2026-03-12T11:06:39Z",
+        "edited": "2026-03-19T12:36:53Z",
+        "author": "Zanzhou",
+        "topic": "BlackArchive | Booster Info",
+        "url": "https://discord.com/channels/947166375573598298/1481278011067203687/1481609364719534150",
+        "boost_once": ["role <@&1481277072348282933>", "External Emojis", "Sidebar Display Name (Non-Player)", "Change Nickname", "Bypasses Giveaway Requirements"],
+        "boost_twice_additional": ["Host Giveaways", "Events Shoutout", "50K Ingame Money", "Free 1x Regular Cosmetics (Armor + Wings)"],
+        "notes": ["Perks & Benefits are all subject for change, we will notify you for any changes made", "Please claim your rewards on <#947727693498187827> and ping the owner <@832267895836508210>"]
+      },
+      {
+        "id": "1481608645925015593",
+        "date": "2026-03-12T11:03:48Z",
+        "edited": "2026-03-19T12:36:05Z",
+        "author": "Zanzhou",
+        "topic": "BlackArchive | Community Features",
+        "url": "https://discord.com/channels/947166375573598298/1481278011067203687/1481608645925015593",
+        "features": [
+          "Safe Space & Supportive Environment",
+          "Social Hangouts, Bonding & Community Interaction",
+          "SFW & Non-Toxic Atmosphere",
+          "Friendly and Welcoming Members",
+          "Community Events & Server Activities",
+          "A Place to Meet New Friends & Connect With Others",
+          "Platform for Streamers, YouTubers, & other Content Creators",
+          "Channels for Conversations, Chilling & Community Talks",
+          "Music & Voice Chat Hangouts",
+          "A Space for Sharing Talents, Builds & Creativity",
+          "Support Channels for Members Who Need Someone to Talk To"
+        ]
+      },
+      {
+        "id": "1481608270534934683",
+        "date": "2026-03-12T11:02:18Z",
+        "edited": "2026-08-22T13:32:10Z",
+        "author": "Zanzhou",
+        "topic": "BlackArchive | Server Information",
+        "url": "https://discord.com/channels/947166375573598298/1481278011067203687/1481608270534934683",
+        "history": "Founded by <@832267895836508210>; Discord established March 28, 2026; Minecraft server launched May 26, 2026; Co-Owners <@495880581167448065> and <@685716238671937676> handled General Management.",
+        "links": {
+          "discord": "https://discord.gg/RVp4VkS6TP",
+          "tiktok": "https://www.tiktok.com/@official.blackarchive",
+          "email": "official.blackarchive@gmail.com"
+        },
+        "motto": "Create your story. Leave your legacy."
+      }
+    ]
+  },
+  "rules": {
+    "channel_id": "947502283254534154",
+    "message_count": 4,
+    "coverage": "complete",
+    "reading_order": ["1484521791283269723", "1484522011744145408", "1484522199703355394", "1484525916813135973"],
+    "messages": [
+      {"id": "1484521791283269723", "date": "2026-03-20T11:59:36Z", "title": "BlackArchive | Server Rules & Guidelines", "url": "https://discord.com/channels/947166375573598298/947502283254534154/1484521791283269723"},
+      {"id": "1484522011744145408", "date": "2026-03-20T12:00:28Z", "title": "GENERAL ETIQUETTE", "url": "https://discord.com/channels/947166375573598298/947502283254534154/1484522011744145408"},
+      {"id": "1484522199703355394", "date": "2026-03-20T12:01:13Z", "edited": "2026-03-20T12:14:04Z", "title": "BlackArchive Other Rules & Offenses", "url": "https://discord.com/channels/947166375573598298/947502283254534154/1484522199703355394"},
+      {"id": "1484525916813135973", "date": "2026-03-20T12:15:59Z", "title": "Acknowledgment", "url": "https://discord.com/channels/947166375573598298/947502283254534154/1484525916813135973"}
+    ],
+    "categories": {
+      "general_rules": [
+        "No blank, inappropriate, sexually explicit, offensive, or unreadable nicknames.",
+        "No blank, inappropriate, sexually explicit, or offensive profile pictures.",
+        "Staffs reserve the right to change nicknames if necessary.",
+        "Staffs may act at their own discretion, even in situations not clearly covered by the rules.",
+        "Do not exploit loopholes in the rules, report them instead.",
+        "No direct messaging (DMs) other members without consent.",
+        "Rules apply to both server chats and DMs related to the server.",
+        "No inviting or using unofficial bots.",
+        "No bugs, exploits, glitches, hacks, or abuse of game/server mechanics."
+      ],
+      "text_chat_rules": [
+        "Respect moderators and staff, do not argue, harass, or publicly question decisions.",
+        "No asking to be granted roles or moderator roles.",
+        "@mention the moderators for support.",
+        "Contact the moderators under designated channels for support.",
+        "No @everyone / @here mentioning without permission.",
+        "Do not spam or repeatedly @mention moderators.",
+        "No sexually explicit, pornographic, NSFW, or illegal content.",
+        "No hacking, modding, homebrew, exploits, or cheat discussions.",
+        "No publishing of personal information (real names, addresses, emails, passwords, bank account and credit card information, etc.).",
+        "No harassment, threats, or personal attacks.",
+        "No racism, sexism, hate speech, or discrimination of any kind.",
+        "Avoid excessive profanity, keep language appropriate.",
+        "No religious or political discussions.",
+        "No flirting, dating, or romance.",
+        "No trolling, flaming, or flame wars."
+      ],
+      "etiquette": [
+        "Trolling: Disrupting conversations, intentionally causing annoyance, making others uncomfortable, or deliberately attempting to provoke conflict.",
+        "Offensive or Controversial Topics: politics, religion, violence, rape, suicide or self-harm, school shootings, hate speech, racial slurs, sexist, homophobic, or similar harmful remarks.",
+        "Elitism: Belittling or insulting members based on the games they play, their playstyle, or the version of a game they use.",
+        "Disrespecting Server Staff: Insulting moderators or staff, or becoming aggressive or uncooperative after being warned.",
+        "Incitement: Encouraging others to break rules, instigating hostility, or promoting conflicts between members.",
+        "Punishment Evasion: Attempting to avoid disciplinary actions by using alternate accounts or other methods; may be reported to Discord Trust & Safety.",
+        "Inappropriate User Profiles: Profile pictures, display names, and custom statuses must be readable, safe for work, and in line with server rules.",
+        "Advertisement: Promoting personal social media, Discord servers, or other content without staff approval.",
+        "Use of Unofficial Languages: Communicating in languages outside the server's official language is not permitted."
+      ],
+      "other_rules": [
+        "NSFW / Shocking Content: No pornographic, gore, or disturbing content.",
+        "Spam / Flood / Caps: Avoid repeated messages, unnecessary pings, or excessive caps.",
+        "Advertising: No promoting servers, links, or services without permission.",
+        "Impersonation: Do not pretend to be staff or another member.",
+        "Misinformation / Trolling: Intentionally misleading or baiting users is not allowed.",
+        "Respect Privacy: No sharing personal info (yours or others).",
+        "Threats / Harm: Any threats (violence, doxxing, self-harm) are strictly prohibited.",
+        "Follow Discord TOS: All users must comply with Discord's official guidelines."
+      ]
+    },
+    "punishments": {
+      "chat": [
+        {"offense": "Minor Spam / Caps", "tiers": "Warn → 15m → 30m → 2h"},
+        {"offense": "Flood / Disruption", "tiers": "15m → 30m → 1h → 24h"},
+        {"offense": "Toxicity / Harassment", "tiers": "30m → 1h → 24h → 3d Ban"},
+        {"offense": "Advertising", "tiers": "1h → 24h → 7d → Permanent"},
+        {"offense": "Filter Bypass", "tiers": "15m → 30m → 1h → 24h"},
+        {"offense": "Impersonation", "tiers": "3h → 1d → Permanent"},
+        {"offense": "Lying to Staff", "tiers": "3h → 12h → 3d → 7d"},
+        {"offense": "Hate Speech", "tiers": "7d → 30d → Permanent"},
+        {"offense": "Personal Info Leak", "tiers": "15d → 30d → Permanent"},
+        {"offense": "Mute/Ban Evasion", "tiers": "1d → 3d → 7d → Permanent"}
+      ],
+      "in_game": [
+        {"offense": "Hacking / Cheats", "tiers": "7d → 30d → Permanent"},
+        {"offense": "Exploits / Bug Abuse", "tiers": "1d → 7d → 30d → Permanent"},
+        {"offense": "Griefing / Stealing", "tiers": "1d → 7d → Permanent"},
+        {"offense": "Insiding / Espionage", "tiers": "12h → 1d → 3d → 7d"},
+        {"offense": "Alt Abuse (Max 3)", "tiers": "1d → 7d → 30d → Permanent"},
+        {"offense": "Server Lag / Abuse", "tiers": "14d → Permanent → Blacklist"},
+        {"offense": "IRL Scamming", "tiers": "14d → Permanent"},
+        {"offense": "Ban Evasion", "tiers": "Permanent Ban"},
+        {"offense": "Cyber Attacks / Doxxing", "tiers": "Permanent → Blacklist"}
+      ]
+    },
+    "enforcement_policy": [
+      "Staff may skip punishment tiers depending on severity",
+      "Repeated offenses result in harsher penalties",
+      "Severe violations = Immediate Permanent Ban",
+      "Appeals may be submitted through proper channels only",
+      "Ignorance of rules is NOT an excuse"
+    ],
+    "staff_discretion_note": "All punishments are subject to staff discretion. If you have concerns, use the proper channels—unnecessary complaints or public disputes may result in further action.",
+    "acknowledgment": {
+      "message_id": "1484525916813135973",
+      "reaction_emoji": "495202greentick",
+      "reaction_emoji_id": "1484485901697683497",
+      "reaction_count_at_read": 162,
+      "text": "By reacting to the tick emoji, you confirm that you have read, understood, and agreed to abide by these Terms & Conditions. You acknowledge that it is your responsibility to stay informed of any updates and to follow all rules at all times. Failure to comply may result in appropriate actions taken at the discretion of the staff."
+    },
+    "linked_rule_documents_or_threads": []
+  },
+  "voting": {
+    "channel_id": "1484134674719707227",
+    "message_id": "1492462446538133616",
+    "date": "2026-04-11T09:52:55Z",
+    "edited": "2026-08-16T07:49:15Z",
+    "url": "https://discord.com/channels/947166375573598298/1484134674719707227/1492462446538133616",
+    "why_vote": [
+      "Helps boost server ranking and exposure",
+      "Unlocks rewards and in-game benefits",
+      "Supports continuous server improvements",
+      "Helps expand our community reach"
+    ],
+    "reminders": [
+      "You may vote using the links below or by typing /vote in-game and clicking all available links.",
+      "You can vote once per-link every 24 hours."
+    ],
+    "links": [
+      {"label": "Vote Link #1", "url": "https://topg.org/minecraft-servers/server-682786"},
+      {"label": "Vote Link #2", "url": "https://minecraft.buzz/vote/21340"},
+      {"label": "Vote Link #3", "url": "https://minecraft-mp.com/server/358708/vote/"},
+      {"label": "Vote Link #4", "url": "https://minecraft-server-list.com/server/520589/vote/"},
+      {"label": "Vote Link #5", "url": "https://www.minecraftiplist.com/server/BlackArchive-42578"},
+      {"label": "Vote Link #6", "url": "https://minecraftbestservers.com/server-blackarchive.6971/vote"},
+      {"label": "Vote Link #7", "url": "https://minecraftpocket-servers.com/server/134030/"},
+      {"label": "Vote Link #8", "url": "https://play-minecraft-servers.com/minecraft-servers/blackarchive/?tab=vote"},
+      {"label": "Vote Link #9", "url": "https://minecraft.menu/server-blackarchive.6642/vote"},
+      {"label": "Vote Link #10", "url": "https://www.minerank.com/blackarchive/vote"}
+    ],
+    "link_preview_embeds": [
+      {"url": "https://topg.org/minecraft-servers/server-682786", "title": "Blackarchive - Minecraft server"},
+      {"url": "https://minecraft.buzz/vote/21340", "title": "Vote for BlackArchive | Minecraft.Buzz"},
+      {"url": "https://minecraft-server-list.com/server/520589/vote/", "title": "BlackArchive 1.21.11 Vote Page - Minecraft Server"},
+      {"url": "https://www.minecraftiplist.com/server/BlackArchive-42578", "title": "BlackArchive Server IP - Minecraft IP List"}
+    ],
+    "rewards": [
+      "$500 Ingame Money",
+      "+5 Kingdom Resourcepoints",
+      "1 Vote Key",
+      "Vote Entry for Piñata Party",
+      "Top 3 voters receive server vouchers for shop use."
+    ],
+    "unspecified": "Monetary value / conditions of the Top 3 voter vouchers are not stated."
+  },
+  "nobility": {
+    "titles_channel_id": "1577328573872611368",
+    "store_announcement_date": "2026-12-01",
+    "purchase_paths": {
+      "pay_here_channel": "1484503572824592384",
+      "ticket_channel": "947166376940945471",
+      "direct_url": null
+    },
+    "notice": {
+      "message_id": "1577342048351027345",
+      "url": "https://discord.com/channels/947166375573598298/1577328573872611368/1577342048351027345",
+      "points": [
+        "Noble Titles purchased through the Noble Titles Store are permanent and lifetime titles.",
+        "The King or Queen retains sovereign authority to revoke, strip, or remove any noble title and status for violations of laws, noble conduct policies, royal decrees, or other kingdom regulations.",
+        "Removed individuals forfeit all noble privileges, recognition, and standing, and may be permanently barred from future noble titles.",
+        "By purchasing a noble title, you acknowledge and agree to uphold the laws, traditions, and expectations of noble families."
+      ]
+    },
+    "titles": [
+      {
+        "name": "Baron / Baroness",
+        "tier": "Lesser Nobility",
+        "price_php": 150,
+        "message_id": "1577328762494918801",
+        "date": "2026-12-01T14:21:22Z",
+        "url": "https://discord.com/channels/947166375573598298/1577328573872611368/1577328762494918801",
+        "tagline": "The First Step Into the Nobility",
+        "prefix": "[Baron] / [Baroness]",
+        "privileges": ["Official Lesser Nobility Status", "Recognition Within Kingdom Hierarchies", "Eligibility for Future Noble Advancement", "Listed Among the Realm's Nobility"],
+        "benefits": ["Priority Consideration for Future Court Appointments", "Eligibility for High Noble Recommendation", "Access to Noble-Exclusive Events & Activities", "Noble Recognition Across the Realm"],
+        "inherits_perks": null,
+        "chat_colors": "Chat Colors 1 to 5 (on GUI)",
+        "commands": ["/hat", "/workbench", "/afk", "/recipe", "/chatcolor"],
+        "vaults": "+2 PlayerVaults (3)",
+        "rewards": {"money": 20000, "kingdom_rp": 10000, "keys": ["2x Common", "5x Uncommon Keys"]}
+      },
+      {
+        "name": "Viscount / Viscountess",
+        "tier": "Lesser Nobility",
+        "price_php": 250,
+        "message_id": "1577328975099859076",
+        "date": "2026-12-01T14:22:13Z",
+        "url": "https://discord.com/channels/947166375573598298/1577328573872611368/1577328975099859076",
+        "tagline": "An Esteemed Rank Within the Lesser Nobility",
+        "prefix": "[Viscount] / [Viscountess]",
+        "privileges": ["Official Lesser Nobility Status", "Recognition Within Kingdom Hierarchies", "Eligibility for Future Noble Advancement", "Listed Among the Realm's Nobility"],
+        "benefits": ["Priority Consideration for Future Court Appointments", "Eligibility for High Noble Recommendation", "Access to Noble-Exclusive Events & Activities", "Greater Influence Within the Realm's Noble Society"],
+        "inherits_perks": "Baron/Baroness Perks",
+        "chat_colors": "Chat Colors 5 to 10 (on GUI)",
+        "commands": ["/ignore", "/near", "/anvil", "/itemdb", "/itemname", "/nick", "/crawl"],
+        "vaults": "+2 PlayerVaults (5)",
+        "rewards": {"money": 45000, "kingdom_rp": 20000, "keys": ["5x Common", "10x Uncommon Keys"]}
+      },
+      {
+        "name": "Count / Countess",
+        "tier": "Lesser Nobility (highest)",
+        "price_php": 350,
+        "message_id": "1577329198350074018",
+        "date": "2026-12-01T14:23:06Z",
+        "url": "https://discord.com/channels/947166375573598298/1577328573872611368/1577329198350074018",
+        "tagline": "The Pinnacle of the Lesser Nobility",
+        "prefix": "[Count] / [Countess]",
+        "privileges": ["Official Lesser Nobility Status", "Recognition Within Kingdom Hierarchies", "Highest Standing Within the Lesser Nobility", "Eligibility for Future Advancement into the High Nobility", "Listed Among the Realm's Most Distinguished Noble Houses", "Listed Among the Realm's Nobility"],
+        "benefits": ["Recognition as a Senior Member of the Lesser Nobility", "Priority Consideration for Future Court Appointments", "Access to Noble-Exclusive Events & Activities", "Greater Influence Within the Realm's Noble Society"],
+        "inherits_perks": "Viscount/Viscountess Perks",
+        "chat_colors": "All Available Regular Chat Colors",
+        "commands": ["/back", "/bellyflop"],
+        "vaults": "+5 PlayerVaults (10)",
+        "rewards": {"money": 70000, "kingdom_rp": 30000, "keys": ["10x Common", "15x Uncommon Keys", "5x Crownfall Keys", "1x Conqueror Key"]}
+      },
+      {
+        "name": "Marquess / Marchioness",
+        "tier": "High Nobility (entry)",
+        "price_php": 500,
+        "price_php_announcement_2026_12_12": 450,
+        "message_id": "1577337364022435961",
+        "date": "2026-12-01T14:55:33Z",
+        "url": "https://discord.com/channels/947166375573598298/1577328573872611368/1577337364022435961",
+        "tagline": "The Vanguard of the High Nobility",
+        "prefix": "[Marquess] / [Marchioness]",
+        "privileges": ["Official High Nobility Status", "Recognition Within Kingdom Hierarchies", "Vanguard Standing Within the High Nobility", "Eligibility for Future Noble Advancement", "Listed Among the Realm's High Noble Houses", "Elevated Authority Within Royal & Noble Circles"],
+        "benefits": ["Recognition as a Member of the High Nobility", "High Priority for Royal Court Appointments & Advisory Roles", "VIP Access to Noble-Exclusive Events & High Council Gatherings", "Substantial Influence Over Realm Affairs & Noble Society"],
+        "inherits_perks": "All Count/Countess Perks",
+        "chat_colors": null,
+        "commands": ["/spin", "/smithingtable", "/cartography", "/loom"],
+        "vaults": "+3 PlayerVaults (13)",
+        "rewards": {"money": 100000, "kingdom_rp": 50000, "keys": ["15x Common Keys", "20x Uncommon Keys", "10x Crownfall Keys", "3x Conqueror Keys"]}
+      },
+      {
+        "name": "Duke / Duchess",
+        "tier": "High Nobility",
+        "price_php": 650,
+        "price_php_announcement_2026_12_12": 550,
+        "message_id": "1577338066073428038",
+        "date": "2026-12-01T14:58:20Z",
+        "url": "https://discord.com/channels/947166375573598298/1577328573872611368/1577338066073428038",
+        "tagline": "The Sovereign Pillars of the High Nobility",
+        "prefix": "[Duke] / [Duchess]",
+        "privileges": ["Prestigious Upper High Nobility Status", "Paramount Recognition Within Kingdom Hierarchies", "Sovereign-Tier Standing Within the High Nobility", "Eligibility for Future Advancement to Grand Duke / Grand Duchess", "Listed Among the Realm's Most Powerful Noble Houses", "Direct Advisory Voice Within Royal & High Court Circles"],
+        "benefits": ["Recognition as a Senior Pillar of the High Nobility", "Top Priority for Royal Court Appointments & High Council Seats", "Exclusive Royal-Tier Invitations to Realm Summits & Galas", "Commanding Influence Over Kingdom Politics & Noble Society"],
+        "inherits_perks": "All Marquess/Marchioness Perks",
+        "chat_colors": null,
+        "commands": ["/grindstone", "/stonecutter", "/disposal"],
+        "vaults": "+2 PlayerVaults (15)",
+        "rewards": {"money": 125000, "kingdom_rp": 80000, "keys": ["20x Common Keys", "25x Uncommon Keys", "13x Crownfall Keys", "5x Conqueror Keys", "2x Prestige or Collector Keys"]}
+      },
+      {
+        "name": "Grand Duke / Grand Duchess",
+        "tier": "High Nobility (apex)",
+        "price_php": 800,
+        "price_php_announcement_2026_12_12": 700,
+        "message_id": "1577339041425395905",
+        "date": "2026-12-01T15:02:13Z",
+        "url": "https://discord.com/channels/947166375573598298/1577328573872611368/1577339041425395905",
+        "tagline": "The Supreme Apex of the High Nobility",
+        "prefix": "[GrandDuke] / [GrandDuchess]",
+        "privileges": ["Supreme Apex High Nobility Status", "Unrivaled Recognition Across All Kingdom Hierarchies", "Sovereign-Adjacent Authority & Royal Court Distinction", "Direct Counsel & Peer Standing Alongside Royal Leadership"],
+        "benefits": ["Recognition as the Highest-Ranking Noble in the Realm", "Guaranteed Eligibility for Premier Royal Court & High Council Appointments", "All-Access Royal-Tier Invitations to Every Realm Summit, Banquet & Event", "Absolute Influence Over Kingdom Affairs, Alliances & Noble Society"],
+        "inherits_perks": "All Duke/Duchess Perks",
+        "chat_colors": null,
+        "commands": ["/condense", "/near", "/smelt"],
+        "vaults": "+4 PlayerVaults (20)",
+        "rewards": {"money": 150000, "kingdom_rp": 150000, "keys": ["25x Common Keys", "30x Uncommon Keys", "15x Crownfall Keys", "7x Conqueror Keys", "2x Prestige or Collector Keys", "1x Basic Key"]}
+      }
+    ],
+    "wiki_policy": {
+      "thread_id": "1516098090015133736",
+      "forum_id": "1484171168721145897",
+      "date": "2026-06-15T15:12:32Z",
+      "url": "https://discord.com/channels/947166375573598298/1516098090015133736/1516098090015133736",
+      "categories": ["Honorary and Court Titles", "High Nobility", "Lesser Nobility"],
+      "honorary_and_court": {
+        "titles": ["High Chancellor", "Chancellor", "Lord / Lady", "Knight / Dame"],
+        "requirement": "Requires both the recommendation of a High Noble and the approval of the reigning King or Queen."
+      },
+      "high_nobility": {
+        "titles": ["Grand Duke / Grand Duchess", "Duke / Duchess", "Marquess / Marchioness"],
+        "requirement": "Appointment requires the direct approval of the reigning King or Queen."
+      },
+      "lesser_nobility": {
+        "titles": ["Count / Countess", "Viscount / Viscountess", "Baron / Baroness"],
+        "requirement": "No royal approval required; may be obtained directly through the BlackArchive Store."
+      },
+      "notes": [
+        "Noble Titles are permanent lore-based ranks linked to the political structure of BlackArchive.",
+        "Certain titles require approval from the ruling monarch before they can be granted.",
+        "Honorary and Court Titles additionally require endorsement from a High Noble.",
+        "Noble Titles may be used in official ceremonies, roleplay events, diplomatic functions, and kingdom administration.",
+        "Kingdoms may establish additional customs, responsibilities, and privileges for title holders at their discretion.",
+        "While purchase grants eligibility for noble status, acceptance into the kingdom's hierarchy remains subject to the laws, customs, and authority of the ruling monarch."
+      ]
+    },
+    "time_limited": [
+      {
+        "name": "CURSE OF THE DUSKBORN DRAGONLORD",
+        "thread_id": "1581277906884235274",
+        "date": "2026-12-12T11:53:51Z",
+        "edited": "2026-12-12T11:55:31Z",
+        "url": "https://discord.com/channels/947166375573598298/1581277906884235274/1581277906884235274",
+        "type": "Time-Limited Cosmetic",
+        "price_php": 450,
+        "dates_header": "Dec 6, 2026 – Jan 6, 2027",
+        "dates_availability_block": "Dec 12, 2026 – Jan 12, 2027",
+        "cosmetic_name": "Cursed Duskborn Wings",
+        "wings_description": "Blessed by the high heavens, these angelic wings shimmer with ethereal silver and azure light",
+        "skills": [
+          {"name": "Skill I — Umbral Soar", "effect": "Dark winds gather beneath your shadowed wings as you take flight, granting swift aerial mobility over the battlefield."},
+          {"name": "Skill II — Hexbind Rend", "effect": "Cursed energy laces your strikes, giving melee hits a 20% chance to inflict Slowness I for 2 seconds to cripple fleeing foes."},
+          {"name": "Ultimate Skill — Twilight Oppression", "effect": "A suffocating aura of dusk radiates from your wings, slowing and weakening nearby enemies while granting 55% damage reduction while equipped."}
+        ],
+        "includes": ["Full Cosmetic Armor, Wings, and Weapons"],
+        "purchase_channel": "947166376940945471",
+        "flags": ["Thread title says Dragonlord; announcement says Curse of the Duskborn Lord.", "Header and availability dates differ.", "Celestial/angelic description conflicts with dark/abyssal theme."]
+      },
+      {
+        "name": "VEIL OF THE TRANSCENDENT WIND",
+        "thread_id": "1581277467379761342",
+        "date": "2026-12-12T11:52:06Z",
+        "edited": "2026-12-12T11:55:43Z",
+        "url": "https://discord.com/channels/947166375573598298/1581277467379761342/1581277467379761342",
+        "type": "Time-Limited Cosmetic",
+        "price_php": 450,
+        "dates_header": "Dec 17, 2025 – Jan 18, 2026",
+        "dates_availability_block": "Dec 12, 2026 – Jan 12, 2026",
+        "cosmetic_name": "Transcendent Wind Wings",
+        "wings_description": "Blessed by the high heavens, these angelic wings shimmer with ethereal silver and azure light",
+        "skills": [
+          {"name": "Skill I — Skybreaker Surge", "effect": "The skies part before your divine ascent as you launch skyward on a burst of sacred wind, granting swift aerial mobility."},
+          {"name": "Skill II — Radiant Vigor", "effect": "Upon taking damage, celestial light surges through your form, granting Regeneration I for 3 seconds to mend your wounds mid-battle."},
+          {"name": "Ultimate Skill — Aegis Rupture", "effect": "When struck by an enemy, your protective wind barrier violently detonates in a crushing shockwave, blasting nearby attackers backward and disrupting their assault."}
+        ],
+        "includes": ["Full Cosmetic Armor, Wings, and Tools"],
+        "purchase_channel": "947166376940945471",
+        "flags": ["Header dates are in the past.", "Availability block end date precedes start date."]
+      }
+    ],
+    "christmas_cosmetics": {
+      "price_php": 350,
+      "season": "December exclusive (Seasonal)",
+      "source_announcement": "1581278269158989965",
+      "thread": null,
+      "note": "Announced but no thread exists in the time-limited forum."
+    },
+    "price_conflict": {
+      "titles_channel_prices": {"Marquess": 500, "Duke": 650, "Grand Duke": 800},
+      "announcement_2026_12_12_prices": {"Marquess": 450, "Duke": 550, "Grand Duke": 700},
+      "resolution": "unresolved"
+    }
+  },
+  "announcements": [
+    {"date": "2026-12-12", "id": "1581294417212346379", "title": "OFFICIAL PARTNERSHIP A", "type": "partnership", "summary": "Partnership with Hestia Network established; partner ad in channel 952557367373987860; inquiries via ticket 947166376940945471.", "url": "https://discord.com/channels/947166375573598298/947166375972048917/1581294417212346379"},
+    {"date": "2026-12-12", "id": "1581278269158989965", "title": "NEW TITLES AND COSMETICS", "type": "store", "summary": "New High Nobility titles (Marquess 450, Duke 550, Grand Duke 700 PHP) with December time-limited cosmetics; Lesser Nobility permanent price cuts (Baron 150, Viscount 250 from 300, Count 350 from 420); Veil 450, Curse 450, Christmas Cosmetics 350.", "url": "https://discord.com/channels/947166375573598298/947166375972048917/1581278269158989965"},
+    {"date": "2026-12-08", "id": "1579960996909547606", "title": "Emergency Maintenance", "type": "maintenance", "summary": "Kingdom plugin issues caused reset of Kingdom claimed lands, resource points, banks, and related features; player progress and builds safe; emergency maintenance.", "url": "https://discord.com/channels/947166375573598298/947166375972048917/1579960996909547606"},
+    {"date": "2026-12-04", "id": "1578431117797752922", "title": "HAPPY BIRTHDAYYYYYYYY", "type": "community", "summary": "Birthday celebration for developer <@753924096315883531>.", "url": "https://discord.com/channels/947166375573598298/947166375972048917/1578431117797752922"},
+    {"date": "2026-11-27", "id": "1575877977307349064", "title": "A LITTLE SOMETHING FROM THE FOUNDER", "type": "giveaway", "summary": "Founder Zanzhou: January 2027 giveaways (3 Nitro Boost, 3 Nitro Classic), guaranteed Nitro Boost for December Top Voter, top 10 December players get PHP 100 GCash each; conditions in channel 947166375972048921.", "url": "https://discord.com/channels/947166375573598298/947166375972048917/1575877977307349064"},
+    {"date": "2026-11-18", "id": "1572567187280109578", "title": "BUILD COMPETITION EVENT", "type": "event", "summary": "Christmas build competition; registration deadline Dec 12, submission Dec 18, judging Dec 19, 8:00 PM–11:59 PM GMT+8; details in thread 1572566584952623185.", "url": "https://discord.com/channels/947166375573598298/947166375972048917/1572567187280109578"},
+    {"date": "2026-11-14", "id": "1571191540284526662", "title": "HALLOWEEN EVENT WINNERS", "type": "event", "summary": "Champion Amperbs, Reev4l, HOSTLESS_; 2nd insaniaaa1, Cholokoy22; 3rd Gregxp_up, Dino41; rewards via ticket 947166376940945471.", "url": "https://discord.com/channels/947166375573598298/947166375972048917/1571191540284526662"},
+    {"date": "2026-11-10", "id": "1569711453290627174", "title": "HAPPY 1K PLAYERS", "type": "milestone", "summary": "1K players milestone.", "url": "https://discord.com/channels/947166375573598298/947166375972048917/1569711453290627174"},
+    {"date": "2026-11-04", "id": "1567680104090566827", "title": "TEXTURE PACK", "type": "resource", "summary": "Java-only texture pack release; disable server resource pack first; Dropbox download link.", "url": "https://discord.com/channels/947166375573598298/947166375972048917/1567680104090566827"},
+    {"date": "2026-10-27", "id": "1564634374308106340", "title": "LEADERSHIP", "type": "staff", "summary": "Leadership announcement (indexed title; not fully transcribed).", "url": "https://discord.com/channels/947166375573598298/947166375972048917/1564634374308106340"},
+    {"date": "2026-06-19", "id": "1517534094588776460", "title": "Noble Titles Now Available", "type": "store", "summary": "Noble Titles Store opening; first three purchases of Viscount or higher receive a complete Sea Turtle Cosmetic Set; refers to 1484503073001967716 (no longer present) and wiki 1484171168721145897.", "url": "https://discord.com/channels/947166375573598298/947166375972048917/1517534094588776460"},
+    {"date": "2026-04-28", "id": "1498699270734352689", "title": "Artifacts - Sneak Peek", "type": "feature", "summary": "Artifacts sneak peek; TikTok video https://vt.tiktok.com/ZS9AByr6b/.", "url": "https://discord.com/channels/947166375573598298/947166375972048917/1498699270734352689"},
+    {"date": "2026-04-16", "id": "1494351638654095471", "title": "Official Teaser Release", "type": "media", "summary": "Official teaser; TikTok https://vt.tiktok.com/ZSH7e1PHA/.", "url": "https://discord.com/channels/947166375573598298/947166375972048917/1494351638654095471"},
+    {"date": "2026-04-01", "id": "1488931815635943578", "title": "DEVELOPMENT BEGINS!", "type": "development", "summary": "Development officially begins for the fantasy roleplay experience; 3 creator slots mentioned.", "url": "https://discord.com/channels/947166375573598298/947166375972048917/1488931815635943578"}
+  ],
+  "events_forum": {
+    "forum_id": "1519645599417368726",
+    "active_threads": [
+      {"id": "1572566584952623185", "name": "Build Competition Event | Christmas Special Event", "status": "active", "url": "https://discord.com/channels/947166375573598298/1572566584952623185/1572566584952623185", "theme": "Christmas Tavern Build", "team_size": "solo up to 3 players", "submission_deadline": "2026-12-18", "plot": "35x35 block plot, staff-inspected and marked", "criteria_total_points": 50, "registration_form": "https://forms.gle/Yzim9MAU2uFM6BA39"}
+    ],
+    "archived_threads": [
+      {"id": "1566818317325439047", "name": "Trick? Or Treat! | Halloween Special Event", "archived_at": "2026-12-06T08:41:03Z", "url": "https://discord.com/channels/947166375573598298/1566818317325439047/1566818317325439047", "event_date": "2026-11-14", "registration_form": "https://forms.gle/7YAcxADQDDtWoj1H9"},
+      {"id": "1557976281818202173", "name": "Ghast Wars | Second Cry - Tournament", "archived_at": "2026-11-17T11:59:28Z", "url": "https://discord.com/channels/947166375573598298/1557976281818202173/1557976281818202173", "event_dates": "2026-10-16 to 2026-10-17", "registration_form": "https://forms.gle/RBtNKxoRsPyHncY89", "flag": "Opening message says 'Ghast Wars: First Cry' despite thread name 'Second Cry'."},
+      {"id": "1519647303244451931", "name": "Ghast Wars | First Cry - Tournament", "archived_at": "2026-10-09T04:35:10Z", "url": "https://discord.com/channels/947166375573598298/1519647303244451931/1519647303244451931"}
+    ]
+  },
+  "changelogs": [
+    {"date": "2026-12-22", "id": "1584816511837806724", "author": "Sepherune Bot", "title": "Bedrock Resource Packs", "summary": "Bedrock players can choose Full Animation or No Animation via /pickpack menu; No Animation is default.", "url": "https://discord.com/channels/947166375573598298/1510635000893014017/1584816511837806724"},
+    {"date": "2026-12-21", "id": "1584711581894185011", "author": "Sepherune Bot", "title": "Resource Pack Presets", "summary": "Java: /nexo multipack offers High quality, Balanced, Performance, Low-end presets; Bedrock support coming soon; still in testing.", "url": "https://discord.com/channels/947166375573598298/1510635000893014017/1584711581894185011"},
+    {"date": "2026-05-31", "id": "1510635721021460571", "author": "Zanzhou", "title": "Performance adjustments", "summary": "User cache 500 to 1000, view distance 7 to 5, simulation 6 to 4, entity ranges/hoppers/tick times adjusted; fixed AuthUI bug, custom mob spawning, chunk overcrowding, bottlenecks.", "url": "https://discord.com/channels/947166375573598298/1510635000893014017/1510635721021460571"},
+    {"date": "2026-05-31", "id": "1510635520923926629", "author": "Zanzhou", "title": "Changelog v0.01 - Rise of Kingdoms: Act 1 - Tweak & Peak Update (05/23/26 - 05/30/26)", "summary": "Revamped crates, daily rewards, custom enchantments, PinataParty rewards; added TimeVote, Graves, Pickup Villagers/Friendly Mobs, Queen rank, /vote, Auction House, Monthly Leaderboards; removed One Player Sleep; many adjustments.", "url": "https://discord.com/channels/947166375573598298/1510635000893014017/1510635520923926629"}
+  ],
+  "assets": [
+    {"file": "research/discord-assets/core/christmas_event.png", "bytes": 1297968, "source_message": "1572567187280109578", "source_channel": "947166375972048917", "original_filename": "christmas_event.png", "dimensions": "1920x1080"},
+    {"file": "research/discord-assets/core/halloween_event.png", "bytes": 1082796, "source_message": "1566818317325439047", "source_channel": "1566818317325439047", "original_filename": "HALLOWEEN_EVENT.png", "dimensions": "1920x1080"},
+    {"file": "research/discord-assets/core/ghastwars_event.png", "bytes": 770620, "source_message": "1557976281818202173", "source_channel": "1557976281818202173", "original_filename": "GHASTWAR_EVENT.png", "dimensions": "1920x1080"},
+    {"file": "research/discord-assets/core/happy_1k_players.png", "bytes": 3944391, "source_message": "1569711453290627174", "source_channel": "947166375972048917", "original_filename": "HAPPY_1K.png", "dimensions": "1920x1080"},
+    {"file": "research/discord-assets/core/act_2.png", "bytes": 5895895, "source_message": "1549381751011287070", "source_channel": "947166375972048917", "original_filename": "ACT_2.png", "dimensions": "1414x2000"},
+    {"file": "research/discord-assets/core/development_begins.png", "bytes": 2123027, "source_message": "1488931815635943578", "source_channel": "947166375972048917", "original_filename": "2026-04-01_23.24.29.png", "dimensions": "1309x711"}
+  ],
+  "gaps": [
+    "High Nobility prices conflict between the titles channel (500/650/800 PHP) and the 2026-12-12 announcement (450/550/700 PHP); no official clarification found.",
+    "Time-limited dates are internally inconsistent in both threads (Curse: Dec 6-Jan 6 vs Dec 12-Jan 12; Veil: Dec 17 2025-Jan 18 2026 vs Dec 12 2026-Jan 12 2026).",
+    "Curse cosmetic is named 'Dragonlord' in the thread title but 'Duskborn Lord' in the announcement.",
+    "Curse description contains celestial/angelic copy that conflicts with its dark/abyssal theme.",
+    "Christmas Cosmetics (350 PHP) announced without a time-limited forum thread.",
+    "Channel 1484503073001967716 referenced in the June 2026 Noble Titles announcement is absent from the current 108-channel guild list.",
+    "Ghast Wars 'Second Cry' thread opening message says 'First Cry'.",
+    "Voting voucher value for Top 3 voters is unspecified.",
+    "Newspaper forum has no threads; 91 messages live in the parent channel and only recent items are transcribed in the report.",
+    "Role <@&1481277072348282933> in Booster Info was not resolved to a display name.",
+    "Payment instructions in pay-here channel 1484503572824592384 were not read (outside requested scope).",
+    "Newspaper message 1570050038820905073 (2026-11-11) has empty content in the API response."
+  ]
+}

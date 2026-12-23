@@ -1,0 +1,137 @@
+{
+  "slug": "hushpierre",
+  "name": "Kingdom of Hushpierre",
+  "shortName": "Hushpierre",
+  "house": "House Hushpierre",
+  "status": "fallen",
+  "statusLabel": "Fallen kingdom, disbanded 2026",
+  "act": "Former realm of the Act I era",
+  "order": 5,
+  "realm": "The West",
+  "accent": "#9c9bd8",
+  "accentSoft": "#dedcf5",
+  "accentDeep": "#1d1c35",
+  "summary": "The western kingdom of snowbound order, bureaucracy, and the Seal Restoration Project, disbanded in August 2026 and succeeded in lore by Frosthearth.",
+  "motto": "Where silence endures, and will remains.",
+  "mottoSource": "Displayed on the official kingdom banner artwork",
+  "overview": [
+    "Hushpierre once held the harsh, mountainous West of Sepherune: perpetual snow and ice, towering granite mountains, frozen valleys, deep mines, and geometric roads built with meticulous planning. Its citizens were disciplined, orderly, and methodical, valuing structure, efficiency, and intellectual excellence. Education was mandatory and rigorous, producing generations of scholars, engineers, and strategists.",
+    "An absolute monarchy supported by a vast bureaucracy governed the realm, and its greatest undertaking was the Seal Restoration Project, a scholarly initiative to analyse, understand, and repair the fractured seals through arcane theory and logical reasoning. In the tenth year after the rise of the kingdoms, Hushpierre collapsed beneath the weight of its own failures. Its queen fled with the councils, its lands passed to Frosthearth in Act II, and on 15 August 2026 the BlackArchive Executive Team announced that Hushpierre had been officially disbanded."
+  ],
+  "pullQuote": "The kingdom that had once represented absolute order, calculated strategy, rigid bureaucracy, and mathematical attempts to understand the broken seals eventually collapsed beneath the weight of its own failures.",
+  "profile": {
+    "location": "Harsh, mountainous western region of Sepherune",
+    "climate": "Perpetual snow and ice, towering granite mountains, frozen valleys, and steep cliffs. Long, brutal winters and short summers.",
+    "capital": "Not recorded. The official profile lists the capital as N/A.",
+    "highlights": [
+      { "name": "Glaciers and snowbound peaks", "description": "Snow-covered peaks and ancient glaciers." },
+      { "name": "Deep mountain mines", "description": "Mines rich in iron and rare crystals." },
+      { "name": "Geometric roads and fortifications", "description": "Meticulously planned road networks and defensive works." },
+      { "name": "Frozen valleys", "description": "Valleys shaped by centuries of harsh winters." }
+    ],
+    "culture": "Highly disciplined, orderly, and methodical. Citizens value structure, efficiency, and intellectual excellence above all else. Education is mandatory and rigorous, producing generations of scholars, engineers, and strategists.",
+    "governance": "Absolute monarchy supported by a vast bureaucratic administration. Laws are strict and consistently enforced.",
+    "strengths": [
+      "Superior military discipline and defensive capabilities",
+      "Advanced engineering and architectural expertise",
+      "Highly organised economy and resource management",
+      "Exceptional scholars, tacticians, and administrators"
+    ],
+    "weaknesses": [
+      "Rigid thinking can hinder adaptation to unforeseen circumstances",
+      "Emotionally distant culture may foster internal dissatisfaction",
+      "Harsh climate limits agricultural development",
+      "Heavy reliance on mining, imports, and trade routes"
+    ],
+    "currentFocus": "Before its fall, the kingdom pursued the Seal Restoration Project: a massive scholarly initiative dedicated to mathematically analysing, understanding, and ultimately repairing the fractured seals through structured arcane theory, advanced research, and pure logical reasoning.",
+    "values": ["Order", "Strategy", "Discipline", "Cold logic", "Military precision", "Intellectual mastery"]
+  },
+  "history": [
+    {
+      "heading": "The Western Crown",
+      "paragraphs": [
+        "Lunelia Mirlyn Hushpierre was one of the four heirs of the Four Great Houses trained under Magnus in the lower chambers of the Black Archive. After the First Requiem and the fall of Alcnaria, the Four Houses divided the continent, and Hushpierre claimed the frozen West.",
+        "There it built roads, mines, fortifications, and institutions around a single conviction: that order, rigorous education, and calculation could hold back the chaos left by the broken seal."
+      ]
+    },
+    {
+      "heading": "The Seal Restoration Project",
+      "paragraphs": [
+        "Hushpierre's defining ambition was the Seal Restoration Project. Its scholars sought to analyse the fractured seals mathematically, to understand them through arcane theory, and eventually to repair them through structured research and pure logical reasoning.",
+        "The kingdom's mines, fortifications, roads, and administrative systems supported that project, while its people carried the reputation of a realm devoted to structure and efficiency above all else."
+      ]
+    },
+    {
+      "heading": "The Collapse",
+      "paragraphs": [
+        "Act II records that Hushpierre collapsed beneath the weight of its own failures. The Queen of Hushpierre fled, disappearing alongside the councils that had once governed the kingdom. Its mines, fortifications, roads, ruins, and abandoned structures remained in the mountains.",
+        "In the vacuum that followed, Merida Elswartz became the figure around whom the people gathered. She did not attempt to restore Hushpierre. She founded Frosthearth, and the frozen mountains of the West passed under a new banner."
+      ]
+    },
+    {
+      "heading": "Official Disbandment",
+      "paragraphs": [
+        "Separately from the in-lore collapse, the BlackArchive Executive Team announced on 15 August 2026 that the Kingdom of Hushpierre had officially been disbanded and was no longer recognised as an active kingdom within Sepherune.",
+        "Former citizens were declared kingdomless and free to choose another kingdom. The former territory was no longer under kingdom protection and could become subject to raids, looting, or occupation. The notice thanked Queen Zarachuki and Royal Advisor Aruna. An earlier monarch-channel notice on 13 August 2026 had asked for the Hushpierre Discord ownership to be transferred within seven days, and the final notice stated that a three-day review found no satisfactory conditions to justify the kingdom's continued existence."
+      ]
+    }
+  ],
+  "culture": [
+    "Hushpierre's culture was built on discipline, method, and intellectual rigour. Mandatory education produced scholars, engineers, and strategists, while a vast bureaucracy enforced strict laws across the frozen valleys and mountain holds.",
+    "Its strengths in military organisation, engineering, and resource management were real, but so were the costs: rigid thinking, emotional distance, and a harsh climate that left the kingdom dependent on mining, imports, and trade."
+  ],
+  "figures": [
+    {
+      "name": "Queen Lunelia Mirlyn Hushpierre",
+      "role": "First Ruler, per the official kingdom profile",
+      "description": "First ruler of the Kingdom of Hushpierre and one of the four heirs trained by Magnus. The profile lists her as the realm's first monarch; Act II records the later queen's flight during the collapse.",
+      "portrayer": "zrxckqn \"zara\" (@zanichuki)"
+    },
+    {
+      "name": "Queen Zarachuki",
+      "role": "Named in the 2026 disbandment notice",
+      "description": "Thanked by the Executive Team in the official disbandment notice of 15 August 2026."
+    },
+    {
+      "name": "Royal Advisor Aruna",
+      "role": "Named in the 2026 disbandment notice",
+      "description": "Thanked alongside Queen Zarachuki in the official disbandment notice."
+    }
+  ],
+  "locations": [
+    { "name": "Frozen western mountains", "description": "Snowbound peaks, glaciers, granite cliffs, and valleys under permanent winter." },
+    { "name": "Mountain mines", "description": "Deep workings rich in iron and rare crystals, the backbone of Hushpierre's economy." },
+    { "name": "Geometric roads and fortifications", "description": "Planned networks and defensive works left behind after the collapse." },
+    { "name": "Abandoned holds", "description": "Ruins and empty structures that remained in the mountains after the queen and councils fled." }
+  ],
+  "heraldry": {
+    "symbol": "A black tower wrapped in violet chains upon a dark indigo field.",
+    "crestImage": "/images/kingdoms/hushpierre-crest.webp",
+    "crestAlt": "Hushpierre crest: a black gothic tower wrapped in glowing violet chains beneath crescent moons on a starry shield, crowned and framed in silver and gold",
+    "bannerImage": "/images/kingdoms/hushpierre-banner.png",
+    "bannerAlt": "Hushpierre kingdom banner in silver and black showing a frozen citadel and crested tower, with the motto, Queen Lunelia Mirlyn Hushpierre, and portrait credit to Zrxckon",
+    "colors": ["Dark indigo", "Black", "Violet", "Silver"],
+    "notes": [
+      "The written symbol specifies a dark indigo field. The crest artwork reads as a dark green or teal starry shield with a black tower and violet chains. The tower and chains match; the field colour differs.",
+      "The kingdom banner artwork is rendered in silver and black rather than the indigo of the written symbol."
+    ]
+  },
+  "recordNotes": [
+    "The 21 May 2026 trailer notice credited the portrayal of Lunelia to a different Discord account than the 24 June 2026 kingdom profile, which credits zrxckqn \"zara\". The sources do not explain the change.",
+    "Act I's opening chronicle describes Hushpierre as emerging in the shadowed, enigmatic West, secretive, resilient, and unafraid to explore the darker edges of wisdom. The detailed profile describes a realm of strict order, bureaucracy, and intellectual discipline. Both are official statements; this page follows the detailed profile and preserves the Act I framing in the Chronicle.",
+    "The in-lore collapse in Act II and the administrative disbandment announced on 15 August 2026 are two distinct kinds of record. Both are reported here without merging them into one cause."
+  ],
+  "gaps": [
+    "Capital (listed as N/A)",
+    "Second ruler (listed as N/A)",
+    "Official tagline",
+    "Founding date and population",
+    "Detailed cause of disbandment beyond the official statement that no satisfactory conditions were met"
+  ],
+  "sources": [
+    { "label": "Kingdom of Hushpierre profile", "url": "https://discord.com/channels/947166375573598298/1519357393664741517/1519357393664741517" },
+    { "label": "ACT II: Descendants of the Withered Rose", "url": "https://discord.com/channels/947166375573598298/1560311689461637170/1560314764171812906" },
+    { "label": "Official disbandment notice", "url": "https://discord.com/channels/947166375573598298/947166375972048917/1538070255165767731" },
+    { "label": "Monarch ownership transfer notice", "url": "https://discord.com/channels/947166375573598298/1500419418461831238/1537471403920719975" }
+  ]
+}

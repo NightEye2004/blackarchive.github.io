@@ -1,0 +1,427 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import CopyField from '@/components/CopyField.astro';
+import OrnamentRule from '@/components/OrnamentRule.astro';
+import voting from '@/content/site/voting.json';
+import { site } from '@/lib/site';
+import { url, absoluteUrl } from '@/lib/url';
+
+const description = 'Vote for BlackArchive every 24 hours on ten official voting sites. Earn in-game money, kingdom resource points, Vote Keys, and Piñata Party entries.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'Vote for BlackArchive',
+  description,
+  url: absoluteUrl('/voting/'),
+  isPartOf: { '@type': 'WebSite', name: 'BlackArchive', url: absoluteUrl('/') },
+};
+---
+
+<BaseLayout title="Voting | BlackArchive" description={description} jsonLd={jsonLd}>
+  <PageHero
+    eyebrow="The Commonwealth Roll"
+    title="Vote for BlackArchive"
+    lede="Every vote lifts the Archive higher in the server lists and returns something to the realm. Vote once per site every 24 hours, or type /vote in-game."
+    crumbs={[{ label: 'Home', href: url('/') }, { label: 'Voting' }]}
+    meta={[`${voting.links.length} official vote sites`, 'Once per link every 24 hours', 'Rewards per vote']}
+  />
+
+  <section class="section vote-section" aria-labelledby="roll-title">
+    <div class="shell shell--wide">
+      <div class="vote-layout">
+        <div class="vote-main">
+          <div class="vote-heading">
+            <p class="eyebrow">Why vote</p>
+            <h2 id="roll-title">A vote is a stone laid in the Archive.</h2>
+            <p>
+              Voting helps boost BlackArchive's ranking and exposure, unlocks rewards and in-game benefits, supports
+              continued server improvements, and widens the community. The official roll below lists all ten sites.
+            </p>
+          </div>
+
+          <ol class="vote-list">
+            {voting.links.map((link) => (
+              <li class="vote-row">
+                <span class="vote-row__num" aria-hidden="true">{String(link.number).padStart(2, '0')}</span>
+                <div class="vote-row__body">
+                  <h3>{link.site}</h3>
+                  <p>{link.label} <span aria-hidden="true">·</span> <span class="vote-row__url">{link.url.replace(/^https?:\/\//, '').replace(/\/$/, '')}</span></p>
+                </div>
+                <a
+                  class="btn btn--outline btn--small vote-row__btn"
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Vote <span class="visually-hidden">on {link.site} (opens in a new tab)</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+
+          <div class="callout callout--parchment vote-source">
+            <span class="callout__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" /></svg>
+            </span>
+            <div>
+              <span class="callout__title">Source of this roll</span>
+              <p>
+                Links and rewards are copied from the official vote-links post in BlackArchive's Discord, last edited
+                {voting.source.edited}. If a voting site is offline, it is outside BlackArchive's control.
+              </p>
+              <p style="margin-top: 0.6rem;">
+                <a href={voting.source.url} target="_blank" rel="noopener noreferrer">Read the original vote post on Discord</a>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="vote-aside" aria-label="Voting instructions and rewards">
+          <div class="charter vote-charter">
+            <p class="eyebrow">How to vote</p>
+            <h2>Three steps, every day</h2>
+            <ol class="vote-steps">
+              <li>
+                <span class="vote-steps__num" aria-hidden="true">1</span>
+                <div>
+                  <h3>Open the roll</h3>
+                  <p>Type <code>/vote</code> in-game and click each link, or use the ten links on this page.</p>
+                </div>
+              </li>
+              <li>
+                <span class="vote-steps__num" aria-hidden="true">2</span>
+                <div>
+                  <h3>Enter the server address</h3>
+                  <p>Some sites ask for the server IP before they show the vote button.</p>
+                </div>
+              </li>
+              <li>
+                <span class="vote-steps__num" aria-hidden="true">3</span>
+                <div>
+                  <h3>Return in 24 hours</h3>
+                  <p>Each site can be voted on once per link every 24 hours. Rewards arrive in-game.</p>
+                </div>
+              </li>
+            </ol>
+
+            <div class="vote-address">
+              <CopyField
+                id="vote-server-ip"
+                label="Java server address"
+                value={site.server.javaIp}
+                hint={`Alternate address: ${site.server.alternateIp}`}
+              />
+            </div>
+          </div>
+
+          <div class="charter vote-rewards">
+            <p class="eyebrow">Voting rewards</p>
+            <h2>What each vote brings</h2>
+            <ul class="reward-list">
+              {voting.rewards.map((reward) => (
+                <li>
+                  <span class="reward-list__mark" aria-hidden="true"></span>
+                  <div>
+                    <strong>{reward.label}</strong>
+                    <span>{reward.detail}</span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <OrnamentRule class="reward-rule" />
+            <p class="vote-rewards__note">{voting.topVoterNote}</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ink-deep vote-cta" aria-labelledby="vote-cta-title">
+    <div class="shell shell--narrow vote-cta__inner">
+      <p class="eyebrow">Beyond the ballot</p>
+      <h2 id="vote-cta-title">The realm grows by the hands that build it.</h2>
+      <p class="lede">
+        Voting takes a minute. Building a kingdom takes longer. Bring your ideas, your builds, and your story to the
+        BlackArchive community.
+      </p>
+      <div class="btn-row" style="justify-content:center; margin-top:1.8rem;">
+        <a class="btn btn--gold" href={site.links.discord} target="_blank" rel="noopener noreferrer">Join the Discord</a>
+        <a class="btn btn--outline" href={url('/news/')}>Read the Chronicle</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .vote-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(18rem, 0.8fr);
+    gap: clamp(2.2rem, 5vw, 5rem);
+    align-items: start;
+  }
+
+  .vote-heading {
+    margin-bottom: 2.2rem;
+  }
+
+  .vote-heading h2 {
+    margin-top: 0.75rem;
+    max-width: 20ch;
+  }
+
+  .vote-heading p:last-child {
+    max-width: 43rem;
+    margin-top: 1.1rem;
+    color: var(--vellum-400);
+  }
+
+  .vote-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--border-dark-strong);
+  }
+
+  .vote-row {
+    display: grid;
+    grid-template-columns: 3.2rem minmax(0, 1fr) auto;
+    gap: 0.75rem 1.2rem;
+    align-items: center;
+    padding-block: 1.1rem;
+    border-bottom: 1px solid var(--border-dark);
+  }
+
+  .vote-row + .vote-row {
+    margin-top: 0;
+  }
+
+  .vote-row__num {
+    align-self: start;
+    padding-top: 0.2rem;
+    color: var(--gilt-500);
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .vote-row__body h3 {
+    font-size: clamp(1.1rem, 1rem + 0.4vw, 1.35rem);
+    line-height: 1.25;
+  }
+
+  .vote-row__body p {
+    margin-top: 0.3rem;
+    color: var(--vellum-400);
+    font-size: 0.82rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .vote-row__url {
+    color: var(--vellum-500);
+  }
+
+  .vote-row__btn {
+    min-width: 5.6rem;
+  }
+
+  .vote-source {
+    margin-top: 2rem;
+  }
+
+  .vote-aside {
+    display: grid;
+    gap: 1.35rem;
+    position: sticky;
+    top: calc(var(--header-h) + 1.5rem);
+  }
+
+  .vote-charter,
+  .vote-rewards {
+    padding: clamp(1.5rem, 3vw, 2rem);
+  }
+
+  .vote-charter h2,
+  .vote-rewards h2 {
+    margin-top: 0.65rem;
+    font-size: clamp(1.45rem, 1.25rem + 0.7vw, 1.85rem);
+  }
+
+  .vote-steps {
+    margin: 1.4rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .vote-steps li {
+    display: grid;
+    grid-template-columns: 2.1rem minmax(0, 1fr);
+    gap: 0.85rem;
+    padding-block: 0.95rem;
+    border-bottom: 1px solid rgba(33, 27, 20, 0.16);
+  }
+
+  .vote-steps li:last-child {
+    border-bottom: 0;
+    padding-bottom: 0.3rem;
+  }
+
+  .vote-steps__num {
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border: 1px solid rgba(33, 27, 20, 0.4);
+    border-radius: 50%;
+    color: var(--ink-text);
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .vote-steps h3 {
+    font-family: var(--font-body);
+    font-size: 0.98rem;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  .vote-steps p {
+    margin-top: 0.25rem;
+    color: var(--seasoned-ink);
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  .vote-steps code {
+    padding: 0.08em 0.35em;
+    border: 1px solid rgba(33, 27, 20, 0.22);
+    border-radius: var(--radius-xs);
+    background: rgba(33, 27, 20, 0.07);
+    color: var(--ink-text);
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 0.86em;
+  }
+
+  .vote-address {
+    margin-top: 1.1rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid rgba(33, 27, 20, 0.2);
+  }
+
+  .vote-address :global(.field-label),
+  .vote-address :global(.copy-field__hint) {
+    color: var(--seasoned-ink);
+  }
+
+  .vote-address :global(.field) {
+    border-color: rgba(33, 27, 20, 0.32);
+    background: rgba(255, 252, 244, 0.55);
+    color: var(--ink-text);
+  }
+
+  .vote-address :global(.copy-field__btn) {
+    border-color: rgba(33, 27, 20, 0.45);
+    color: var(--ink-text);
+  }
+
+  .vote-address :global(.copy-field__btn:hover) {
+    background: var(--ink-900);
+    color: var(--gilt-200);
+  }
+
+  .reward-list {
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .reward-list li {
+    display: grid;
+    grid-template-columns: 0.65rem minmax(0, 1fr);
+    gap: 0.8rem;
+    align-items: start;
+    padding-block: 0.65rem;
+  }
+
+  .reward-list__mark {
+    width: 0.42rem;
+    height: 0.42rem;
+    margin-top: 0.48rem;
+    background: #8a6227;
+    transform: rotate(45deg);
+  }
+
+  .reward-list strong {
+    display: block;
+    font-size: 0.95rem;
+    line-height: 1.35;
+  }
+
+  .reward-list span:not(.reward-list__mark) {
+    display: block;
+    margin-top: 0.15rem;
+    color: var(--seasoned-ink);
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .reward-rule {
+    margin-block: 1.1rem 0.9rem;
+    color: #8a6227;
+  }
+
+  .vote-rewards__note {
+    color: var(--seasoned-ink);
+    font-size: 0.82rem;
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  .vote-cta__inner {
+    text-align: center;
+  }
+
+  .vote-cta .eyebrow::before {
+    display: none;
+  }
+
+  .vote-cta h2 {
+    margin-top: 0.8rem;
+    font-size: var(--step-3);
+  }
+
+  .vote-cta .lede {
+    margin-top: 1rem;
+  }
+
+  @media (max-width: 980px) {
+    .vote-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .vote-aside {
+      position: static;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .vote-row {
+      grid-template-columns: 2.3rem minmax(0, 1fr);
+    }
+
+    .vote-row__btn {
+      grid-column: 2;
+      justify-self: start;
+    }
+
+    .vote-aside {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

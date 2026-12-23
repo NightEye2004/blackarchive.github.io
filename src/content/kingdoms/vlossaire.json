@@ -1,0 +1,128 @@
+{
+  "slug": "vlossaire",
+  "name": "Kingdom of Vlossaire",
+  "shortName": "Vlossaire",
+  "house": "House Vlossaire",
+  "status": "current",
+  "statusLabel": "Current kingdom",
+  "act": "Act II realm",
+  "order": 1,
+  "realm": "The North",
+  "accent": "#c9525b",
+  "accentSoft": "#f3c9c4",
+  "accentDeep": "#3b1519",
+  "summary": "The northern kingdom of ancient forests, Sacred Echoes, and the balance between nature, wisdom, and the unseen.",
+  "motto": "Where life thrives, unity abides.",
+  "mottoSource": "Displayed on the official kingdom banner artwork",
+  "overview": [
+    "To the North of Sepherune stands Vlossaire, a kingdom whose people believe that true wisdom comes from living in balance with both nature and the unseen forces that surround it. Its lands are lush and alive: ancient forests, mist-covered valleys, clear rivers, bioluminescent flora, sacred groves, and springs believed to hold restorative power.",
+    "A monarch rules Vlossaire alongside a respected council of elder druids, mystics, and intuitives. Important decisions are reached by considering what the council understands as the voice of the land. In the tenth year after the rise of the kingdoms, that listening turned toward a crisis: the Sacred Echoes had become discordant, and the Great Forest Communion grew more urgent than ever."
+  ],
+  "pullQuote": "The balanced scale became more than a symbol of justice; it became a reminder that Sepherune itself was struggling to maintain equilibrium.",
+  "profile": {
+    "location": "Northern lush forests and river valleys",
+    "climate": "Temperate to subtropical, featuring vast ancient forests, mist-covered valleys, crystal-clear rivers, and rolling green hills.",
+    "capital": "Not recorded. The official profile lists the capital as N/A.",
+    "highlights": [
+      { "name": "Emerald forests", "description": "Endless forests that seem almost alive with ancient energy." },
+      { "name": "Bioluminescent flora", "description": "Living light that illuminates the wilderness after sunset." },
+      { "name": "Sacred groves", "description": "Revered as spiritual sites by the kingdom's people." },
+      { "name": "Healing springs", "description": "Natural springs believed to possess restorative properties." }
+    ],
+    "culture": "The people of Vlossaire believe that true wisdom comes from living in balance with both nature and the unseen forces that surround it.",
+    "governance": "A monarchy guided by a respected council of elder druids, mystics, and intuitives. Important decisions are often reached through consideration of what is believed to be the voice of the land.",
+    "strengths": [
+      "Deep mystical and intuitive understanding of the natural world",
+      "Exceptional diplomacy and alliance-building capabilities",
+      "Powerful nature-based magic, healing arts, and spiritual practices",
+      "Self-sustaining agriculture and extensive herbal knowledge"
+    ],
+    "weaknesses": [
+      "Can be overly idealistic or hesitant during times of conflict",
+      "Internal disagreements between traditionalists and reformists",
+      "Dependent on the health and preservation of their forests",
+      "Vulnerable if natural ecosystems are damaged or corrupted"
+    ],
+    "currentFocus": "Conducting large-scale forest communion rituals in an effort to slow the spread of corruption throughout the realm while attempting to awaken the ancient natural defenses believed to slumber beneath the forests of Vlossaire.",
+    "values": ["Harmony", "Nature", "Mysticism", "Grace", "Wisdom", "Intuition", "Spiritual balance"]
+  },
+  "history": [
+    {
+      "heading": "One of the Four Great Houses",
+      "paragraphs": [
+        "Ashvin E'lzerott Vlossaire was one of the four heirs of the Four Great Houses trained together by the 33rd Divine Keeper, Magnus, in the lower chambers of the Black Archive. After the sabotage that shattered the first seal and unleashed the First Requiem, the heirs accused one another. Magnus was executed, the ancient Kingdom of Alcnaria collapsed, and the Four Houses parted ways to carve the continent into new realms.",
+        "Vlossaire rose in the North. Its people look to the wild as both home and teacher, and its diplomacy and nature-based arts became the kingdom's defining strengths."
+      ]
+    },
+    {
+      "heading": "The Sacred Echoes",
+      "paragraphs": [
+        "Act II records that Vlossaire turned inward toward the ancient wisdom of the land. Under King Ashvin, the kingdom protected the Sacred Echoes: a living harmonic resonance carried through its ancient forests, sacred groves, healing springs, and bioluminescent flora.",
+        "Before the First Requiem, the Echoes were a source of intuition, healing, diplomacy, and harmony between the people and the natural world. The broken seal made them painful and discordant. The Great Forest Communion became one of the kingdom's greatest undertakings as the people sought to slow the corruption and awaken the ancient defenses said to sleep beneath Vlossaire's forests."
+      ]
+    },
+    {
+      "heading": "The Balance and the Quill",
+      "paragraphs": [
+        "As a young prince, Ashvin descended into the lower vaults of the Archive Academy with Malakor, the son of a scribe, and confessed his fear of becoming a manipulated king. Malakor pledged his quill, his mind, and his sight, promising to be the shadow beside him, to count the weights upon the scale, and to look directly upon ugly truths.",
+        "Act II records that the land itself seemed to acknowledge the promise as redstone veins beneath the Academy pulsed like a transcription of the vow. The silver quill came to represent the responsibility to record what is being lost. The balanced scale became a reminder that Sepherune itself was struggling to hold its equilibrium."
+      ]
+    },
+    {
+      "heading": "The Descendants",
+      "paragraphs": [
+        "Vlossaire was among the first kingdoms to recognize the danger of the Descendants. Vlossairian scouts observed corruption farther from the Corrupted Zone, while the Sacred Echoes reacted strangely: some groves fell silent, bioluminescent flowers pulsed irregularly, and animals abandoned their territories.",
+        "With the land itself unsettled, the Great Forest Communion became more urgent than ever."
+      ]
+    }
+  ],
+  "culture": [
+    "Vlossaire's identity is rooted in reciprocity with the land. Its druids, mystics, and intuitives read the natural world as a living partner in governance, and its people cultivate herbal knowledge, healing arts, and self-sustaining agriculture.",
+    "The kingdom's openness to the unseen gives it unusual diplomatic reach, but it also carries tension between traditionalists and reformists and a hesitation in moments that demand force."
+  ],
+  "figures": [
+    {
+      "name": "King Ashvin E'lzerott Vlossaire",
+      "role": "First Ruler",
+      "description": "First ruler of the Kingdom of Vlossaire. As a prince he trained under Magnus with the heirs of the other Great Houses, and as king he leads the realm's response to the discordant Sacred Echoes.",
+      "portrayer": "Reev4l \"reevs\" (@reev4l)"
+    },
+    {
+      "name": "Malakor",
+      "role": "Son of a scribe; royal advisor by vow",
+      "description": "Ashvin's companion in the lower vaults of the Archive Academy. He pledged his quill, his mind, and his sight to count the weights on the scale and speak ugly truths to the crown."
+    }
+  ],
+  "locations": [
+    { "name": "Northern forests and river valleys", "description": "Vlossaire's heartland: ancient woods, mist-covered valleys, clear rivers, and rolling green hills." },
+    { "name": "Sacred groves", "description": "Spiritual sites revered by the kingdom's people, where the Sacred Echoes are strongest." },
+    { "name": "Healing springs", "description": "Natural springs believed to hold restorative properties." },
+    { "name": "Archive Academy lower vaults", "description": "The place where Ashvin and Malakor made their vow beneath redstone veins." }
+  ],
+  "heraldry": {
+    "symbol": "A balanced scale crossed with a silver quill upon a deep red field.",
+    "crestImage": "/images/kingdoms/vlossaire-crest.webp",
+    "crestAlt": "Vlossaire crest: a silver quill crossed with golden balance scales on a crimson shield, crowned and framed in gold laurel",
+    "bannerImage": "/images/kingdoms/vlossaire-banner.png",
+    "bannerAlt": "Vlossaire kingdom banner showing a golden citadel above a crimson and gold crest, with the motto, King Ashvin E'lzerott Vlossaire, and portrait credit to Reev4l",
+    "cityImage": "/images/kingdoms/vlossaire-citadel.webp",
+    "cityAlt": "Vlossaire citadel vista from the kingdom's long banner artwork: dark spires rising through golden storm clouds above waterfalls",
+    "colors": ["Crimson", "Gold", "Silver"],
+    "notes": []
+  },
+  "recordNotes": [
+    "Act I's opening chronicle describes Vlossaire as rising in the harsh, mountainous North, disciplined, orderly, and unyielding in its pursuit of structured knowledge. The detailed kingdom profile published the same day describes lush northern forests and a monarchy guided by druids and mystics. Both are official statements; this page follows the detailed profile for landscape and culture and preserves the Act I framing in the Chronicle."
+  ],
+  "gaps": [
+    "Capital (listed as N/A)",
+    "Second ruler (listed as N/A)",
+    "Official tagline",
+    "Founding date and population",
+    "Detailed mechanics of the Sacred Echoes"
+  ],
+  "sources": [
+    { "label": "Kingdom of Vlossaire profile", "url": "https://discord.com/channels/947166375573598298/1519359535658307744/1519359535658307744" },
+    { "label": "ACT I: The Rise of Kingdoms", "url": "https://discord.com/channels/947166375573598298/1519351385068535890/1519354286302298262" },
+    { "label": "ACT II: Descendants of the Withered Rose", "url": "https://discord.com/channels/947166375573598298/1560311689461637170/1560312901494120539" }
+  ]
+}

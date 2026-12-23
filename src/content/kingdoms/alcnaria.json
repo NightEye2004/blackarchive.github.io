@@ -1,0 +1,121 @@
+{
+  "slug": "alcnaria",
+  "name": "Kingdom of Alcnaria",
+  "shortName": "Alcnaria",
+  "house": null,
+  "status": "ancient",
+  "statusLabel": "Ancient fallen kingdom",
+  "act": "Pre-Act I history",
+  "order": 6,
+  "realm": "The Ancient Continent of Sepherune",
+  "accent": "#c9a45c",
+  "accentSoft": "#f0dfb8",
+  "accentDeep": "#2e2413",
+  "summary": "The ancient kingdom of Divine Knowledge and Prosperity that once ruled all of Sepherune from the Black Archive at its heart.",
+  "motto": null,
+  "mottoSource": null,
+  "overview": [
+    "In the ancient heart of the continent of Sepherune, there once stood the Kingdom of Alcnaria, called the Kingdom of Divine Knowledge and Prosperity. For centuries it ruled unchallenged over the entire land, and at its centre stood the Black Archive: a monolith of obsidian-black stone veined with silver. Legends claimed it was not built by mortal hands, and that the first Divine Keeper willed it into existence.",
+    "Alcnaria's long peace ended with the First Requiem. After the 33rd Divine Keeper, Magnus, was executed for the catastrophe, the fragile unity of the kingdom collapsed. The Four Great Houses turned against one another, parted ways, and carved the once-unified continent into four new realms: Vlossaire, Sylpharis, Hushpierre, and Arcania."
+  ],
+  "pullQuote": "The tower remembers. The truth always surfaces.",
+  "profile": null,
+  "profileNote": "No separate kingdom profile exists for Alcnaria. Its history is preserved in the opening chronicle of Act I: The Rise of Kingdoms.",
+  "history": [
+    {
+      "heading": "The Discovery of Arcane",
+      "paragraphs": [
+        "A prodigy named Michael discovered Arcane and the medium Atra, a shimmering black ink drawn from deep caverns, and wrote the tome Absolute Truth. A merchant lord stole the book, and knowledge leaked into the world. Those who could manifest phenomena came to be called Arcanists.",
+        "Betrayal and greed ignited the Ten-Day War, the first Arcane War. Michael's secret apprentice, Lucan, ended the war with a grand working that silenced all Arcanists. Survivors demanded justice, and public executions followed, including Michael's. His final instruction was: “Build a tower at the circle of the world. Fill the path with obstacles no ordinary soul can overcome. Protect the book. Hide the truth until humanity is worthy again.”"
+      ]
+    },
+    {
+      "heading": "The First Divine Keeper",
+      "paragraphs": [
+        "Lucan became the first Divine Keeper. He wove false narratives into history, teaching that the book had been destroyed and that Arcane was a lie, and he built the Black Archive with layered wards, labyrinthine passages, and trials meant to keep the truth hidden.",
+        "For centuries the line of Keepers guarded that truth. The 24th Divine Keeper, a woman who was the second person in history to master the Arcane after Lucan and a descendant of an Arcanist from the Ten-Day War, wove the Four Seals of Requiem into the Archive's foundation with royal permission."
+      ]
+    },
+    {
+      "heading": "The First Requiem",
+      "paragraphs": [
+        "The 33rd Divine Keeper, Magnus, old and faithful for nearly five decades, was tasked by Alcnaria's king to choose a successor. Four heirs of the Four Great Houses dominated the Archive Academy: Ashvin E'lzerott Vlossaire, Elyineth Ar'Grace vi Sylpharis, Lunelia Mirlyn Hushpierre, and Von Theodore Arcania. They trained together under Magnus in the lower chambers of the Black Archive, and rivalry grew among them.",
+        "One heir staged an unsealing of the outer vault to discredit a rival, unaware of the Four Seals woven into the foundation. The first seal shattered. Corruptive energy spread in a perfect circle, corrupting everything within 105 kilometres. Grass withered, trees twisted and screamed, rivers turned oily, animals mutated or died, and villages fell silent. This was the First Requiem."
+      ]
+    },
+    {
+      "heading": "The Fall of Alcnaria",
+      "paragraphs": [
+        "The four houses accused one another. Magnus was sentenced to death for gross negligence. He accepted quietly and is said to have whispered to loyal apprentices: “The tower remembers. The truth always surfaces.”",
+        "After Magnus's execution, the fragile unity of Alcnaria collapsed. The Four Great Houses parted ways and carved the continent into four new realms. Each claimed the same sacred goal: to find divine knowledge powerful enough to undo the First Requiem, heal the corrupted lands, and reunify the continent as the rightful heir of the Divine Keeper."
+      ]
+    },
+    {
+      "heading": "The Envoy's Summons",
+      "paragraphs": [
+        "A gray-robed envoy later delivered identical letters to the four realms, sealed with a black tower encircled by four broken chains. The letter read: “To the one who can bring peace and unity again to the continent of Sepherune shall be named the true successor of the Divine Keeper. Only they may enter the Black Archive unhindered and claim the Absolute Truth. Fail, and the corruption will spread until nothing remains.”",
+        "The prophecy set the four kingdoms on their separate paths, and the wound of the First Requiem remained at the centre of Sepherune."
+      ]
+    }
+  ],
+  "culture": [
+    "Alcnaria is remembered as the civilisation that possessed the Absolute Truth and the Black Archive, a realm of divine knowledge and prosperity whose unity depended on a secret kept by a line of Keepers.",
+    "Its institutions, capital, monarchs, and daily life are not described in the sources that survive. What remains is the story of its scholars, the war over Arcane, the founding of the Archive, and the catastrophe that ended it."
+  ],
+  "figures": [
+    {
+      "name": "Michael",
+      "role": "Prodigy, discoverer of Arcane and Atra",
+      "description": "Discovered Arcane and the medium Atra, wrote Absolute Truth, and was executed after the Ten-Day War. His final instruction led to the building of the Black Archive."
+    },
+    {
+      "name": "Lucan",
+      "role": "Michael's secret apprentice; first Divine Keeper",
+      "description": "Ended the Ten-Day War, became the first Divine Keeper, and built the Black Archive to hide the truth until humanity was worthy again."
+    },
+    {
+      "name": "The 24th Divine Keeper",
+      "role": "Weaver of the Four Seals of Requiem",
+      "description": "Second person in history to master the Arcane after Lucan, and a descendant of an Arcanist from the Ten-Day War. She wove the Four Seals into the Archive's foundation with royal permission."
+    },
+    {
+      "name": "Magnus",
+      "role": "33rd Divine Keeper",
+      "description": "Old and faithful for nearly five decades, tasked with choosing a successor. Trained the four heirs; executed for gross negligence after the First Requiem."
+    },
+    {
+      "name": "The Four Heirs",
+      "role": "Ashvin, Elyineth, Lunelia, and Von Theodore",
+      "description": "Heirs of the Four Great Houses who trained under Magnus and later became the first rulers of Vlossaire, Sylpharis, Hushpierre, and Arcania."
+    }
+  ],
+  "locations": [
+    { "name": "Alcnaria", "description": "The ancient unified kingdom that ruled the continent of Sepherune for centuries. No capital name is recorded." },
+    { "name": "The Black Archive", "description": "A monolith of obsidian-black stone veined with silver at the heart of the continent, holding the Absolute Truth behind wards, passages, and trials." },
+    { "name": "Archive Academy", "description": "The institution where the four heirs trained under Magnus." },
+    { "name": "The Corrupted Zone", "description": "The 105-kilometre radius corrupted by the First Requiem around the shattered seal." }
+  ],
+  "heraldry": {
+    "symbol": "A black tower encircled by four broken chains, the device on the gray-robed envoy's sealed letters.",
+    "crestImage": null,
+    "crestAlt": null,
+    "bannerImage": null,
+    "bannerAlt": null,
+    "colors": [],
+    "notes": [
+      "No banner, crest, or coat of arms for Alcnaria is recorded in the sources. The tower encircled by four broken chains is the seal on the envoy's letters, not explicitly identified as the kingdom's heraldry."
+    ]
+  },
+  "recordNotes": [
+    "Act I's opening chronicle is the only detailed source for Alcnaria. It is presented as the shared origin story of the four kingdoms and of the Black Archive."
+  ],
+  "gaps": [
+    "Capital name, population, and monarchs",
+    "Dates for the ancient period",
+    "Later history beyond the First Requiem",
+    "Banner, crest, or confirmed heraldry"
+  ],
+  "sources": [
+    { "label": "ACT I: The Rise of Kingdoms", "url": "https://discord.com/channels/947166375573598298/1519351385068535890/1519351385068535890" }
+  ]
+}

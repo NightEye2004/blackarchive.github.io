@@ -1,0 +1,505 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import { wikiArticles, wikiCategories, wikiSearchIndex, articlesByCategory, formatDate } from '@/lib/content';
+import { url, absoluteUrl } from '@/lib/url';
+import { site } from '@/lib/site';
+
+const total = wikiArticles.length;
+const searchIndex = wikiSearchIndex();
+const indexJson = JSON.stringify(searchIndex).replace(/</g, '\\u003c');
+const populatedCategories = wikiCategories.filter((c) => articlesByCategory(c.id).length > 0);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'The BlackArchive Wiki',
+  description: 'A structured, searchable guide to the BlackArchive fantasy roleplay server.',
+  url: absoluteUrl('/wiki/'),
+  isPartOf: { '@type': 'WebSite', name: 'BlackArchive', url: absoluteUrl('/') },
+  hasPart: searchIndex.slice(0, 30).map((a) => ({
+    '@type': 'TechArticle',
+    headline: a.title,
+    url: absoluteUrl(`/wiki/${a.slug}/`),
+  })),
+};
+---
+
+<BaseLayout
+  title="Wiki | BlackArchive"
+  description="Search the BlackArchive wiki: getting started, kingdoms, gameplay systems, noble titles, cosmetics, rules and frequently asked questions."
+  jsonLd={jsonLd}
+>
+  <PageHero
+    eyebrow="The Living Codex"
+    title="The BlackArchive Wiki"
+    lede="Everything a newcomer needs to find their footing and everything a veteran needs to check the record. Search the archive or follow a category."
+    crumbs={[{ label: 'Home', href: url('/') }, { label: 'Wiki' }]}
+    meta={[`${total} articles`, `${populatedCategories.length} categories`, `Reviewed ${site.reviewed}`]}
+  />
+
+  <section class="section wiki-index" id="index" aria-labelledby="wiki-index-title">
+    <div class="shell">
+      <h2 id="wiki-index-title" class="visually-hidden">Browse wiki articles</h2>
+
+      <div class="wiki-tools" data-wiki-tools>
+        <search class="wiki-search">
+          <form class="search-field" role="search" data-wiki-form>
+            <label for="wiki-query">Search the archive</label>
+            <div class="wiki-search__row">
+              <input
+                class="field"
+                id="wiki-query"
+                name="q"
+                type="search"
+                placeholder="Try &quot;kingdoms&quot;, &quot;vote&quot;, &quot;Java&quot;"
+                autocomplete="off"
+                data-wiki-input
+              />
+              <button class="btn btn--outline" type="button" data-wiki-clear hidden>Clear</button>
+            </div>
+          </form>
+        </search>
+
+        <div class="wiki-cats" role="group" aria-label="Filter articles by category" data-wiki-cats>
+          <button class="cat-filter" type="button" aria-pressed="true" data-cat="all">
+            All <span>{total}</span>
+          </button>
+          {populatedCategories.map((category) => (
+            <button class="cat-filter" type="button" aria-pressed="false" data-cat={category.id}>
+              {category.name} <span>{articlesByCategory(category.id).length}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="wiki-result-bar">
+        <p class="wiki-count" role="status" aria-live="polite" data-wiki-count>
+          Showing all {total} articles
+        </p>
+        <p class="wiki-hint">Every article is checked against the live server and official Discord. <a href={url('/wiki/sources-and-verification/')}>Read the editorial standard</a>.</p>
+      </div>
+
+      <div class="wiki-groups" data-wiki-list>
+        {populatedCategories.map((category) => (
+          <section class="wiki-group" data-wiki-group={category.id} aria-labelledby={`cat-${category.id}`}>
+            <div class="wiki-group__head">
+              <div>
+                <h2 id={`cat-${category.id}`}>{category.name}</h2>
+                <p>{category.description}</p>
+              </div>
+              <span class="wiki-group__count" data-group-count>{articlesByCategory(category.id).length} entries</span>
+            </div>
+            <div class="wiki-entries">
+              {articlesByCategory(category.id).map((article) => (
+                <article class="wiki-entry" data-wiki-entry data-slug={article.slug} data-category={article.category}>
+                  <div class="wiki-entry__main">
+                    <h3>
+                      <a href={url(`/wiki/${article.slug}/`)}>{article.title}</a>
+                    </h3>
+                    <p>{article.summary}</p>
+                  </div>
+                  <div class="wiki-entry__meta">
+                    <span>{article.readingMinutes} min read</span>
+                    <span>Updated {formatDate(article.updated)}</span>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+
+      <div class="empty-state" data-wiki-empty hidden>
+        <h2>No folios match that search</h2>
+        <p data-wiki-empty-text>Try a broader phrase, or clear the filters to see the full catalogue.</p>
+        <button class="btn btn--gold" type="button" data-wiki-reset>Show all articles</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--parchment wiki-standard" aria-labelledby="standard-title">
+    <div class="shell">
+      <div class="standard-grid">
+        <div>
+          <p class="eyebrow">How to read this wiki</p>
+          <h2 id="standard-title">Written from the record, not from memory.</h2>
+        </div>
+        <div class="standard-copy">
+          <p>
+            BlackArchive changes. A plugin configuration is tuned, a kingdom enters a new act, a store rotates its
+            offerings. Every article here carries an update date and points back to the source that proves it: a
+            server configuration file, an official Discord channel, or both.
+          </p>
+          <p>
+            When the record is silent, the wiki says so instead of filling the gap with plausible-sounding lore. You
+            can read exactly how that works, and which channels and files are used, in the editorial note.
+          </p>
+          <a class="btn btn--charter" href={url('/wiki/sources-and-verification/')}>Read the editorial standard</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/json" id="wiki-index-data" set:html={indexJson} />
+
+  <script>
+    const dataEl = document.getElementById('wiki-index-data');
+    const input = document.querySelector<HTMLInputElement>('[data-wiki-input]');
+    const clearBtn = document.querySelector<HTMLButtonElement>('[data-wiki-clear]');
+    const resetBtn = document.querySelector<HTMLButtonElement>('[data-wiki-reset]');
+    const countEl = document.querySelector<HTMLElement>('[data-wiki-count]');
+    const emptyEl = document.querySelector<HTMLElement>('[data-wiki-empty]');
+    const emptyText = document.querySelector<HTMLElement>('[data-wiki-empty-text]');
+    const listEl = document.querySelector<HTMLElement>('[data-wiki-list]');
+    const catButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-wiki-cats] [data-cat]'));
+
+    if (dataEl && input && countEl && emptyEl && listEl) {
+      type Entry = { slug: string; title: string; category: string; categoryName: string; text: string };
+      const index = JSON.parse(dataEl.textContent || '[]') as Entry[];
+      const bySlug = new Map(index.map((a) => [a.slug, a]));
+      const entries = Array.from(document.querySelectorAll<HTMLElement>('[data-wiki-entry]'));
+      const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-wiki-group]'));
+      let activeCategory = 'all';
+
+      const setPressed = () => {
+        catButtons.forEach((btn) => btn.setAttribute('aria-pressed', String(btn.dataset.cat === activeCategory)));
+      };
+
+      const apply = (updateUrl = true) => {
+        const query = input.value.trim().toLowerCase();
+        const tokens = query.split(/\s+/).filter(Boolean);
+        let visible = 0;
+
+        entries.forEach((entry) => {
+          const meta = bySlug.get(entry.dataset.slug || '');
+          const categoryOk = activeCategory === 'all' || entry.dataset.category === activeCategory;
+          const text = meta?.text || '';
+          const queryOk = tokens.every((token) => text.includes(token));
+          const show = categoryOk && queryOk;
+          entry.hidden = !show;
+          if (show) visible += 1;
+        });
+
+        groups.forEach((group) => {
+          const shownInGroup = group.querySelectorAll<HTMLElement>('[data-wiki-entry]:not([hidden])').length;
+          group.hidden = shownInGroup === 0;
+          const badge = group.querySelector<HTMLElement>('[data-group-count]');
+          if (badge) badge.textContent = `${shownInGroup} ${shownInGroup === 1 ? 'entry' : 'entries'}`;
+        });
+
+        const hasFilter = query.length > 0 || activeCategory !== 'all';
+        if (clearBtn) clearBtn.hidden = !hasFilter;
+        emptyEl.hidden = visible > 0;
+        if (emptyText && visible === 0) {
+          emptyText.textContent = query
+            ? `Nothing in the archive matches “${input.value.trim()}”${activeCategory !== 'all' ? ' in this category' : ''}. Try a broader phrase or another category.`
+            : 'No articles are filed under this category yet.';
+        }
+
+        const catName = activeCategory === 'all' ? '' : ` in ${bySlug.get(entries.find((e) => e.dataset.category === activeCategory)?.dataset.slug || '')?.categoryName || 'this category'}`;
+        countEl.textContent = hasFilter
+          ? `${visible} of ${entries.length} articles${catName}${query ? ` matching “${input.value.trim()}”` : ''}`
+          : `Showing all ${entries.length} articles`;
+
+        if (updateUrl) {
+          const params = new URLSearchParams();
+          if (query) params.set('q', input.value.trim());
+          if (activeCategory !== 'all') params.set('category', activeCategory);
+          const next = `${window.location.pathname}${params.toString() ? `?${params}` : ''}#index`;
+          window.history.replaceState(null, '', next);
+        }
+      };
+
+      const readUrl = () => {
+        const params = new URLSearchParams(window.location.search);
+        const q = params.get('q') || '';
+        const cat = params.get('category') || 'all';
+        input.value = q;
+        activeCategory = catButtons.some((b) => b.dataset.cat === cat) ? cat : 'all';
+        setPressed();
+        apply(false);
+      };
+
+      catButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.cat || 'all';
+          setPressed();
+          apply();
+        });
+      });
+
+      input.addEventListener('input', () => apply());
+      clearBtn?.addEventListener('click', () => {
+        input.value = '';
+        activeCategory = 'all';
+        setPressed();
+        apply();
+        input.focus();
+      });
+      resetBtn?.addEventListener('click', () => {
+        input.value = '';
+        activeCategory = 'all';
+        setPressed();
+        apply();
+        input.focus();
+      });
+      input.form?.addEventListener('submit', (event) => {
+        event.preventDefault();
+        apply();
+      });
+
+      readUrl();
+      window.addEventListener('popstate', readUrl);
+    }
+  </script>
+</BaseLayout>
+
+<style>
+  .wiki-index {
+    background:
+      radial-gradient(ellipse 60% 40% at 15% 0%, rgba(216, 181, 108, 0.05), transparent 65%),
+      var(--ink-900);
+  }
+
+  html:not(.js) .wiki-tools {
+    display: none;
+  }
+
+  .wiki-tools {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 1.5rem 2.5rem;
+    align-items: end;
+    padding-bottom: 1.6rem;
+    border-bottom: 1px solid var(--border-dark);
+  }
+
+  .wiki-search__row {
+    display: flex;
+    gap: 0.55rem;
+  }
+
+  .wiki-search__row .field {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .wiki-cats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    justify-content: flex-end;
+  }
+
+  .cat-filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.45rem;
+    padding: 0.42rem 0.8rem;
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-xs);
+    background: transparent;
+    color: var(--vellum-300);
+    font-size: 0.78rem;
+    line-height: 1.3;
+    transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  }
+
+  .cat-filter span {
+    color: var(--vellum-500);
+    font-size: 0.7rem;
+  }
+
+  .cat-filter:hover {
+    border-color: var(--gilt-500);
+    color: var(--vellum-100);
+  }
+
+  .cat-filter[aria-pressed='true'] {
+    border-color: var(--gilt-400);
+    background: rgba(216, 181, 108, 0.1);
+    color: var(--gilt-200);
+  }
+
+  .cat-filter[aria-pressed='true'] span {
+    color: var(--gilt-300);
+  }
+
+  .wiki-result-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding-block: 1.15rem 2.4rem;
+  }
+
+  .wiki-count {
+    color: var(--gilt-300);
+    font-size: 0.86rem;
+    letter-spacing: 0.04em;
+  }
+
+  .wiki-hint {
+    color: var(--vellum-400);
+    font-size: 0.82rem;
+  }
+
+  .wiki-hint a {
+    color: var(--gilt-300);
+    text-underline-offset: 0.2em;
+  }
+
+  .wiki-group + .wiki-group {
+    margin-top: 3.2rem;
+  }
+
+  .wiki-group[hidden] {
+    display: none;
+  }
+
+  .wiki-group__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-dark-strong);
+  }
+
+  .wiki-group__head h2 {
+    font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.8rem);
+  }
+
+  .wiki-group__head p {
+    max-width: 42rem;
+    margin-top: 0.4rem;
+    color: var(--vellum-400);
+    font-size: 0.92rem;
+  }
+
+  .wiki-group__count {
+    flex: none;
+    color: var(--vellum-500);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .wiki-entries {
+    display: grid;
+  }
+
+  .wiki-entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.75rem 2rem;
+    align-items: baseline;
+    padding-block: 1.35rem;
+    border-bottom: 1px solid rgba(216, 181, 108, 0.12);
+  }
+
+  .wiki-entry[hidden] {
+    display: none;
+  }
+
+  .wiki-entry h3 {
+    font-size: clamp(1.12rem, 1.02rem + 0.35vw, 1.32rem);
+    line-height: 1.3;
+  }
+
+  .wiki-entry h3 a {
+    color: var(--vellum-100);
+    text-decoration: none;
+    background-image: linear-gradient(var(--gilt-400), var(--gilt-400));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0 1px;
+    transition: color var(--dur-fast) var(--ease-out), background-size var(--dur-mid) var(--ease-out);
+  }
+
+  .wiki-entry h3 a:hover {
+    color: var(--gilt-300);
+    background-size: 100% 1px;
+  }
+
+  .wiki-entry__main p {
+    max-width: 52rem;
+    margin-top: 0.4rem;
+    color: var(--vellum-400);
+    font-size: 0.94rem;
+    line-height: 1.65;
+  }
+
+  .wiki-entry__meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.2rem;
+    color: var(--vellum-500);
+    font-size: 0.74rem;
+    letter-spacing: 0.04em;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .wiki-standard {
+    border-bottom: 0;
+  }
+
+  .standard-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+    gap: 2rem 5rem;
+    align-items: start;
+  }
+
+  .standard-grid h2 {
+    margin-top: 0.9rem;
+    max-width: 15ch;
+  }
+
+  .standard-copy p {
+    color: #3d3327;
+  }
+
+  .standard-copy .btn {
+    margin-top: 1.6rem;
+  }
+
+  @media (max-width: 980px) {
+    .wiki-tools {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+
+    .wiki-cats {
+      justify-content: flex-start;
+    }
+
+    .standard-grid {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .wiki-entry {
+      grid-template-columns: 1fr;
+    }
+
+    .wiki-entry__meta {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 0.2rem 1rem;
+      text-align: left;
+    }
+
+    .wiki-group__head {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

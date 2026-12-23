@@ -1,0 +1,90 @@
+{
+  "source": {
+    "channel": "vote-links",
+    "channelId": "1484134674719707227",
+    "messageId": "1492462446538133616",
+    "posted": "11 April 2026",
+    "edited": "16 August 2026",
+    "url": "https://discord.com/channels/947166375573598298/1484134674719707227/1492462446538133616"
+  },
+  "whyVote": [
+    "Helps boost server ranking and exposure",
+    "Unlocks rewards and in-game benefits",
+    "Supports continuous server improvements",
+    "Helps expand our community reach"
+  ],
+  "reminders": [
+    "You may vote using the links below or by typing /vote in-game and clicking all available links.",
+    "You can vote once per-link every 24 hours."
+  ],
+  "links": [
+    {
+      "number": 1,
+      "site": "TopG",
+      "label": "Vote Link #1",
+      "url": "https://topg.org/minecraft-servers/server-682786"
+    },
+    {
+      "number": 2,
+      "site": "Minecraft.Buzz",
+      "label": "Vote Link #2",
+      "url": "https://minecraft.buzz/vote/21340"
+    },
+    {
+      "number": 3,
+      "site": "Minecraft-MP",
+      "label": "Vote Link #3",
+      "url": "https://minecraft-mp.com/server/358708/vote/"
+    },
+    {
+      "number": 4,
+      "site": "Minecraft Server List",
+      "label": "Vote Link #4",
+      "url": "https://minecraft-server-list.com/server/520589/vote/"
+    },
+    {
+      "number": 5,
+      "site": "Minecraft IP List",
+      "label": "Vote Link #5",
+      "url": "https://www.minecraftiplist.com/server/BlackArchive-42578"
+    },
+    {
+      "number": 6,
+      "site": "Minecraft Best Servers",
+      "label": "Vote Link #6",
+      "url": "https://minecraftbestservers.com/server-blackarchive.6971/vote"
+    },
+    {
+      "number": 7,
+      "site": "Minecraft Pocket Servers",
+      "label": "Vote Link #7",
+      "url": "https://minecraftpocket-servers.com/server/134030/"
+    },
+    {
+      "number": 8,
+      "site": "Play Minecraft Servers",
+      "label": "Vote Link #8",
+      "url": "https://play-minecraft-servers.com/minecraft-servers/blackarchive/?tab=vote"
+    },
+    {
+      "number": 9,
+      "site": "Minecraft.Menu",
+      "label": "Vote Link #9",
+      "url": "https://minecraft.menu/server-blackarchive.6642/vote"
+    },
+    {
+      "number": 10,
+      "site": "Minerank",
+      "label": "Vote Link #10",
+      "url": "https://www.minerank.com/blackarchive/vote"
+    }
+  ],
+  "rewards": [
+    { "label": "$500 In-Game Money", "detail": "As listed in the official vote-links post." },
+    { "label": "+5 Kingdom Resourcepoints", "detail": "Credited toward your kingdom's resource pool." },
+    { "label": "1 Vote Key", "detail": "A key tied to voting." },
+    { "label": "Vote Entry for Piñata Party", "detail": "Each vote enters you into the Piñata Party draw." },
+    { "label": "Top 3 voters: server vouchers for shop use", "detail": "The voucher value is not stated in the official post." }
+  ],
+  "topVoterNote": "The official post states that the top three voters receive server vouchers for shop use. It does not state the voucher value. A later newspaper announcement (27 November 2026) separately lists a 1x Discord Nitro Boost for the December Top Voter; see the Chronicle for that announcement."
+}

@@ -1,0 +1,409 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import announcements from '@/content/site/announcements.json';
+import { formatDate } from '@/lib/content';
+import { site } from '@/lib/site';
+import { url, absoluteUrl } from '@/lib/url';
+
+const sorted = [...announcements].sort((a, b) => b.date.localeCompare(a.date));
+const lead = sorted[0];
+const secondary = sorted.slice(1, 3);
+const rest = sorted.slice(3);
+
+const description = 'The BlackArchive Chronicle: verified server announcements, changelogs, events, and milestones from the official Discord.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'The BlackArchive Chronicle',
+  description,
+  url: absoluteUrl('/news/'),
+  isPartOf: { '@type': 'WebSite', name: 'BlackArchive', url: absoluteUrl('/') },
+  hasPart: sorted.slice(0, 10).map((item) => ({
+    '@type': 'NewsArticle',
+    headline: item.title,
+    datePublished: item.date,
+    url: item.sourceUrl,
+  })),
+};
+---
+
+<BaseLayout title="Chronicle | BlackArchive" description={description} jsonLd={jsonLd}>
+  <PageHero
+    eyebrow="The Chronicle"
+    title="News from the Realm"
+    lede="Announcements, changelogs, events, and milestones, copied from BlackArchive's official Discord with dates and links back to the original posts."
+    crumbs={[{ label: 'Home', href: url('/') }, { label: 'Chronicle' }]}
+    meta={[`${sorted.length} recorded entries`, `Reviewed ${site.reviewed}`, 'Official Discord sources']}
+  />
+
+  <section class="section news-section" aria-labelledby="latest-title">
+    <div class="shell shell--wide">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Latest entries</p>
+          <h2 id="latest-title">The most recent word</h2>
+        </div>
+        <div class="section-head__aside">
+          <p>Entries are ordered newest first. Each links to the Discord post or channel where it was published.</p>
+        </div>
+      </div>
+
+      <div class="news-lead-grid">
+        <article class="news-lead">
+          <div class="news-lead__meta">
+            <span class="tag">{lead.category}</span>
+            <time datetime={lead.date}>{formatDate(lead.date)}</time>
+          </div>
+          <h3><a href={lead.sourceUrl} target="_blank" rel="noopener noreferrer">{lead.title}</a></h3>
+          <p>{lead.summary}</p>
+          {lead.image && (
+            <figure class="news-lead__figure">
+              <img src={url(lead.image)} alt={lead.imageAlt || ''} width="1280" height="720" loading="lazy" />
+            </figure>
+          )}
+          <a class="text-link" href={lead.sourceUrl} target="_blank" rel="noopener noreferrer">Read on {lead.sourceLabel}</a>
+        </article>
+
+        <div class="news-secondary">
+          {secondary.map((item) => (
+            <article class="news-secondary__item">
+              <div class="news-lead__meta">
+                <span class="tag">{item.category}</span>
+                <time datetime={item.date}>{formatDate(item.date)}</time>
+              </div>
+              <h3><a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">{item.title}</a></h3>
+              <p>{item.summary}</p>
+              <a class="text-link" href={item.sourceUrl} target="_blank" rel="noopener noreferrer">Read on {item.sourceLabel}</a>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      {rest.length > 0 && (
+        <div class="news-archive">
+          <h2 class="news-archive__title">Earlier in the record</h2>
+          <ol class="news-timeline">
+            {rest.map((item) => (
+              <li class="news-entry">
+                <div class="news-entry__date">
+                  <time datetime={item.date}>{formatDate(item.date)}</time>
+                  <span class="tag tag--muted">{item.category}</span>
+                </div>
+                <div class="news-entry__body">
+                  <h3><a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">{item.title}</a></h3>
+                  <p>{item.summary}</p>
+                  <a class="text-link" href={item.sourceUrl} target="_blank" rel="noopener noreferrer">Read on {item.sourceLabel}</a>
+                  {item.image && (
+                    <figure class="news-entry__figure">
+                      <img src={url(item.image)} alt={item.imageAlt || ''} width="1280" height="720" loading="lazy" />
+                    </figure>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="section section--parchment news-sources" aria-labelledby="news-sources-title">
+    <div class="shell shell--wide">
+      <div class="news-sources__grid">
+        <div>
+          <p class="eyebrow">Where the record is kept</p>
+          <h2 id="news-sources-title">Follow the original channels</h2>
+          <p>
+            The Chronicle on this site is a static snapshot reviewed in {site.reviewed}. For live updates, event
+            threads, and staff replies, read the official Discord channels.
+          </p>
+        </div>
+        <ul class="source-list">
+          <li>
+            <a href="https://discord.com/channels/947166375573598298/947166375972048917" target="_blank" rel="noopener noreferrer">
+              <span>Newspaper</span>
+              <small>Announcements, milestones, store news</small>
+            </a>
+          </li>
+          <li>
+            <a href="https://discord.com/channels/947166375573598298/1510635000893014017" target="_blank" rel="noopener noreferrer">
+              <span>Changelogs</span>
+              <small>Resource pack presets and version updates</small>
+            </a>
+          </li>
+          <li>
+            <a href="https://discord.com/channels/947166375573598298/1519645599417368726" target="_blank" rel="noopener noreferrer">
+              <span>Events</span>
+              <small>Build competitions, tournaments, seasonal events</small>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .news-lead-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: start;
+  }
+
+  .news-lead {
+    padding: clamp(1.4rem, 3vw, 2.4rem);
+    border: 1px solid var(--border-dark-strong);
+    border-radius: var(--radius-sm);
+    background:
+      linear-gradient(140deg, rgba(216, 181, 108, 0.08), transparent 45%),
+      var(--ink-850);
+  }
+
+  .news-lead__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.9rem;
+    color: var(--vellum-500);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+  }
+
+  .news-lead h3 {
+    margin-top: 1rem;
+    font-size: clamp(1.75rem, 1.35rem + 1.6vw, 2.6rem);
+    line-height: 1.14;
+  }
+
+  .news-lead h3 a,
+  .news-secondary__item h3 a,
+  .news-entry h3 a {
+    color: var(--vellum-100);
+    text-decoration: none;
+  }
+
+  .news-lead h3 a:hover,
+  .news-secondary__item h3 a:hover,
+  .news-entry h3 a:hover {
+    color: var(--gilt-300);
+  }
+
+  .news-lead > p {
+    margin-top: 1rem;
+    color: var(--vellum-300);
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  .news-lead .text-link {
+    margin-top: 1.2rem;
+  }
+
+  .news-lead__figure {
+    margin: 1.4rem 0 0;
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-xs);
+    overflow: hidden;
+  }
+
+  .news-lead__figure img {
+    width: 100%;
+    height: auto;
+  }
+
+  .news-secondary {
+    display: grid;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+
+  .news-secondary__item {
+    padding: 1.35rem 1.35rem 1.25rem;
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-sm);
+    background: rgba(20, 25, 37, 0.55);
+  }
+
+  .news-secondary__item h3 {
+    margin-top: 0.8rem;
+    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.55rem);
+    line-height: 1.24;
+  }
+
+  .news-secondary__item p {
+    margin-top: 0.7rem;
+    color: var(--vellum-400);
+    font-size: 0.9rem;
+    line-height: 1.68;
+  }
+
+  .news-secondary__item .text-link {
+    margin-top: 0.8rem;
+  }
+
+  .news-archive {
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+  }
+
+  .news-archive__title {
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--border-dark-strong);
+    font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.9rem);
+  }
+
+  .news-timeline {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .news-entry {
+    display: grid;
+    grid-template-columns: 13.5rem minmax(0, 1fr);
+    gap: 0.75rem 2.5rem;
+    padding-block: 1.6rem;
+    border-bottom: 1px solid var(--border-dark);
+  }
+
+  .news-entry + .news-entry {
+    margin-top: 0;
+  }
+
+  .news-entry__date {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.55rem;
+    color: var(--vellum-400);
+    font-size: 0.82rem;
+    line-height: 1.4;
+  }
+
+  .news-entry__body h3 {
+    font-size: clamp(1.2rem, 1.08rem + 0.5vw, 1.48rem);
+    line-height: 1.28;
+  }
+
+  .news-entry__body p {
+    max-width: 52rem;
+    margin-top: 0.55rem;
+    color: var(--vellum-400);
+    font-size: 0.92rem;
+    line-height: 1.7;
+  }
+
+  .news-entry__body .text-link {
+    margin-top: 0.55rem;
+  }
+
+  .news-entry__figure {
+    max-width: 34rem;
+    margin: 1.1rem 0 0;
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-xs);
+    overflow: hidden;
+  }
+
+  .news-entry__figure img {
+    width: 100%;
+    height: auto;
+  }
+
+  .news-sources {
+    border-bottom: 0;
+  }
+
+  .news-sources__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+  }
+
+  .news-sources__grid h2 {
+    margin-top: 0.8rem;
+    max-width: 15ch;
+  }
+
+  .news-sources__grid p:not(.eyebrow) {
+    margin-top: 1rem;
+    color: #3d3327;
+    font-size: 0.96rem;
+    line-height: 1.7;
+  }
+
+  .source-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid rgba(33, 27, 20, 0.22);
+  }
+
+  .source-list li + li {
+    margin-top: 0;
+  }
+
+  .source-list a {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid rgba(33, 27, 20, 0.2);
+    color: var(--ink-text) !important;
+    text-decoration: none;
+  }
+
+  .source-list a:hover span {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .source-list span {
+    font-family: var(--font-display);
+    font-size: 1.12rem;
+    font-weight: 600;
+  }
+
+  .source-list small {
+    color: var(--seasoned-ink);
+    font-size: 0.8rem;
+    text-align: right;
+  }
+
+  @media (max-width: 900px) {
+    .news-lead-grid,
+    .news-sources__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .news-secondary {
+      grid-template-rows: none;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .news-entry {
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+    }
+
+    .news-entry__date {
+      flex-direction: row;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .source-list a {
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .source-list small {
+      text-align: left;
+    }
+  }
+</style>

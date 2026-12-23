@@ -1,0 +1,744 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import OrnamentRule from '@/components/OrnamentRule.astro';
+import {
+  wikiArticles,
+  getWikiArticle,
+  getCategory,
+  articlesByCategory,
+  wikiCategories,
+  formatDate,
+  type WikiArticle,
+} from '@/lib/content';
+import { url, absoluteUrl } from '@/lib/url';
+import { site } from '@/lib/site';
+
+export function getStaticPaths() {
+  return wikiArticles.map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+interface Props {
+  article: WikiArticle;
+}
+
+const { article } = Astro.props;
+const category = getCategory(article.category);
+const populatedCategories = wikiCategories.filter((c) => articlesByCategory(c.id).length > 0);
+
+const relatedPool: WikiArticle[] = [];
+for (const slug of article.related) {
+  const item = getWikiArticle(slug);
+  if (item && item.slug !== article.slug && !relatedPool.includes(item)) relatedPool.push(item);
+}
+for (const item of articlesByCategory(article.category)) {
+  if (item.slug !== article.slug && !relatedPool.includes(item)) relatedPool.push(item);
+}
+const related = relatedPool.slice(0, 3);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: article.title,
+  description: article.summary,
+  dateModified: article.updated,
+  url: absoluteUrl(`/wiki/${article.slug}/`),
+  articleSection: category?.name,
+  inLanguage: 'en',
+  author: { '@type': 'Organization', name: 'BlackArchive' },
+  publisher: { '@type': 'Organization', name: 'BlackArchive', url: absoluteUrl('/') },
+  isPartOf: { '@type': 'WebSite', name: 'BlackArchive', url: absoluteUrl('/') },
+};
+---
+
+<BaseLayout
+  title={`${article.title} | BlackArchive Wiki`}
+  description={article.summary}
+  type="article"
+  jsonLd={jsonLd}
+>
+  <header class="article-head">
+    <div class="shell shell--wide">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumbs">
+          <li><a href={url('/')}>Home</a></li>
+          <li><a href={url('/wiki/')}>Wiki</a></li>
+          <li><a href={url(`/wiki/?category=${article.category}#index`)}>{category?.name ?? 'Article'}</a></li>
+          <li><span aria-current="page">{article.title}</span></li>
+        </ol>
+      </nav>
+      <div class="article-head__grid">
+        <div>
+          <p class="eyebrow">{category?.name ?? 'Wiki article'}</p>
+          <h1>{article.title}</h1>
+          <p class="lede article-head__summary">{article.summary}</p>
+        </div>
+        <dl class="article-stamp">
+          <div>
+            <dt>Last reviewed</dt>
+            <dd><time datetime={article.updated}>{formatDate(article.updated)}</time></dd>
+          </div>
+          <div>
+            <dt>Reading time</dt>
+            <dd>{article.readingMinutes} minutes</dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd>Verified entry</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </header>
+
+  <div class="article-shell">
+    <div class="shell shell--wide article-grid">
+      <aside class="wiki-rail" aria-label="Wiki categories">
+        <p class="rail-label">Codex index</p>
+        <nav aria-label="Wiki categories">
+          <ul>
+            <li>
+              <a href={url('/wiki/#index')} class="wiki-rail__all">All articles</a>
+            </li>
+            {populatedCategories.map((cat) => (
+              <li>
+                <a
+                  href={url(`/wiki/?category=${cat.id}#index`)}
+                  aria-current={cat.id === article.category ? 'true' : undefined}
+                >
+                  {cat.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div class="wiki-rail__note">
+          <p>Need a different folio?</p>
+          <a class="text-link" href={url('/wiki/#index')}>Search the wiki</a>
+        </div>
+      </aside>
+
+      <div class="article-main">
+        {article.toc.length > 0 && (
+          <details class="toc-mobile" open>
+            <summary>On this page</summary>
+            <nav aria-label="Table of contents">
+              <ol>
+                {article.toc.map((item) => (
+                  <li class:list={[{ 'toc-sub': item.depth === 3 }]}>
+                    <a href={`#${item.id}`}>{item.text}</a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          </details>
+        )}
+
+        <article class="prose" set:html={article.html} />
+
+        <OrnamentRule class="article-rule" />
+
+        <footer class="article-foot">
+          <p>
+            This entry was reviewed on <time datetime={article.updated}>{formatDate(article.updated)}</time> against the
+            live server configuration and official Discord records. If something in the realm has changed, tell the
+            archivists on <a href={site.links.discord} target="_blank" rel="noopener noreferrer">Discord</a>.
+          </p>
+          <a class="text-link" href={url('/wiki/sources-and-verification/')}>How entries are verified</a>
+        </footer>
+      </div>
+
+      <aside class="article-toc" aria-label="On this page">
+        {article.toc.length > 0 && (
+          <>
+            <p class="rail-label">On this page</p>
+            <nav aria-label="Table of contents">
+              <ol>
+                {article.toc.map((item) => (
+                  <li class:list={[{ 'toc-sub': item.depth === 3 }]}>
+                    <a href={`#${item.id}`}>{item.text}</a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          </>
+        )}
+      </aside>
+    </div>
+  </div>
+
+  {related.length > 0 && (
+    <section class="related" aria-labelledby="related-title">
+      <div class="shell shell--wide">
+        <div class="related__head">
+          <div>
+            <p class="eyebrow">Continue the record</p>
+            <h2 id="related-title">Related folios</h2>
+          </div>
+          <a class="text-link" href={url('/wiki/#index')}>Back to the wiki index</a>
+        </div>
+        <div class="related__list">
+          {related.map((item) => (
+            <article class="related-card">
+              <p class="related-card__cat">{getCategory(item.category)?.name}</p>
+              <h3><a href={url(`/wiki/${item.slug}/`)}>{item.title}</a></h3>
+              <p>{item.summary}</p>
+              <span>{item.readingMinutes} min read</span>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  .article-head {
+    padding-block: clamp(2.5rem, 5vw, 4rem) clamp(2.2rem, 4vw, 3.25rem);
+    border-bottom: 1px solid var(--border-dark);
+    background:
+      radial-gradient(ellipse 60% 80% at 88% 0%, rgba(216, 181, 108, 0.08), transparent 60%),
+      linear-gradient(180deg, var(--ink-950), var(--ink-900));
+  }
+
+  .article-head__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2rem 4rem;
+    align-items: end;
+    margin-top: 1.7rem;
+  }
+
+  .article-head h1 {
+    max-width: 22ch;
+    margin-top: 0.85rem;
+    font-size: clamp(2.2rem, 1.5rem + 2.7vw, 3.85rem);
+  }
+
+  .article-head__summary {
+    max-width: 45rem;
+    margin-top: 1.1rem;
+  }
+
+  .article-stamp {
+    display: grid;
+    gap: 0.7rem;
+    min-width: 12.5rem;
+    margin: 0;
+    padding: 1rem 1.15rem;
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-xs);
+    background: rgba(6, 8, 12, 0.42);
+  }
+
+  .article-stamp div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid rgba(216, 181, 108, 0.12);
+  }
+
+  .article-stamp div:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .article-stamp dt {
+    color: var(--vellum-500);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .article-stamp dd {
+    margin: 0;
+    color: var(--vellum-200);
+    font-size: 0.8rem;
+    text-align: right;
+  }
+
+  .article-shell {
+    padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(3.5rem, 7vw, 6rem);
+  }
+
+  .article-grid {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 1fr) 13rem;
+    gap: clamp(1.75rem, 4vw, 4rem);
+    align-items: start;
+  }
+
+  .rail-label {
+    margin-bottom: 0.85rem;
+    color: var(--gilt-400);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .wiki-rail,
+  .article-toc {
+    position: sticky;
+    top: calc(var(--header-h) + 1.75rem);
+  }
+
+  .wiki-rail ul,
+  .article-toc ol,
+  .toc-mobile ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .wiki-rail li + li {
+    margin-top: 0;
+  }
+
+  .wiki-rail a {
+    display: flex;
+    align-items: center;
+    min-height: 2.4rem;
+    padding: 0.25rem 0.7rem;
+    border-left: 1px solid var(--border-dark);
+    color: var(--vellum-400);
+    font-size: 0.86rem;
+    line-height: 1.35;
+    text-decoration: none;
+    transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+  }
+
+  .wiki-rail a:hover {
+    color: var(--vellum-100);
+    border-left-color: var(--gilt-400);
+  }
+
+  .wiki-rail a[aria-current='true'] {
+    border-left: 2px solid var(--gilt-400);
+    background: rgba(216, 181, 108, 0.07);
+    color: var(--gilt-200);
+  }
+
+  .wiki-rail__all {
+    margin-bottom: 0.3rem;
+    color: var(--vellum-300) !important;
+    border-left-color: var(--border-dark-strong) !important;
+  }
+
+  .wiki-rail__note {
+    margin-top: 1.6rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--border-dark);
+  }
+
+  .wiki-rail__note p {
+    margin-bottom: 0.2rem;
+    color: var(--vellum-400);
+    font-size: 0.82rem;
+  }
+
+  .article-main {
+    min-width: 0;
+    max-width: 47rem;
+  }
+
+  .article-toc a {
+    display: block;
+    padding: 0.3rem 0 0.3rem 0.85rem;
+    border-left: 1px solid var(--border-dark);
+    color: var(--vellum-400);
+    font-size: 0.84rem;
+    line-height: 1.45;
+    text-decoration: none;
+    transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+  }
+
+  .article-toc a:hover {
+    color: var(--gilt-300);
+    border-left-color: var(--gilt-400);
+  }
+
+  .article-toc .toc-sub,
+  .toc-mobile .toc-sub {
+    padding-left: 0.8rem;
+    font-size: 0.92em;
+  }
+
+  .toc-mobile {
+    display: none;
+    margin-bottom: 2rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-xs);
+    background: var(--ink-850);
+  }
+
+  .toc-mobile summary {
+    color: var(--gilt-300);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .toc-mobile ol {
+    margin-top: 0.7rem;
+  }
+
+  .toc-mobile a {
+    display: block;
+    padding: 0.35rem 0;
+    color: var(--vellum-300);
+    font-size: 0.9rem;
+    text-decoration: none;
+  }
+
+  .toc-mobile a:hover {
+    color: var(--gilt-300);
+  }
+
+  .article-rule {
+    margin-block: 2.8rem 1.8rem;
+  }
+
+  .article-foot {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.7rem;
+  }
+
+  .article-foot p {
+    color: var(--vellum-400);
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+
+  /* Prose */
+  .prose {
+    color: var(--vellum-300);
+    font-size: 1.035rem;
+    line-height: 1.82;
+  }
+
+  .prose :global(> *:first-child) {
+    margin-top: 0;
+  }
+
+  .prose :global(p) {
+    margin-block: 1.15em 0;
+  }
+
+  .prose :global(h2) {
+    margin-block: 2.2em 0.7em;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid var(--border-dark);
+    font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+    scroll-margin-top: calc(var(--header-h) + 1.5rem);
+  }
+
+  .prose :global(h3) {
+    margin-block: 1.8em 0.55em;
+    color: var(--gilt-200);
+    font-size: clamp(1.18rem, 1.08rem + 0.4vw, 1.42rem);
+    scroll-margin-top: calc(var(--header-h) + 1.5rem);
+  }
+
+  .prose :global(h2 a.heading-anchor),
+  .prose :global(h3 a.heading-anchor) {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .prose :global(h2 a.heading-anchor:hover),
+  .prose :global(h3 a.heading-anchor:hover) {
+    color: var(--gilt-300);
+  }
+
+  .prose :global(strong) {
+    color: var(--vellum-50);
+  }
+
+  .prose :global(a:not(.heading-anchor)) {
+    color: var(--gilt-300);
+    text-decoration-color: rgba(216, 181, 108, 0.5);
+    text-underline-offset: 0.2em;
+  }
+
+  .prose :global(a:not(.heading-anchor):hover) {
+    color: var(--vellum-50);
+    text-decoration-color: var(--gilt-300);
+  }
+
+  .prose :global(ul),
+  .prose :global(ol) {
+    margin-block: 1em 0;
+    padding-left: 1.35rem;
+  }
+
+  .prose :global(li) {
+    padding-left: 0.25rem;
+  }
+
+  .prose :global(li + li) {
+    margin-top: 0.45em;
+  }
+
+  .prose :global(li::marker) {
+    color: var(--gilt-400);
+  }
+
+  .prose :global(blockquote) {
+    margin: 1.8rem 0;
+    padding: 1.05rem 1.35rem;
+    border-left: 2px solid var(--gilt-400);
+    background: rgba(216, 181, 108, 0.06);
+    color: var(--vellum-200);
+    font-family: var(--font-editorial);
+    font-size: 1.25rem;
+    line-height: 1.5;
+  }
+
+  .prose :global(blockquote p) {
+    margin: 0;
+  }
+
+  .prose :global(blockquote p + p) {
+    margin-top: 0.6rem;
+  }
+
+  .prose :global(hr) {
+    margin-block: 2.4rem;
+  }
+
+  .prose :global(figure.archive-plate) {
+    margin: 1.9rem 0 2rem;
+  }
+
+  .prose :global(figure.archive-plate img) {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--border-dark-strong);
+    border-radius: var(--radius-xs);
+    box-shadow: var(--shadow-lift);
+  }
+
+  .prose :global(figure.archive-plate figcaption) {
+    margin-top: 0.65rem;
+    color: var(--vellum-500);
+    font-size: 0.8rem;
+    line-height: 1.55;
+  }
+
+  .prose :global(code) {
+    padding: 0.12em 0.38em;
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-xs);
+    background: var(--ink-950);
+    color: var(--gilt-200);
+    font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+    font-size: 0.86em;
+  }
+
+  .prose :global(table) {
+    width: 100%;
+    min-width: 36rem;
+    margin: 0;
+    border-collapse: collapse;
+    background: transparent;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .prose :global(thead th) {
+    padding: 0.75rem 0.9rem;
+    border-bottom: 1px solid var(--border-dark-strong);
+    color: var(--gilt-300);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-align: left;
+    text-transform: uppercase;
+  }
+
+  .prose :global(tbody th),
+  .prose :global(tbody td) {
+    padding: 0.75rem 0.9rem;
+    border-bottom: 1px solid rgba(216, 181, 108, 0.12);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .prose :global(tbody th) {
+    color: var(--vellum-100);
+    font-weight: 600;
+  }
+
+  .prose :global(tbody tr:nth-child(even)) {
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .prose :global(tbody tr:last-child th),
+  .prose :global(tbody tr:last-child td) {
+    border-bottom: 0;
+  }
+
+  .prose :global(.table-wrap) {
+    margin-block: 1.6rem;
+  }
+
+  .related {
+    padding-block: clamp(2.75rem, 5vw, 4.5rem) clamp(3.5rem, 6vw, 5rem);
+    border-top: 1px solid var(--border-dark);
+    background: var(--ink-950);
+  }
+
+  .related__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-bottom: 1.8rem;
+  }
+
+  .related__head h2 {
+    margin-top: 0.6rem;
+    font-size: clamp(1.65rem, 1.35rem + 1.1vw, 2.35rem);
+  }
+
+  .related__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    border: 1px solid var(--border-dark);
+    background: var(--border-dark);
+  }
+
+  .related-card {
+    padding: 1.5rem 1.4rem 1.35rem;
+    background: var(--ink-900);
+  }
+
+  .related-card__cat {
+    margin-bottom: 0.6rem;
+    color: var(--gilt-400);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .related-card h3 {
+    font-size: 1.18rem;
+    line-height: 1.3;
+  }
+
+  .related-card h3 a {
+    color: var(--vellum-100);
+    text-decoration: none;
+  }
+
+  .related-card h3 a:hover {
+    color: var(--gilt-300);
+  }
+
+  .related-card p:not(.related-card__cat) {
+    margin-top: 0.6rem;
+    color: var(--vellum-400);
+    font-size: 0.88rem;
+    line-height: 1.65;
+  }
+
+  .related-card > span {
+    display: block;
+    margin-top: 1rem;
+    color: var(--vellum-500);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+  }
+
+  @media (max-width: 1180px) {
+    .article-grid {
+      grid-template-columns: 12rem minmax(0, 1fr);
+    }
+
+    .article-toc {
+      display: none;
+    }
+
+    .toc-mobile {
+      display: block;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .article-head__grid {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+
+    .article-stamp {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.8rem 1.25rem;
+    }
+
+    .article-stamp div {
+      flex-direction: column;
+      gap: 0.15rem;
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .article-stamp dd {
+      text-align: left;
+    }
+
+    .article-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .wiki-rail {
+      position: static;
+    }
+
+    .wiki-rail nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .wiki-rail a {
+      min-height: 2.4rem;
+      padding: 0.35rem 0.75rem;
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-xs);
+    }
+
+    .wiki-rail a[aria-current='true'] {
+      border: 1px solid var(--gilt-400);
+    }
+
+    .wiki-rail__all {
+      margin-bottom: 0;
+    }
+
+    .wiki-rail__note {
+      display: none;
+    }
+
+    .related__list {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .article-stamp {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

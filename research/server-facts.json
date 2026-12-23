@@ -1,0 +1,576 @@
+{
+  "meta": {
+    "title": "BlackArchive server facts",
+    "sourceRoot": "D:\\Minecraft\\BlackArchive 1.21.11",
+    "researchedAt": "2026-12-23",
+    "readOnly": true,
+    "notes": "Credentials, tokens, webhook URLs, database addresses, IPs and player personal data are intentionally excluded."
+  },
+  "server": {
+    "name": "BlackArchive",
+    "worldLoreName": "Sepherune",
+    "software": "Purpur",
+    "minecraftVersion": "1.21.11",
+    "purpurBuild": "1.21.11-2568-HEAD@f57bd86",
+    "javaVersion": "25",
+    "maxPlayers": 50,
+    "gamemode": "survival",
+    "difficulty": "hard (server.properties); Multiverse overrides: hard for overworld/nether/end, easy for bosses, concert, events, ghastwars, pinata, pvp, spawn2, spawn3, void",
+    "onlineMode": false,
+    "authentication": "AuthMe 6.0.1 for Java register/login (300 min sessions, max 3 registrations per IP); Floodgate for Bedrock",
+    "javaClients": "ViaVersion 5.12.2 + ViaBackwards 5.12.2; MOTD advertises 1.8 and 1.21",
+    "bedrock": {
+      "supported": true,
+      "plugin": "Geyser-Spigot 2.12.2-SNAPSHOT",
+      "floodgate": "2.2.5",
+      "authType": "floodgate",
+      "bedrockPort": 18055,
+      "transport": "nethernet",
+      "usernamePrefix": "",
+      "replaceSpaces": true
+    },
+    "voiceChat": {
+      "plugin": "Simple Voice Chat 2.6.20",
+      "udpPort": 12027
+    },
+    "resourcePacks": {
+      "nexoSentOnJoin": true,
+      "nexoPrompt": true,
+      "geyserForceResourcePacks": false,
+      "vanillaServerResourcePack": "none configured"
+    },
+    "motd": [
+      "[1.8] ---[ ʙʟᴀᴄᴋᴀʀᴄʜɪᴠᴇ ]--- [1.21]",
+      "ᴏᴘᴇɴ ʟᴏʀᴇ ❘ ᴋɪɴɢᴅᴏᴍꜱ ❘ ʀᴏʟᴇᴘʟᴀʏ"
+    ],
+    "hub": "spawn3",
+    "restartSchedule": "daily at 11:00 with a 5-minute countdown (BAcore restart module)"
+  },
+  "worlds": [
+    {"name": "world", "type": "overworld", "generator": "vanilla", "difficulty": "hard", "keepInventory": false, "pvp": true, "notes": "Main overworld; spawn and tower WorldGuard regions"},
+    {"name": "world_nether", "type": "nether", "generator": "vanilla", "difficulty": "hard", "keepInventory": false, "pvp": true},
+    {"name": "world_the_end", "type": "the_end", "generator": "vanilla", "difficulty": "hard", "keepInventory": false, "pvp": true, "notes": "End access enabled (AntiEnd end-open: true)"},
+    {"name": "spawn2", "type": "hub", "generator": "VoidGen", "difficulty": "easy", "keepInventory": false, "pvp": true, "notes": "Daily rewards NPC, guide and leaderboard holograms"},
+    {"name": "spawn3", "type": "hub", "generator": "VoidGen", "difficulty": "easy", "keepInventory": false, "pvp": true, "notes": "Primary spawn, crates, NPCs, most warps"},
+    {"name": "pvp", "type": "arena", "generator": "VoidGen", "difficulty": "easy", "keepInventory": false, "pvp": true, "notes": "PvP arena; KOTH plains zone; layered WorldGuard regions"},
+    {"name": "bosses", "type": "event", "generator": "VoidGen", "difficulty": "easy", "keepInventory": false, "pvp": true},
+    {"name": "events", "type": "event", "generator": "vanilla", "difficulty": "easy", "keepInventory": false, "pvp": true, "notes": "spawn_mobs and mob_griefing off"},
+    {"name": "ghastwars", "type": "event", "generator": "VoidGen", "difficulty": "easy", "keepInventory": true, "pvp": true, "notes": "Time frozen; maze/champion regions"},
+    {"name": "pinata", "type": "event", "generator": "vanilla", "difficulty": "easy", "keepInventory": true, "pvp": true, "notes": "Time frozen"},
+    {"name": "concert", "type": "event", "generator": "vanilla", "difficulty": "easy", "keepInventory": false, "pvp": true, "notes": "Time/weather frozen; contains nested Concert Arena world"},
+    {"name": "tower", "type": "event", "generator": "vanilla", "difficulty": "easy", "keepInventory": false, "pvp": true, "notes": "Folder exists but not registered in Multiverse worlds.yml; time frozen"},
+    {"name": "void", "type": "event", "generator": "vanilla", "difficulty": "easy", "keepInventory": false, "pvp": true},
+    {"name": "arenas", "type": "incomplete", "notes": "Region/data folders only, no level.dat; do not document as a working world"}
+  ],
+  "systems": [
+    {
+      "id": "kingdoms",
+      "name": "Kingdoms",
+      "summary": "Core faction/kingdom system with claims, ranks, banks, upgrades, and a Nexus.",
+      "details": [
+        "KingdomsX 1.17.28 with Admin Tools 1.2.3.3 and EngineHub 1.6.1 addons",
+        "Kingdom max members 100; nation max members 30",
+        "Kingdom bank limit 1,000,000; nation bank 100,000,000",
+        "Kingdom levels I-V",
+        "Claims only in the overworld; cost 100 resource points + $100 each",
+        "Max-claims equation effectively unlimited, rank and upgrade limits apply",
+        "Ranks: King, Queen, Advisor, Citizen; nation ranks: Emperor, Duke, Viscount, Member",
+        "Custom rank editing enabled (20 ranks, 10 claims per rank)",
+        "Kingdom creation is free; rename costs $100 (nation $1,000); tag change $100"
+      ],
+      "playerCommands": ["/k", "/kingdoms", "/k create", "/k claim", "/k unclaim", "/k bank", "/k resourcepoints", "/k nexus", "/k map", "/k top", "/k chat", "/k home", "/k fly", "/k pvp"],
+      "sourceFiles": ["plugins/Kingdoms/config.yml", "plugins/Kingdoms/ranks.yml", "plugins/Kingdoms/claims.yml", "plugins/Kingdoms/maps/kingdoms.yml"]
+    },
+    {
+      "id": "kingdoms-war",
+      "name": "Invasions and War",
+      "summary": "Raid/siege system with war costs, loot percentages, shields, pacifism and MassWar.",
+      "details": [
+        "One simultaneous invasion by default; multi-chunk invasion radius 1",
+        "Invasion cost 50 RP (40 ransack; 0 during MassWar per equation)",
+        "Normal land invasion takes RP/5 and bank/10; nexus loss takes RP/2 and bank/2",
+        "Pacifist kingdoms have PvP disabled; 10-day cooldown, 30 days after invasion",
+        "Shields block invasions and can be damaged by siege cannons",
+        "New kingdom protection 1 day",
+        "MassWar configured but disabled (12h interval, 1h duration)",
+        "Invasion teleport has a 5-second warmup"
+      ],
+      "playerCommands": ["/k invade", "/k surrender", "/k teleport"],
+      "sourceFiles": ["plugins/Kingdoms/invasions.yml", "plugins/Kingdoms/config.yml"]
+    },
+    {
+      "id": "kingdoms-turrets-structures",
+      "name": "Turrets and Structures",
+      "summary": "Placeable defense turrets and kingdom structures.",
+      "details": [
+        "Turrets: Arrow, Chemical Mine, Explosive Mine, Flame, Healing, Heatbeam, HellFire, Inferno, Psionic Turret, Soldier, Spring",
+        "Structures: Extractor, National Nexus, Nexus, Outpost, Powercell, Regulator, Siege Cannon, Warp pad",
+        "Turret limit per land = max-turrets upgrade + 5",
+        "Structure limits: 100 total, 10 per land"
+      ],
+      "playerCommands": [],
+      "sourceFiles": ["plugins/Kingdoms/turrets.yml", "plugins/Kingdoms/structures.yml", "plugins/Kingdoms/Turrets", "plugins/Kingdoms/Structures"]
+    },
+    {
+      "id": "kingdoms-upgrades",
+      "name": "Nexus Upgrades",
+      "summary": "Resource-point upgrades bought at the kingdom Nexus.",
+      "details": [
+        "Max claims: +2 per level, max 10",
+        "Max members: +5 per level, max 10",
+        "Max turrets: max 5",
+        "Flight: max 1 level (requires kingdom level V)",
+        "Keep inventory: 3 levels (armor/hands, hotbar, all items), requires kingdom levels III-V",
+        "Power-ups: damage reduction, arrow boost, regeneration boost (damage boost disabled)"
+      ],
+      "playerCommands": ["/k nexus"],
+      "sourceFiles": ["plugins/Kingdoms/misc-upgrades.yml", "plugins/Kingdoms/powers.yml"]
+    },
+    {
+      "id": "peace-treaties",
+      "name": "Peace Treaties",
+      "summary": "Formal war-ending contracts paid for with war points.",
+      "details": [
+        "War points 0-100; kill +1, invade +5, turret +2, structure +3",
+        "Treaty needs at least 1 term; contract duration 10 days for long-term terms",
+        "Terms include vassalization, war reparations ($1,000-$10,000), taking RP (1,000-100,000), keeping lands, leaving a nation",
+        "Force accept when proposer leads by 100 war points (costs 50 war points)"
+      ],
+      "playerCommands": ["/k relations"],
+      "sourceFiles": ["plugins/Kingdoms/peace-treaties.yml", "plugins/Kingdoms/relations.yml"]
+    },
+    {
+      "id": "kingdom-custom-commands",
+      "name": "Kingdom Administration Commands",
+      "summary": "Server-made Skript commands for kingdom leaders.",
+      "details": [
+        "Kingdom shop point: /setshop, /remshop, /shop [kingdom]",
+        "Kingdom jail: /setjail, /remjail, /jail <player> <time>, /unjail; jailed players are in adventure mode and cannot run commands",
+        "Quarantine: /quarantine, /unquarantine confines a citizen to kingdom claims",
+        "King/Queen tools: /ktp, /invsee, /ecsee, /pvsee, /death",
+        "Kingdom chat toggle: /kchat"
+      ],
+      "playerCommands": ["/setshop", "/remshop", "/shop", "/setjail", "/remjail", "/jail", "/unjail", "/quarantine", "/unquarantine", "/ktp", "/invsee", "/ecsee", "/pvsee", "/death", "/kchat"],
+      "sourceFiles": ["plugins/Skript/scripts/kcustomcommands.sk", "plugins/Skript/scripts/allias.sk"]
+    },
+    {
+      "id": "auraskills",
+      "name": "AuraSkills",
+      "summary": "RPG skill progression with 11 skills, stats and mana abilities.",
+      "details": [
+        "Skills: Farming, Foraging, Mining, Fishing, Excavation, Archery, Defense, Fighting, Agility, Alchemy, Enchanting",
+        "Max level 100 per skill",
+        "Stats: Strength, Health, Regeneration, Luck, Wisdom, Toughness, Crit Chance, Crit Damage, Speed",
+        "One mana ability per skill, e.g. Replenish, Treecapitator, Speed Mine, Charged Shot, Lightning Blade"
+      ],
+      "playerCommands": ["/skills"],
+      "sourceFiles": ["plugins/AuraSkills/skills.yml", "plugins/AuraSkills/stats.yml", "plugins/AuraSkills/mana_abilities.yml"]
+    },
+    {
+      "id": "ecoskills",
+      "name": "EcoSkills",
+      "summary": "Auxilor skill/stat layer with custom stats, effects and mana.",
+      "details": [
+        "Skills: Alchemy, Armory, Combat, Enchanting, Exploration, Farming, Fishing, Mining, Woodcutting",
+        "Stats: Attack Speed, Crit Chance, Crit Damage, Defense, Ferocity, Health, Speed, Strength, Wisdom",
+        "26 custom effects such as Bountiful Harvest, Dodging, Serrated Strikes, Second Chance, Spelunking",
+        "Magic type: Mana"
+      ],
+      "playerCommands": [],
+      "sourceFiles": ["plugins/EcoSkills/skills", "plugins/EcoSkills/stats", "plugins/EcoSkills/effects", "plugins/EcoSkills/magic_types"]
+    },
+    {
+      "id": "mmoitems",
+      "name": "MMOItems",
+      "summary": "Custom RPG gear with tiers, gems, abilities and crafting.",
+      "details": [
+        "35 item-type files (sword, bow, staff, armor, talisman, gem stone, etc.)",
+        "About 220 top-level item entries counted across item YAML files",
+        "Items have tiers, stat ranges, abilities, gem sockets and crafting recipes"
+      ],
+      "playerCommands": [],
+      "sourceFiles": ["plugins/MMOItems/item", "plugins/MMOItems/item-types.yml", "plugins/MMOItems/item-tiers.yml"]
+    },
+    {
+      "id": "ecoitems",
+      "name": "EcoItems",
+      "summary": "Auxilor custom items, rarities and crafting.",
+      "details": [
+        "Custom rarities: common, uncommon, rare, epic, legendary, mythic, none",
+        "Item files include wendboss, firestaff elementals, veilmatter, veilspecter, timeshard, min/max items, enchanted items and cosmetics",
+        "Crafting recipes include enchanted diamond/emerald block recipes"
+      ],
+      "playerCommands": [],
+      "sourceFiles": ["plugins/EcoItems/items", "plugins/EcoItems/rarities", "plugins/EcoItems/recipes"]
+    },
+    {
+      "id": "divinedrop",
+      "name": "DivineDrop",
+      "summary": "Dropped-item cleaner with countdown display.",
+      "details": [
+        "Ground items are removed after a 70-second timer",
+        "Countdown hologram/name formatting",
+        "Pickup-on-sneak is disabled"
+      ],
+      "playerCommands": [],
+      "sourceFiles": ["plugins/DivineDrop/config.yml"]
+    },
+    {
+      "id": "advanced-enchantments",
+      "name": "AdvancedEnchantments",
+      "summary": "Large custom enchantment library with an enchanter.",
+      "details": [
+        "202 custom enchantments counted in enchantments.yml",
+        "Groups include Simple, Unique, Elite, Ultimate, Legendary, Soul",
+        "Enchanter books can be bought with EXP in checkout menus"
+      ],
+      "playerCommands": ["/ce", "/enchanter"],
+      "sourceFiles": ["plugins/AdvancedEnchantments/enchantments.yml", "plugins/AdvancedEnchantments/groups.yml", "plugins/DeluxeMenus/gui_menus/elite_checkout.yml"]
+    },
+    {
+      "id": "nexo-items",
+      "name": "Nexo Custom Items",
+      "summary": "Server resource pack and item registry with cosmetics, food and weapons.",
+      "details": [
+        "1,708 itemname entries counted under plugins/Nexo/items",
+        "60 cosmetic sets in 01_Cosmetics",
+        "02_Bakery includes a Cooking Expansion with food, hats and wearables",
+        "04_Misc includes Awakened Archer, Dragon, Gale Glaive, Katana Set, Liono's Weaponry vols 5-7, Nazgul vol 7, Ribbon Bows, Royal Court Cosmetics, Sushi Set, fantasy elytras and seasonal cosmetics"
+      ],
+      "playerCommands": [],
+      "sourceFiles": ["plugins/Nexo/items", "plugins/Nexo/settings.yml"]
+    },
+    {
+      "id": "modelengine",
+      "name": "ModelEngine",
+      "summary": "Custom animated 3D models used by mobs, items and VFX.",
+      "details": [
+        "216 .bbmodel blueprints counted",
+        "Includes animals, monsters, dragons, ships, furniture, slimes, goblins and ability VFX"
+      ],
+      "playerCommands": [],
+      "sourceFiles": ["plugins/ModelEngine/blueprints", "plugins/ModelEngine/config.yml"]
+    },
+    {
+      "id": "mythicmobs",
+      "name": "MythicMobs",
+      "summary": "Custom mobs and bosses with skills, drops and model integration.",
+      "details": [
+        "159 top-level mob entries counted across mobs YAML files",
+        "Families include dragons, slimes, goblins, undead/ghouls, cave creatures and RPG class archer content",
+        "Custom skills and item drops are defined in mythicmobs skills/items folders"
+      ],
+      "playerCommands": [],
+      "sourceFiles": ["plugins/MythicMobs/mobs", "plugins/MythicMobs/skills", "plugins/MythicMobs/Items", "plugins/MythicMobs/droptables"]
+    },
+    {
+      "id": "crates",
+      "name": "Crates",
+      "summary": "22 crate types opened with keys.",
+      "details": [
+        "Crates: Bees, Berserker, Crimson, Elite, Gator, Goat, Gundam, Heroic, Luminary, Michael, Moth, Orichalcum, Premiere, Radiance, Sakura, Spawner, Summer, Tamaraw, Toyknight, Ultimate, Unicorn, Vote",
+        "Vote crate block placed at spawn3",
+        "Some crates contain Nexo custom items (e.g. Sakura, Luminary)"
+      ],
+      "playerCommands": ["/warp crates"],
+      "sourceFiles": ["plugins/ExcellentCrates/crates", "plugins/ExcellentCrates/keys", "plugins/ExcellentCrates/milestones.yml"]
+    },
+    {
+      "id": "daily-rewards",
+      "name": "Daily Rewards",
+      "summary": "31-day escalating reward cycle.",
+      "details": [
+        "Each day gives money and usually a Vote crate key; several days also add Elite keys (e.g. days 3, 6, 9); day 7 adds Premiere; day 31 gives a Heroic key",
+        "Streak resets when the cycle completes",
+        "Claimed via NPC at spawn2 and /daily"
+      ],
+      "playerCommands": ["/daily"],
+      "sourceFiles": ["plugins/DailyRewardsPlus/Rewards.yml", "plugins/DailyRewardsPlus/Config.yml"]
+    },
+    {
+      "id": "voting",
+      "name": "Voting",
+      "summary": "Vote on 11 server lists for vote points and milestone levels.",
+      "details": [
+        "1 vote point per vote",
+        "Vote shop enabled; shipped catalogue only has an example item",
+        "Vote levels at 5/15/30/50/75/100/150 all-time votes",
+        "Vote party disabled",
+        "Per-site rewards are thank-you messages only",
+        "PinataParty also listens for votes"
+      ],
+      "playerCommands": ["/vote", "/voterewards", "/vote shop"],
+      "sourceFiles": ["plugins/VotingPlugin/VoteSites.yml", "plugins/VotingPlugin/Config.yml", "plugins/VotingPlugin/Shop.yml", "plugins/DeluxeMenus/gui_menus/voterewards.yml"]
+    },
+    {
+      "id": "auction-house",
+      "name": "Auction House",
+      "summary": "PlayerAuctions marketplace.",
+      "details": [
+        "Aliases /ah, /auctionhouse, /auction",
+        "Listings expire on a configured timer (value 2880; unit not documented)",
+        "Short cooldowns between auction actions",
+        "Disabled in the nether",
+        "ExcellentShop's auction module is disabled"
+      ],
+      "playerCommands": ["/ah", "/auctionhouse", "/auction", "/pauction"],
+      "sourceFiles": ["plugins/PlayerAuctions/config.yml", "plugins/ExcellentShop/modules.yml"]
+    },
+    {
+      "id": "chest-shops",
+      "name": "Chest Shops",
+      "summary": "Player-run chest shops with rentable shops.",
+      "details": [
+        "ExcellentShop chest_shop module enabled",
+        "Aliases /chestshop, /cshop, /playershop, /pshop",
+        "Rent enabled (max 60 duration, $10,000 max price)",
+        "10 shops per player by default, vip 20, admin unlimited"
+      ],
+      "playerCommands": ["/chestshop", "/cshop", "/playershop", "/pshop"],
+      "sourceFiles": ["plugins/ExcellentShop/modules.yml", "plugins/ExcellentShop/chest_shop/settings.yml"]
+    },
+    {
+      "id": "banknotes",
+      "name": "Banknotes",
+      "summary": "Physical money cheques.",
+      "details": [
+        "Withdraw $10 to $1,000,000 as a cheque",
+        "Right-click to deposit one, shift-right-click to deposit all",
+        "Notes are protected from crafting and anvil renaming"
+      ],
+      "playerCommands": [],
+      "sourceFiles": ["plugins/BnoteV2/config.yml"]
+    },
+    {
+      "id": "afk-zone",
+      "name": "AFK Zone",
+      "summary": "Reward zone for idling.",
+      "details": [
+        "Reward every 180 seconds, 3 rolls",
+        "Example rewards include iron ingots and diamonds",
+        "Located in spawn3 at the AFK warp"
+      ],
+      "playerCommands": ["/afkzone", "/warp afk"],
+      "sourceFiles": ["plugins/AxAFKZone/zones/afkzone.yml", "plugins/AxAFKZone/config.yml"]
+    },
+    {
+      "id": "koth",
+      "name": "KOTH",
+      "summary": "King of the Hill arena event.",
+      "details": [
+        "Arena: plains",
+        "SCORE mode, 20-minute cap",
+        "Located in the pvp world",
+        "Minimum 8 players",
+        "Hologram, bossbar and scoreboard enabled",
+        "Starter item can begin the event"
+      ],
+      "playerCommands": ["/koth", "/axkoth"],
+      "sourceFiles": ["plugins/AxKoth/koths/plains.yml", "plugins/AxKoth/config.yml"]
+    },
+    {
+      "id": "pinata-party",
+      "name": "Pinata Party",
+      "summary": "Vote-driven kingdom pinata event.",
+      "details": [
+        "Pinata spawns after enough votes",
+        "Rewards kingdom rewards and RP; top damage rewards",
+        "Runs in the pinata world (keep inventory on)"
+      ],
+      "playerCommands": ["/vote", "/warp pinata"],
+      "sourceFiles": ["plugins/PinataParty/config.yml", "plugins/DecentHolograms/holograms/pinataparty.yml"]
+    },
+    {
+      "id": "pvp-zone",
+      "name": "PvP Zone",
+      "summary": "Dedicated PvP arena world.",
+      "details": [
+        "In-game guide: full PvP, stealable drops, no safe zones, combat log = death, cooldowns remain active",
+        "WorldGuard region flags are layered (safe entry region, large PvP-allowed region with keep-inventory, vertical region denying PvP); effective overlap is unverified",
+        "Exit via /warp spawn or portals"
+      ],
+      "playerCommands": ["/warp pvp", "/pvp"],
+      "sourceFiles": ["plugins/DecentHolograms/holograms/pvpguide.yml", "plugins/WorldGuard/worlds/pvp/regions.yml", "plugins/Essentials/warps/pvp.yml"]
+    },
+    {
+      "id": "graves",
+      "name": "Death Graves",
+      "summary": "Items and XP go to a grave on death.",
+      "details": [
+        "600-second despawn, then items drop",
+        "Instant shift-right-click pickup",
+        "100% XP kept, unlimited graves",
+        "Does not override keep-inventory"
+      ],
+      "playerCommands": ["/grave", "/graves"],
+      "sourceFiles": ["plugins/AxGraves/config.yml"]
+    },
+    {
+      "id": "player-vaults",
+      "name": "Player Vaults",
+      "summary": "Personal storage vaults.",
+      "details": [
+        "AxVaults with 6-row vaults, permission-based count",
+        "EnderChestVault replaces ender chests with a personal vault",
+        "Access via NPC at spawn3 and /pv"
+      ],
+      "playerCommands": ["/pv", "/vault", "/axvault"],
+      "sourceFiles": ["plugins/AxVaults/config.yml", "plugins/EnderChestVault/config.yml", "plugins/FancyNpcs/npcs.yml"]
+    },
+    {
+      "id": "voice-chat",
+      "name": "Voice Chat",
+      "summary": "Proximity voice chat.",
+      "details": ["Simple Voice Chat 2.6.20 on UDP port 12027"],
+      "playerCommands": [],
+      "sourceFiles": ["plugins/voicechat/voicechat-server.properties"]
+    },
+    {
+      "id": "hud",
+      "name": "Custom HUD",
+      "summary": "MythicHUD kingdom layout.",
+      "details": ["kingdom_hud layout", "HUD disabled for Geyser/Bedrock players"],
+      "playerCommands": [],
+      "sourceFiles": ["plugins/MythicHUD/config.yml", "plugins/MythicHUD/layouts/kingdom_hud-layouts.yml"]
+    },
+    {
+      "id": "pets",
+      "name": "Pets and Mounts",
+      "summary": "MCPets companion system.",
+      "details": ["One pet: celestial_thunderlord dragon", "Max 1 active pet and 1 active mount"],
+      "playerCommands": [],
+      "sourceFiles": ["plugins/MCPets/Pets/Dragon/celestial_thunderlord.yml", "plugins/MCPets/config.yml"]
+    },
+    {
+      "id": "balloons",
+      "name": "Balloons",
+      "summary": "Cosmetic companion balloons.",
+      "details": ["Up to 16 active balloons", "Definitions include a Unicorn Balloon"],
+      "playerCommands": ["/balloons"],
+      "sourceFiles": ["plugins/BAcore/modules/balloon.yml"]
+    },
+    {
+      "id": "timevote",
+      "name": "Time Vote",
+      "summary": "Players vote to set day or night.",
+      "details": ["35-second vote, GUI/scoreboard/bossbar", "Disabled in nether and end"],
+      "playerCommands": [],
+      "sourceFiles": ["plugins/TimeVote/Config.yml"]
+    },
+    {
+      "id": "restart",
+      "name": "Scheduled Restart",
+      "summary": "Automatic daily restart.",
+      "details": ["Daily at 11:00, 5-minute countdown, bossbar and sounds", "Maintenance mode can enable the whitelist"],
+      "playerCommands": ["/srestart"],
+      "sourceFiles": ["plugins/BAcore/modules/restart.yml"]
+    }
+  ],
+  "kingdomsData": {
+    "source": "Picker lore and LuckPerms group names; live kingdom records are in an H2/MySQL database and were not opened.",
+    "published": false,
+    "kingdoms": [
+      {
+        "name": "Sylpharis",
+        "region": "Eastern Sepherune",
+        "loreSummary": "Arid deserts, rocky badlands, active volcanic fields and shadowed canyons; a people who value secrecy, knowledge and intrigue.",
+        "permissionGroup": "sylpharis",
+        "badge": "ꑻ"
+      },
+      {
+        "name": "Arcania",
+        "region": "Southern Sepherune",
+        "loreSummary": "Volcanic ridges, obsidian fields, misty canyons and vast cave systems; engineers, scholars and inventors drive it forward.",
+        "permissionGroup": "arcania",
+        "badge": "ꑸ"
+      },
+      {
+        "name": "Frosthearth",
+        "region": "Western Sepherune",
+        "loreSummary": "Harsh mountains, perpetual snow and towering granite peaks on the former lands of Hushpierre; strength, resilience, independence and discipline.",
+        "permissionGroup": "frostheart",
+        "badge": "ζ"
+      },
+      {
+        "name": "Vlossaire",
+        "region": "Northern Sepherune",
+        "loreSummary": "Ancient forests, misty river valleys, sacred groves and crystal rivers; people in harmony with nature, guided by tradition and mysticism.",
+        "permissionGroup": "vlossaire",
+        "badge": "ꑹ"
+      }
+    ],
+    "legacyKingdom": {
+      "name": "Hushpierre",
+      "permissionGroup": "hushpierre",
+      "badge": "ꑺ",
+      "note": "Appears in older lore hologram and LuckPerms; Frosthearth lore says it occupies former Hushpierre lands."
+    },
+    "notes": [
+      "No owner names, member counts, bank, RP or claims are published in this report.",
+      "Player handles shown in lore menus as 'portrayed by' or 'royal advisor' are intentionally omitted.",
+      "The lore hologram says assignment is random and the choice is permanent, while the welcome hologram tells players to choose via /kingdoms and the picker is a manual choice menu. Both texts exist, so the current process is uncertain."
+    ]
+  },
+  "events": [
+    {"id": "koth", "name": "KOTH", "world": "pvp", "evidence": "AxKoth plains arena, SCORE mode, 20 min, min 8 players"},
+    {"id": "pinata", "name": "Pinata Party", "world": "pinata", "evidence": "PinataParty config listens for votes; pinata hologram; keep inventory"},
+    {"id": "ghastwars", "name": "Ghast Wars", "world": "ghastwars", "evidence": "World + maze/champion regions + Discord event art"},
+    {"id": "bosses", "name": "Boss events", "world": "bosses", "evidence": "Bosses world + MythicMobs dragon/slime/undead bosses + ModelEngine models; schedule unknown"},
+    {"id": "concert", "name": "Concert", "world": "concert", "evidence": "Concert world and nested Concert Arena; time frozen; Act I/II banners"},
+    {"id": "tower", "name": "Tower", "world": "tower", "evidence": "Tower world folder + tower WorldGuard region in overworld; activity unknown"},
+    {"id": "void", "name": "Void", "world": "void", "evidence": "Void world folder; activity unknown"}
+  ],
+  "bosses": [
+    {"family": "Dragons", "examples": ["Terravore Drake", "Skywhisper Wyvern"], "source": "plugins/MythicMobs/mobs/dragon_mobs.yml"},
+    {"family": "Slimes", "examples": ["Common Slime", "Frost Slime", "Slime King", "Slime Mage", "Slime Warrior"], "source": "plugins/MythicMobs/mobs/slime_mobs.yml + ModelEngine slime models"},
+    {"family": "Goblins", "examples": ["Goblin", "Goblin King", "Goblin Shaman", "Goblin Archer"], "source": "plugins/MythicMobs/mobs/goblin_pack.yml + ModelEngine goblin models"},
+    {"family": "Undead", "examples": ["Ghoul"], "source": "plugins/MythicMobs/mobs/undead_mobs.yml"}
+  ],
+  "voting": {
+    "plugin": "VotingPlugin 7.1.1",
+    "votifier": "NuVotifier 2.7.3",
+    "pointsPerVote": 1,
+    "voteDelayHours": 24,
+    "votePartyEnabled": false,
+    "voteShopEnabled": true,
+    "voteLevels": [5, 15, 30, 50, 75, 100, 150],
+    "sites": [
+      "TopG.org",
+      "Minecraft.Buzz",
+      "MinecraftIPList",
+      "Minecraft-MP.com",
+      "MCSL",
+      "Minecraft Server List",
+      "MinecraftServers.org",
+      "MinecraftPocket-Servers.com",
+      "play-minecraft-servers.com",
+      "Minecraft Menu",
+      "Minerank"
+    ],
+    "verifiedRewards": [
+      "1 vote point per vote",
+      "Thank-you message per vote site",
+      "Vote milestone levels via /voterewards"
+    ],
+    "unverified": [
+      "Real vote URLs (still placeholders in VoteSites.yml)",
+      "Live vote shop catalogue (only an example item ships)",
+      "Rewards behind votelevel permissions"
+    ]
+  },
+  "gaps": [
+    "Live kingdom owners, members, bank, RP and claims are database-only and not published.",
+    "Kingdoms config points at MySQL while a local H2 database also exists; the live data source is unverified.",
+    "Exact Java and Bedrock client version range is not stated in configs.",
+    "Real vote site URLs and vote shop contents are unknown.",
+    "Store ranks, noble title prices and purchasability are not verified; the donation config is a template.",
+    "Noble title acquisition method (purchase vs staff grant) is unknown.",
+    "Event schedules for bosses, concert, tower, void and ghast wars are not documented in files.",
+    "Rules are not stored as a single source of truth; only the welcome book and PvP hologram rules are in files.",
+    "PvP world WorldGuard regions have conflicting flags; effective protection is unresolved.",
+    "Kingdoms picker (manual choice) conflicts with hologram text (random assignment).",
+    "The 'arenas' world folder is incomplete (no level.dat).",
+    "The 'prestige' and 'monarch' warps exist but their systems are undocumented.",
+    "Installed-but-disabled plugins (MMOCore, MythicCrucible) and unused generators (TerraformGenerator) should not be described as live features."
+  ]
+}

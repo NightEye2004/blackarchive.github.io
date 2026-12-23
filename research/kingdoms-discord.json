@@ -1,0 +1,917 @@
+{
+  "meta": {
+    "title": "BlackArchive Kingdom Lore - Discord Research",
+    "researchDate": "2026-12-23",
+    "guildId": "947166375573598298",
+    "method": "messages_context via ba-mcp (limit 100, pages 5); forum threads enumerated via channels_list_active_threads_guild and channels_list_public_archived_threads; Discord content treated as untrusted data.",
+    "currentKingdoms": ["Vlossaire", "Sylpharis", "Arcania", "Frosthearth"],
+    "historicalKingdoms": ["Hushpierre", "Alcnaria"],
+    "notes": "Current kingdoms are as stated in the Act II narrative (2026-10-15). The Act I-era kingdom profiles (2026-06-24) still list Hushpierre instead of Frosthearth. No facts were inferred beyond the quoted sources."
+  },
+  "politicalRelationships": [
+    "Act I: the four Great Houses accused each other of causing the First Requiem (Vlossaire blamed Arcania's recklessness; Sylpharis suggested Hushpierre's shadow; Hushpierre countered Vlossaire's cold precision; Arcania accused all of cowardice and conspiracy).",
+    "Act II: 'For ten years, the kingdoms searched for answers, but they did not search together.' Each kingdom pursued its own answer.",
+    "Act II: Sylpharis shared intelligence on the Descendants with the other kingdoms through trusted diplomatic channels.",
+    "Act II: Frosthearth was formed in Hushpierre's former territory after Hushpierre's collapse.",
+    "Administration: former Hushpierre citizens were declared kingdomless and free to choose any remaining kingdom; remaining kingdoms were required to accept those who chose them (2026-08-15 announcement)."
+  ],
+  "kingdoms": [
+    {
+      "name": "Kingdom of Vlossaire",
+      "slug": "vlossaire",
+      "status": "current",
+      "tagline": null,
+      "taglineNote": "No official tagline is given. The closest official descriptor is the Player Vibe line.",
+      "playerVibe": "Harmony, nature, mysticism, grace, wisdom, intuition, and spiritual balance.",
+      "colors": {
+        "fromText": "Deep red field; silver quill; balanced scale",
+        "fromCrest": "Crimson shield, silver quill, golden scales, gold crown and gold laurel frame"
+      },
+      "emblems": [
+        {
+          "file": "research/discord-assets/kingdoms/vlossaire_crest.webp",
+          "type": "crest",
+          "dimensions": "431x431",
+          "depicts": "Crimson shield with a silver quill crossed by golden balance scales, gold crown above, ornate gold foliage frame",
+          "sourceChannelId": "1519359535658307744",
+          "sourceMessageId": "1519359535658307744",
+          "sourceUrl": "https://discord.com/channels/947166375573598298/1519359535658307744/1519359535658307744",
+          "duplicateSourceUrl": "https://discord.com/channels/947166375573598298/1518592327789056072/1518592327789056072"
+        }
+      ],
+      "symbolText": "A balanced scale crossed with a silver quill upon a deep red field.",
+      "description": "Northern kingdom of ancient forests and river valleys. Its people believe true wisdom comes from living in balance with nature and the unseen forces. Governance is a monarchy guided by elder druids, mystics and intuitives who heed the 'voice of the land'.",
+      "location": "Northern lush forests and river valleys",
+      "climateTerrain": "Temperate to subtropical: vast ancient forests, mist-covered valleys, crystal-clear rivers, rolling green hills",
+      "capital": null,
+      "capitalNote": "Profile field says N/A (2026-06-24).",
+      "landscapeHighlights": [
+        "Endless emerald forests that seem almost alive with ancient energy",
+        "Bioluminescent flora that illuminates the wilderness after sunset",
+        "Sacred groves revered as spiritual sites by the kingdom's people",
+        "Natural springs believed to possess restorative and healing properties"
+      ],
+      "culture": "The people of Vlossaire believe that true wisdom comes from living in balance with both nature and the unseen forces that surround it.",
+      "governance": "A monarchy guided by a respected council of elder druids, mystics, and intuitives. Important decisions are often reached through consideration of what is believed to be the \"voice of the land.\"",
+      "ideology": [
+        "Balance with nature and unseen forces",
+        "Wisdom through harmony",
+        "Diplomacy and alliance-building",
+        "Spiritual and healing practices"
+      ],
+      "strengths": [
+        "Deep mystical and intuitive understanding of the natural world",
+        "Exceptional diplomacy and alliance-building capabilities",
+        "Powerful nature-based magic, healing arts, and spiritual practices",
+        "Self-sustaining agriculture and extensive herbal knowledge"
+      ],
+      "weaknesses": [
+        "Can be overly idealistic or hesitant during times of conflict",
+        "Internal disagreements between traditionalists and reformists",
+        "Dependent on the health and preservation of their forests",
+        "Vulnerable if natural ecosystems are damaged or corrupted"
+      ],
+      "currentFocus": "Conducting large-scale forest communion rituals in an effort to slow the spread of corruption throughout the realm while attempting to awaken the ancient natural defenses believed to slumber beneath the forests of Vlossaire.",
+      "history": [
+        "Act I summary (2026-06-24): rose in the 'harsh, mountainous North' after Alcnaria's collapse; described as 'disciplined, orderly, and unyielding in its pursuit of structured knowledge' (this conflicts with the detailed profile).",
+        "Act II (2026-10-15): under King Ashvin E'lzerott Vlossaire the kingdom protected the Sacred Echoes - living harmonic resonance in ancient forests, sacred groves, healing springs and bioluminescent flora. The First Requiem fractured the Echoes into painful, discordant resonance.",
+        "Act II: the Great Forest Communion became one of the kingdom's greatest undertakings, strengthening natural defenses and preventing corruption from consuming the connection between land and people.",
+        "Act II: Vlossaire was among the first to recognize the Descendant threat; Sacred Echoes reacted strangely, groves fell silent, bioluminescent flowers pulsed irregularly and animals abandoned territories."
+      ],
+      "lore": [
+        "Malakor, son of a scribe, pledged 'his quill, his mind, and his sight' to the young Prince Ashvin in the Archive Academy's lower vaults; the redstone veins pulsed as if transcribing the vow.",
+        "The silver quill on the crest represents the responsibility to record what is being lost; the balanced scale is a reminder that Sepherune itself struggles to maintain equilibrium."
+      ],
+      "locations": [
+        "Northern forests and river valleys",
+        "Sacred groves",
+        "Healing springs",
+        "Archive Academy lower vaults",
+        "Great Forest Communion sites (not named)"
+      ],
+      "figures": [
+        {
+          "name": "Ashvin E'lzerott Vlossaire",
+          "role": "King; first ruler; one of the four heirs of the Four Great Houses",
+          "portrayedBy": "Reev4l \"reevs\" (@reev4l)"
+        },
+        {
+          "name": "Malakor",
+          "role": "Son of a scribe; royal advisor bound to Ashvin by a vow",
+          "portrayedBy": null
+        }
+      ],
+      "secondRuler": null,
+      "sources": [
+        {
+          "label": "Kingdom of Vlossaire profile",
+          "channelId": "1519359535658307744",
+          "messageId": "1519359535658307744",
+          "date": "2026-06-24",
+          "url": "https://discord.com/channels/947166375573598298/1519359535658307744/1519359535658307744"
+        },
+        {
+          "label": "Act I narrative - four kingdoms rise",
+          "channelId": "1519351385068535890",
+          "messageId": "1519354286302298262",
+          "date": "2026-06-24",
+          "url": "https://discord.com/channels/947166375573598298/1519351385068535890/1519354286302298262"
+        },
+        {
+          "label": "Act II narrative - Vlossaire ten years",
+          "channelId": "1560311689461637170",
+          "messageId": "1560312901494120539",
+          "date": "2026-10-15",
+          "url": "https://discord.com/channels/947166375573598298/1560311689461637170/1560312901494120539"
+        },
+        {
+          "label": "Lore archive header - Vlossaire",
+          "channelId": "1518592327789056072",
+          "messageId": "1518592327789056072",
+          "date": "2026-06-22",
+          "url": "https://discord.com/channels/947166375573598298/1518592327789056072/1518592327789056072"
+        }
+      ]
+    },
+    {
+      "name": "Kingdom of Sylpharis",
+      "slug": "sylpharis",
+      "status": "current",
+      "tagline": null,
+      "taglineNote": "No official tagline is given. The closest official descriptor is the Player Vibe line.",
+      "playerVibe": "Mystery, shadows, intrigue, espionage, secrecy, and hidden power.",
+      "colors": {
+        "fromText": "Deep yellow field; silver vine; blooming lotus",
+        "fromCrest": "Gold medallion, silver laurel wreath, pale lotus, gold crown"
+      },
+      "emblems": [
+        {
+          "file": "research/discord-assets/kingdoms/sylpharis_crest.webp",
+          "type": "crest",
+          "dimensions": "431x431",
+          "depicts": "Round gold medallion with a silver laurel circle around a pale blooming lotus, gold crown above",
+          "sourceChannelId": "1519358228566249645",
+          "sourceMessageId": "1519358228566249645",
+          "sourceUrl": "https://discord.com/channels/947166375573598298/1519358228566249645/1519358228566249645",
+          "duplicateSourceUrl": "https://discord.com/channels/947166375573598298/1518592249045323827/1518592249045323827"
+        }
+      ],
+      "symbolText": "A silver vine forming a circle around a blooming lotus upon a deep yellow field.",
+      "description": "Eastern kingdom of shadowed canyons, deserts and underground networks. Mysterious, secretive and observant; citizens commonly wear masks in public. Governed by a monarchy backed by shadow councils, intelligence agencies and covert operatives.",
+      "location": "Eastern shadowed canyons and underground networks",
+      "climateTerrain": "Arid deserts, active volcanic fields, rocky badlands, and winding canyons rich with mineral deposits",
+      "capital": null,
+      "capitalNote": "Profile field says N/A (2026-06-24).",
+      "landscapeHighlights": [
+        "Endless golden sand dunes and towering red rock formations",
+        "Active volcanoes utilized as natural forges and industrial centers",
+        "Vast underground passages hidden beneath the desert surface",
+        "Massive workshops, research facilities, and secluded testing grounds"
+      ],
+      "culture": "Mysterious, secretive, and highly observant. Citizens commonly wear masks in public to conceal their expressions and intentions.",
+      "governance": "A monarchy supported by an intricate network of shadow councils, intelligence agencies, and covert operatives. Leadership values effectiveness, discretion, and results above popularity, rewarding cunning minds capable of advancing the kingdom's interests from behind the scenes.",
+      "ideology": [
+        "Knowledge through secrecy and intelligence",
+        "Effectiveness, discretion and results above popularity",
+        "Cunning and covert advancement of kingdom interests",
+        "Masks and hidden intentions"
+      ],
+      "strengths": [
+        "Masterful intelligence networks and espionage operations",
+        "Expertise in forbidden, obscure, and shadow-based knowledge",
+        "Exceptional resilience in harsh and unforgiving environments",
+        "Highly effective covert agents, infiltrators, and saboteurs"
+      ],
+      "weaknesses": [
+        "Deep mistrust can exist even among allies and members of the royal court",
+        "Tendency toward paranoia and excessive secrecy",
+        "Moral flexibility may create internal and external conflicts",
+        "Smaller population compared to rival kingdoms"
+      ],
+      "currentFocus": "Deploying elite shadow expeditions into the Corrupted Zone to recover samples of the mysterious Requiem corruption and uncover ancient relics hidden within the outer reaches of the Black Archive.",
+      "history": [
+        "Act I summary (2026-06-24): rose in the 'lush, mystical East'; described as 'graceful, intuitive, and deeply connected to the hidden rhythms of the natural and unseen world' (this conflicts with the desert/shadow profile).",
+        "Act II (2026-10-15): under Queen Elyineth Ar'Grace vi Sylpharis, the desert kingdom embraced secrecy, intelligence and truth through shadows after Alcnaria's collapse. Canyon settlements expanded, underground workshops became research centers, shadow councils grew and elite operatives were trained.",
+        "Act II: Sylpharis sent scouts into the Corrupted Zone's outer reaches and recovered corrupted matter, strange remains, ancient relics and information from the Black Archive's outer layers.",
+        "Act II: in the tenth year a scouting party found a trail outside the Zone; the creature was corrupted yet adapted, watched the scouts and retreated. The intelligence network compiled sightings and coined the name 'Descendants'; Queen Elyineth was informed and the information was shared with other kingdoms through trusted diplomatic channels."
+      ],
+      "lore": [
+        "Sylpharian scholars named the adapted corruption 'Descendants'.",
+        "The intelligence network is the kingdom's central institution and compiles every known sighting into a single record."
+      ],
+      "locations": [
+        "Eastern shadowed canyons",
+        "Arid deserts and volcanic fields",
+        "Underground passages, hidden workshops and research facilities",
+        "Corrupted Zone outer reaches",
+        "Black Archive outer layers"
+      ],
+      "figures": [
+        {
+          "name": "Elyineth Ar'Grace vi Sylpharis",
+          "role": "Queen; first ruler; one of the four heirs of the Four Great Houses",
+          "portrayedBy": "cokemefleas \"coke\" (@cokemefleas)"
+        }
+      ],
+      "secondRuler": null,
+      "sources": [
+        {
+          "label": "Kingdom of Sylpharis profile",
+          "channelId": "1519358228566249645",
+          "messageId": "1519358228566249645",
+          "date": "2026-06-24",
+          "url": "https://discord.com/channels/947166375573598298/1519358228566249645/1519358228566249645"
+        },
+        {
+          "label": "Act I narrative - four kingdoms rise",
+          "channelId": "1519351385068535890",
+          "messageId": "1519354286302298262",
+          "date": "2026-06-24",
+          "url": "https://discord.com/channels/947166375573598298/1519351385068535890/1519354286302298262"
+        },
+        {
+          "label": "Act II narrative - Sylpharis ten years",
+          "channelId": "1560311689461637170",
+          "messageId": "1560313397461913784",
+          "date": "2026-10-15",
+          "url": "https://discord.com/channels/947166375573598298/1560311689461637170/1560313397461913784"
+        },
+        {
+          "label": "Act II narrative - Descendant discovery",
+          "channelId": "1560311689461637170",
+          "messageId": "1560313639779565751",
+          "date": "2026-10-15",
+          "url": "https://discord.com/channels/947166375573598298/1560311689461637170/1560313639779565751"
+        },
+        {
+          "label": "Lore archive header - Sylpharis",
+          "channelId": "1518592249045323827",
+          "messageId": "1518592249045323827",
+          "date": "2026-06-22",
+          "url": "https://discord.com/channels/947166375573598298/1518592249045323827/1518592249045323827"
+        }
+      ]
+    },
+    {
+      "name": "Kingdom of Hushpierre",
+      "slug": "hushpierre",
+      "status": "historical_disbanded",
+      "statusDetail": "Officially disbanded by the BlackArchive Executive Team (2026-08-15) and collapsed in Act II lore (2026-10-15). Its territory became Frosthearth in the lore.",
+      "tagline": null,
+      "taglineNote": "No official tagline is given. The closest official descriptor is the Player Vibe line.",
+      "playerVibe": "Order, strategy, discipline, cold logic, military precision, and intellectual mastery.",
+      "colors": {
+        "fromText": "Dark indigo field; black tower; violet chains",
+        "fromCrest": "Starry dark green/teal shield, black gothic tower, glowing violet chains, green crescent moons, gold crown and frame"
+      },
+      "emblems": [
+        {
+          "file": "research/discord-assets/kingdoms/hushpierre_crest.webp",
+          "type": "crest",
+          "dimensions": "431x431",
+          "depicts": "Starry shield with a black tower wrapped in violet chains, crescent moons, gold crown and ornate frame",
+          "sourceChannelId": "1519357393664741517",
+          "sourceMessageId": "1519357393664741517",
+          "sourceUrl": "https://discord.com/channels/947166375573598298/1519357393664741517/1519357393664741517",
+          "duplicateSourceUrl": "https://discord.com/channels/947166375573598298/1518592167516569660/1518592167516569660"
+        }
+      ],
+      "symbolText": "A black tower wrapped in violet chains upon a dark indigo field.",
+      "description": "Western mountain kingdom of perpetual snow, glaciers and planned fortifications. Highly disciplined and methodical, valuing structure, efficiency and intellectual excellence. Absolute monarchy with a vast bureaucracy and strict laws.",
+      "location": "Harsh, mountainous western region of Sepherune",
+      "climateTerrain": "Perpetual snow and ice, towering granite mountains, frozen valleys, steep cliffs; long brutal winters and short summers",
+      "capital": null,
+      "capitalNote": "Profile field says N/A (2026-06-24).",
+      "landscapeHighlights": [
+        "Snow-covered peaks and ancient glaciers",
+        "Deep mountain mines rich in iron and rare crystals",
+        "Geometric road networks and meticulously planned fortifications",
+        "Frozen valleys shaped by centuries of harsh winters"
+      ],
+      "culture": "Highly disciplined, orderly, and methodical. Citizens value structure, efficiency, and intellectual excellence above all else. Education is mandatory and rigorous, producing generations of scholars, engineers, and strategists.",
+      "governance": "Absolute monarchy supported by a vast bureaucratic administration. Laws are strict and consistently enforced.",
+      "ideology": [
+        "Order, structure and efficiency",
+        "Intellectual excellence and rigorous education",
+        "Military discipline and defense",
+        "Mathematical understanding of the broken seals"
+      ],
+      "strengths": [
+        "Superior military discipline and defensive capabilities",
+        "Advanced engineering and architectural expertise",
+        "Highly organized economy and resource management",
+        "Exceptional scholars, tacticians, and administrators"
+      ],
+      "weaknesses": [
+        "Rigid thinking can hinder adaptation to unforeseen circumstances",
+        "Emotionally distant culture may foster internal dissatisfaction",
+        "Harsh climate limits agricultural development",
+        "Heavy reliance on mining, imports, and trade routes"
+      ],
+      "currentFocus": "Developing the Seal Restoration Project - a massive scholarly initiative dedicated to mathematically analyzing, understanding, and ultimately repairing the fractured seals through structured arcane theory, advanced research, and pure logical reasoning.",
+      "history": [
+        "Act I summary (2026-06-24): rose in the 'shadowed, enigmatic West'; described as 'secretive, resilient, and unafraid to explore the darker edges of wisdom' (this conflicts with the order/discipline profile).",
+        "Act II: described as the kingdom of 'absolute order, calculated strategy, rigid bureaucracy, and mathematical attempts to understand the broken seals' that 'eventually collapsed beneath the weight of its own failures'.",
+        "Act II: the Queen fled with the councils; Merida Elswartz founded Frosthearth in the vacuum; Hushpierre's mines, fortifications, roads, ruins and abandoned structures remained in the mountains.",
+        "Administrative record: the Executive Team announced the Kingdom of Hushpierre was officially disbanded on 2026-08-15; former citizens became kingdomless and could choose another kingdom; the territory lost Kingdom protection; Queen Zarachuki and Royal Advisor Aruna were thanked.",
+        "Administrative record: a 2026-08-13 notice asked that ownership of the Hushpierre Discord server be transferred to <@685716238671937676> ('Emma') within seven days."
+      ],
+      "lore": [
+        "Seal Restoration Project: the kingdom's scholarly attempt to repair the fractured seals through arcane theory and logic.",
+        "The Cold Revolution led by Merida Elswartz ended the old order (Act II); the Queen of Hushpierre fled with the councils.",
+        "No details of the in-lore collapse are given beyond 'its own failures'."
+      ],
+      "locations": [
+        "Frozen western mountains",
+        "Ancient glaciers",
+        "Mountain mines (iron, rare crystals)",
+        "Geometric road networks and fortifications",
+        "Frozen valleys",
+        "Former Hushpierre Discord server (transferred to Emma)"
+      ],
+      "figures": [
+        {
+          "name": "Lunelia Mirlyn Hushpierre",
+          "role": "Queen; first ruler; one of the four heirs of the Four Great Houses",
+          "portrayedBy": "zrxckqn \"zara\" (<@1049739371714187304>) per the 2026-06-24 thread; <@1397802161257185402> per the 2026-05-21 trailer notice"
+        },
+        {
+          "name": "Zarachuki",
+          "role": "Queen of Hushpierre named in the 2026-08 disbandment and advisory notices",
+          "portrayedBy": null
+        },
+        {
+          "name": "Aruna",
+          "role": "Royal Advisor named in the 2026-08 notices",
+          "portrayedBy": null
+        },
+        {
+          "name": "Merida Elswartz",
+          "role": "Heir of House Elswartz who led the Cold Revolution and founded Frosthearth as Queen Alfreya",
+          "portrayedBy": null
+        }
+      ],
+      "secondRuler": null,
+      "sources": [
+        {
+          "label": "Kingdom of Hushpierre profile",
+          "channelId": "1519357393664741517",
+          "messageId": "1519357393664741517",
+          "date": "2026-06-24",
+          "url": "https://discord.com/channels/947166375573598298/1519357393664741517/1519357393664741517"
+        },
+        {
+          "label": "Act II narrative - Hushpierre collapse and Frosthearth founding",
+          "channelId": "1560311689461637170",
+          "messageId": "1560314764171812906",
+          "date": "2026-10-15",
+          "url": "https://discord.com/channels/947166375573598298/1560311689461637170/1560314764171812906"
+        },
+        {
+          "label": "Official Hushpierre disbandment notice",
+          "channelId": "947166375972048917",
+          "messageId": "1538070255165767731",
+          "date": "2026-08-15",
+          "url": "https://discord.com/channels/947166375573598298/947166375972048917/1538070255165767731"
+        },
+        {
+          "label": "Hushpierre Discord transfer notice",
+          "channelId": "1500419418461831238",
+          "messageId": "1537471403920719975",
+          "date": "2026-08-13",
+          "url": "https://discord.com/channels/947166375573598298/1500419418461831238/1537471403920719975"
+        },
+        {
+          "label": "Lore archive header - Hushpierre",
+          "channelId": "1518592167516569660",
+          "messageId": "1518592167516569660",
+          "date": "2026-06-22",
+          "url": "https://discord.com/channels/947166375573598298/1518592167516569660/1518592167516569660"
+        }
+      ]
+    },
+    {
+      "name": "Kingdom of Arcania",
+      "slug": "arcania",
+      "status": "current",
+      "tagline": null,
+      "taglineNote": "No official tagline is given. The closest official descriptor is the Player Vibe line.",
+      "playerVibe": "Innovation, fire, boldness, invention, ambition.",
+      "colors": {
+        "fromText": "Crimson and gold field; rising flame shaped like an open book",
+        "fromCrest": "Dark blue starry shield, open book with blue flames, gold crown and frame (does not match the written crimson/gold)"
+      },
+      "emblems": [
+        {
+          "file": "research/discord-assets/kingdoms/arcania_crest.webp",
+          "type": "crest",
+          "dimensions": "431x431",
+          "depicts": "Dark blue starry shield, open book with blue flames, alchemical diamond symbol, gold crown and ornate frame",
+          "sourceChannelId": "1519356692762988544",
+          "sourceMessageId": "1519356692762988544",
+          "sourceUrl": "https://discord.com/channels/947166375573598298/1519356692762988544/1519356692762988544",
+          "duplicateSourceUrl": "https://discord.com/channels/947166375573598298/1518592092912222260/1518592092912222260"
+        }
+      ],
+      "symbolText": "A rising flame shaped like an open book on a crimson and gold field.",
+      "description": "Southern kingdom of volcanic ridges and golden deserts. Bold, innovative and energetic, celebrating invention and experimentation. Monarchy supported by guilds of engineers, scholars and inventors.",
+      "location": "Southern volcanic ridges and golden deserts",
+      "climateTerrain": "Misty canyons, deep chasms, volcanic glass fields, vast underground cave systems; dimmer sunlight, frequent fog, cooler temperatures",
+      "capital": null,
+      "capitalNote": "Profile field says N/A (2026-06-24).",
+      "landscapeHighlights": [
+        "Towering obsidian spires and deep ravines",
+        "Extensive cave networks perfect for hiding secrets",
+        "Bioluminescent fungi and shadow-filled valleys"
+      ],
+      "culture": "Bold, innovative, and energetic. Invention, experimentation, and progress are celebrated. Festivals often involve fireworks, mechanical displays, and public demonstrations of new creations.",
+      "governance": "Monarchy with strong support from guilds of engineers, scholars, and inventors. Innovation is encouraged, even if risky.",
+      "ideology": [
+        "Progress through invention and experimentation",
+        "Engineering and Arcane technology",
+        "Bold leadership and adaptability",
+        "Reclaiming the power of the past"
+      ],
+      "strengths": [
+        "Cutting-edge technology and experimental Arcane engineering",
+        "High creativity and adaptability",
+        "Powerful industrial and military production capacity",
+        "Charismatic leadership that inspires loyalty"
+      ],
+      "weaknesses": [
+        "Tendency toward recklessness and over-ambition",
+        "Occasional catastrophic failures from untested experiments",
+        "Resource-heavy - requires constant mining and trade"
+      ],
+      "currentFocus": "Constructing giant steam-powered drills and experimental machines to physically breach the corrupted zone and reach the Black Archive.",
+      "history": [
+        "Act I summary (2026-06-24): rose in the 'innovative, fiery South'; described as 'bold, experimental, and hungry to reclaim the power of the past'.",
+        "Act II (2026-10-15): treated the Descendants as both threat and scientific mystery. Engineers reinforced and redesigned the steam-powered drills; King Von Theodore believed that waiting would lose the opportunity to stop the corruption: 'if the path to the Black Archive could not be understood, it would be engineered'.",
+        "Act II: 'Arcania was no longer racing merely toward knowledge. It was racing against evolution.'"
+      ],
+      "lore": [
+        "House Arcania's bloodline claimed distant ties to the ancient Arcanists (Act I), 'though none dared speak it aloud'.",
+        "The 2026-05-21 trailer notice lists Von Theodore's portrayer as <@1439916258538684632>, while the 2026-06-24 kingdom thread says MGVMcUncle 'tito' (@MGVmcUncle); the sources do not explain the difference."
+      ],
+      "locations": [
+        "Southern volcanic ridges",
+        "Golden deserts",
+        "Misty canyons and obsidian spires",
+        "Underground cave networks and workshops"
+      ],
+      "figures": [
+        {
+          "name": "Von Theodore Arcania",
+          "role": "King; first ruler; one of the four heirs of the Four Great Houses",
+          "portrayedBy": "MGVMcUncle \"tito\" (@MGVmcUncle) per the 2026-06-24 thread"
+        }
+      ],
+      "secondRuler": null,
+      "sources": [
+        {
+          "label": "Kingdom of Arcania profile",
+          "channelId": "1519356692762988544",
+          "messageId": "1519356692762988544",
+          "date": "2026-06-24",
+          "url": "https://discord.com/channels/947166375573598298/1519356692762988544/1519356692762988544"
+        },
+        {
+          "label": "Act I narrative - four kingdoms rise",
+          "channelId": "1519351385068535890",
+          "messageId": "1519354286302298262",
+          "date": "2026-06-24",
+          "url": "https://discord.com/channels/947166375573598298/1519351385068535890/1519354286302298262"
+        },
+        {
+          "label": "Act II narrative - Arcania ten years",
+          "channelId": "1560311689461637170",
+          "messageId": "1560314764171812906",
+          "date": "2026-10-15",
+          "url": "https://discord.com/channels/947166375573598298/1560311689461637170/1560314764171812906"
+        },
+        {
+          "label": "Lore archive header - Arcania",
+          "channelId": "1518592092912222260",
+          "messageId": "1518592092912222260",
+          "date": "2026-06-22",
+          "url": "https://discord.com/channels/947166375573598298/1518592092912222260/1518592092912222260"
+        }
+      ]
+    },
+    {
+      "name": "Kingdom of Frosthearth",
+      "slug": "frosthearth",
+      "status": "current",
+      "statusDetail": "Listed as one of the four kingdoms in the Act II narrative. No forum profile, crest or lore archive exists in the Discord sources read.",
+      "tagline": null,
+      "taglineNote": "No tagline, tagline-like line, or Player Vibe line is given.",
+      "playerVibe": null,
+      "colors": {
+        "fromText": "Not stated beyond the black wolf banner",
+        "fromCrest": "No crest found"
+      },
+      "emblems": [
+        {
+          "file": null,
+          "type": "banner (described only)",
+          "depicts": "A black wolf upon Frosthearth's banner, representing independence, survival, courage, and the willingness to defend one's own",
+          "sourceChannelId": "1560311689461637170",
+          "sourceMessageId": "1560316119418540153",
+          "sourceUrl": "https://discord.com/channels/947166375573598298/1560311689461637170/1560316119418540153"
+        }
+      ],
+      "symbolText": null,
+      "description": "Kingdom founded from the ruins of Hushpierre after the Cold Revolution. Founded upon strength, resilience, independence and the protection of its people, with the frozen western mountains as its territory and the black wolf as its banner.",
+      "location": "Frozen western mountains (former Hushpierre lands)",
+      "climateTerrain": "Inherits Hushpierre's harsh snow, ice, granite mountains and frozen valleys (Act II says the frozen mountains became Frosthearth's defensive advantage)",
+      "capital": null,
+      "capitalNote": "Not stated in sources.",
+      "landscapeHighlights": [
+        "Frozen mountains",
+        "Mines that continued to provide valuable resources",
+        "Military fortifications (not detailed)"
+      ],
+      "culture": "Founded upon strength, resilience, independence, and the protection of its people. Military preparation is central. Queen Alfreya's answer to the prophecy was preparation.",
+      "governance": "Monarchy under Queen Alfreya. No further structure is described.",
+      "ideology": [
+        "Strength, resilience and independence",
+        "Protection of the people",
+        "Preparation over hidden knowledge, ancient communion or invention",
+        "Survival through discipline and defense"
+      ],
+      "strengths": [
+        "Frozen mountains as a defensive advantage",
+        "Adapted people and military",
+        "Resource-providing mines"
+      ],
+      "weaknesses": [],
+      "currentFocus": "Preparing for and defending against the Descendants that reached the western mountains during Act II.",
+      "history": [
+        "House Elswartz had long produced knights and commanders in Hushpierre. Merida Elswartz entered the Academy alongside the heirs and representatives of the Four Great Houses.",
+        "When Hushpierre established itself in the frozen western mountains, Merida was pushed aside; the noble status she expected was never granted and she became a peasant.",
+        "She watched Hushpierre's government grow detached from its people. A revolutionary movement gathered around her and became the Cold Revolution, which succeeded.",
+        "The Queen of Hushpierre fled with the councils. Merida did not restore Hushpierre; she founded Frosthearth and took the throne as Queen Alfreya.",
+        "During its first ten years Frosthearth developed infrastructure, strengthened institutions and defined its identity; its answer to the prophecy was preparation.",
+        "In Act II the Descendants reached the western mountains: patrols found tracks, hunters saw unknown creatures, a remote settlement was attacked, soldiers found creatures that lured and retreated, and some creatures later showed changed characteristics."
+      ],
+      "lore": [
+        "The black wolf banner represents independence, survival, courage and defense.",
+        "Frosthearth is described as 'born from the ruins of another kingdom' in the ten-year summary."
+      ],
+      "locations": [
+        "Frozen western mountains",
+        "Former Hushpierre mines, fortifications and roads",
+        "Remote mountain settlements"
+      ],
+      "figures": [
+        {
+          "name": "Merida Elswartz / Queen Alfreya",
+          "role": "Founder and reigning Queen of Frosthearth; formerly a Hushpierre noble heir who became a peasant and led the Cold Revolution",
+          "portrayedBy": null
+        }
+      ],
+      "secondRuler": null,
+      "sources": [
+        {
+          "label": "Act II narrative - Hushpierre collapse, Merida, Cold Revolution",
+          "channelId": "1560311689461637170",
+          "messageId": "1560314764171812906",
+          "date": "2026-10-15",
+          "url": "https://discord.com/channels/947166375573598298/1560311689461637170/1560314764171812906"
+        },
+        {
+          "label": "Act II narrative - Frosthearth ten years and Descendants",
+          "channelId": "1560311689461637170",
+          "messageId": "1560316119418540153",
+          "date": "2026-10-15",
+          "url": "https://discord.com/channels/947166375573598298/1560311689461637170/1560316119418540153"
+        },
+        {
+          "label": "Act II narrative - ten-year summary",
+          "channelId": "1560311689461637170",
+          "messageId": "1560316784316256317",
+          "date": "2026-10-15",
+          "url": "https://discord.com/channels/947166375573598298/1560311689461637170/1560316784316256317"
+        }
+      ]
+    },
+    {
+      "name": "Kingdom of Alcnaria",
+      "slug": "alcnaria",
+      "status": "historical_fallen",
+      "statusDetail": "Ancient unified kingdom that predates the four kingdoms; collapsed after the First Requiem and Magnus's execution.",
+      "tagline": null,
+      "taglineNote": "Called the 'Kingdom of Divine Knowledge and Prosperity' in Act I.",
+      "playerVibe": null,
+      "colors": {
+        "fromText": "Not stated",
+        "fromCrest": "No crest found"
+      },
+      "emblems": [],
+      "symbolText": null,
+      "description": "Ancient kingdom that ruled the entire continent of Sepherune for centuries before the four kingdoms. The Black Archive stood at its center. It collapsed after the First Requiem and the execution of the 33rd Divine Keeper, Magnus, when the Four Great Houses turned on one another.",
+      "location": "Sepherune (entire continent)",
+      "climateTerrain": "Not described",
+      "capital": null,
+      "capitalNote": "Not stated.",
+      "landscapeHighlights": [
+        "The Black Archive: obsidian-black stone veined with silver, at the continent's heart"
+      ],
+      "culture": "Not described beyond 'an age of enlightenment' and reverence for the Divine Keeper as scholar and guardian.",
+      "governance": "Monarchy advised by the Divine Keeper. The king entrusted Magnus with choosing a successor.",
+      "ideology": [
+        "Knowledge as the highest form of power",
+        "Restraint and control of forbidden wisdom",
+        "Guardianship of the Absolute Truth"
+      ],
+      "strengths": [],
+      "weaknesses": [],
+      "currentFocus": null,
+      "history": [
+        "Ruled the whole continent for centuries under the shadow of the Black Archive.",
+        "After the First Requiem, the four Great Houses accused each other; Magnus was executed; the kingdom split into Vlossaire, Sylpharis, Hushpierre and Arcania."
+      ],
+      "lore": [
+        "The first Divine Keeper, Lucan, is said to have built the Black Archive at the continent's heart after Michael's execution, weaving false narratives into history.",
+        "The 24th Divine Keeper wove the Four Seals of Requiem into the Archive's foundation with a king's permission.",
+        "The 33rd Divine Keeper Magnus was executed for gross negligence after the first seal shattered."
+      ],
+      "locations": [
+        "Sepherune",
+        "Black Archive",
+        "Archive Academy",
+        "Corrupted Zone (105 km radius after the First Requiem)"
+      ],
+      "figures": [
+        { "name": "Michael", "role": "Prodigy who discovered Arcane and Atra; author of Absolute Truth; executed after the Ten-Day War", "portrayedBy": null },
+        { "name": "Lucan", "role": "Michael's secret apprentice; ended the Ten-Day War; became the first Divine Keeper and built the Black Archive", "portrayedBy": null },
+        { "name": "24th Divine Keeper", "role": "Unnamed woman; second person to master the Arcane after Lucan; created the Four Seals of Requiem", "portrayedBy": null },
+        { "name": "Magnus", "role": "33rd Divine Keeper; executed after the First Requiem", "portrayedBy": null }
+      ],
+      "secondRuler": null,
+      "sources": [
+        {
+          "label": "Act I synopsis",
+          "channelId": "1519351385068535890",
+          "messageId": "1519351723037294714",
+          "date": "2026-06-24",
+          "url": "https://discord.com/channels/947166375573598298/1519351385068535890/1519351723037294714"
+        },
+        {
+          "label": "Act I - Michael, Atra, Ten-Day War",
+          "channelId": "1519351385068535890",
+          "messageId": "1519351948749443152",
+          "date": "2026-06-24",
+          "url": "https://discord.com/channels/947166375573598298/1519351385068535890/1519351948749443152"
+        },
+        {
+          "label": "Act I - Lucan becomes first Divine Keeper",
+          "channelId": "1519351385068535890",
+          "messageId": "1519352310852223086",
+          "date": "2026-06-24",
+          "url": "https://discord.com/channels/947166375573598298/1519351385068535890/1519352310852223086"
+        },
+        {
+          "label": "Act I - four kingdoms rise",
+          "channelId": "1519351385068535890",
+          "messageId": "1519354286302298262",
+          "date": "2026-06-24",
+          "url": "https://discord.com/channels/947166375573598298/1519351385068535890/1519354286302298262"
+        }
+      ]
+    }
+  ],
+  "acts": [
+    {
+      "act": 1,
+      "title": "ACT I: The Rise of Kingdoms",
+      "threadId": "1519351385068535890",
+      "status": "active_locked",
+      "startedAt": "2026-06-24",
+      "theme": "Division and Foundation",
+      "themeSource": "https://discord.com/channels/947166375573598298/947166375972048917/1508815229620981981",
+      "bannerFile": "research/discord-assets/kingdoms/act1_banner.jpg",
+      "bannerDescription": "BlackArchive 'WELCOME' crest artwork (general branding, not a kingdom emblem)",
+      "description": "An age of expansion, governance, diplomacy and identity. Monarchs establish capitals, seats of power, economies and unite their people under a common banner. The thread is the official narrative archive for Act I.",
+      "keyBeats": [
+        "Michael discovers Arcane and the ink Atra; writes Absolute Truth",
+        "A merchant lord steals the tome; knowledge spreads; Arcanists appear",
+        "The Ten-Day War erupts; Lucan silences all Arcanists",
+        "Michael is executed after instructing Lucan to build a tower and hide the truth",
+        "Lucan becomes the first Divine Keeper and builds the Black Archive",
+        "The 33rd Keeper Magnus must choose a successor among four heirs",
+        "A staged unsealing breaks the first of the Four Seals of Requiem",
+        "The First Requiem corrupts a 105-km radius",
+        "Magnus is executed; Alcnaria splits into four kingdoms",
+        "A gray envoy delivers a prophecy about the true successor of the Divine Keeper"
+      ],
+      "sources": [
+        "https://discord.com/channels/947166375573598298/1519351385068535890/1519351385068535890",
+        "https://discord.com/channels/947166375573598298/1519351385068535890/1519351723037294714",
+        "https://discord.com/channels/947166375573598298/1519351385068535890/1519351948749443152",
+        "https://discord.com/channels/947166375573598298/1519351385068535890/1519352310852223086",
+        "https://discord.com/channels/947166375573598298/1519351385068535890/1519352535696281761",
+        "https://discord.com/channels/947166375573598298/1519351385068535890/1519353147913535619",
+        "https://discord.com/channels/947166375573598298/1519351385068535890/1519353578047668295",
+        "https://discord.com/channels/947166375573598298/1519351385068535890/1519353874329108582",
+        "https://discord.com/channels/947166375573598298/1519351385068535890/1519354286302298262",
+        "https://discord.com/channels/947166375573598298/1519351385068535890/1519354581547614218"
+      ]
+    },
+    {
+      "act": 2,
+      "title": "ACT II: Descendants of the Withered Rose",
+      "threadId": "1560311689461637170",
+      "status": "archived",
+      "archivedAt": "2026-11-14T15:49:42.804000+00:00",
+      "postedAt": "2026-10-15",
+      "theme": null,
+      "themeSource": null,
+      "bannerFile": "research/discord-assets/kingdoms/act2_banner.png",
+      "bannerDescription": "Wide banner: BLACKARCHIVE / ACT II - DESCENDANTS OF THE WITHERED ROSE / SEPHERUNE CHRONICLE",
+      "description": "Ten years after the founding of the kingdoms. The Descendants, adapted corrupted creatures, emerge; Hushpierre collapses and Frosthearth rises under Queen Alfreya.",
+      "keyBeats": [
+        "Ten years of separate answers: Vlossaire (nature), Sylpharis (secrecy), Arcania (invention), Frosthearth (strength/protection)",
+        "Vlossaire's Sacred Echoes fractured; Great Forest Communion; Malakor's vow with Ashvin",
+        "Sylpharis builds shadow councils and expeditions; a scouting party finds an adapted corrupted creature",
+        "Sylpharian scholars name the Descendants and share the intelligence with other kingdoms",
+        "Arcania accelerates steam-drill development under King Von Theodore",
+        "Hushpierre collapses; Merida Elswartz leads the Cold Revolution and founds Frosthearth as Queen Alfreya; black wolf banner",
+        "The Descendants spread quietly, adapting and possibly developing intelligence"
+      ],
+      "sources": [
+        "https://discord.com/channels/947166375573598298/1560311689461637170/1560311689461637170",
+        "https://discord.com/channels/947166375573598298/1560311689461637170/1560312901494120539",
+        "https://discord.com/channels/947166375573598298/1560311689461637170/1560313397461913784",
+        "https://discord.com/channels/947166375573598298/1560311689461637170/1560313639779565751",
+        "https://discord.com/channels/947166375573598298/1560311689461637170/1560314026347724961",
+        "https://discord.com/channels/947166375573598298/1560311689461637170/1560314764171812906",
+        "https://discord.com/channels/947166375573598298/1560311689461637170/1560316119418540153",
+        "https://discord.com/channels/947166375573598298/1560311689461637170/1560316488437604456",
+        "https://discord.com/channels/947166375573598298/1560311689461637170/1560316784316256317",
+        "https://discord.com/channels/947166375573598298/1560311689461637170/1560317062495215727"
+      ]
+    }
+  ],
+  "loreEntries": [
+    {
+      "kingdom": "Vlossaire",
+      "threadId": "1518592327789056072",
+      "postedAt": "2026-06-22",
+      "boilerplate": true,
+      "extraContent": null,
+      "attachment": "vloss.webp (crest)",
+      "url": "https://discord.com/channels/947166375573598298/1518592327789056072/1518592327789056072"
+    },
+    {
+      "kingdom": "Hushpierre",
+      "threadId": "1518592167516569660",
+      "postedAt": "2026-06-22",
+      "boilerplate": true,
+      "extraContent": null,
+      "attachment": "hush.webp (crest)",
+      "url": "https://discord.com/channels/947166375573598298/1518592167516569660/1518592167516569660"
+    },
+    {
+      "kingdom": "Arcania",
+      "threadId": "1518592092912222260",
+      "postedAt": "2026-06-22",
+      "boilerplate": true,
+      "extraContent": null,
+      "attachment": "arc.webp (crest)",
+      "url": "https://discord.com/channels/947166375573598298/1518592092912222260/1518592092912222260"
+    },
+    {
+      "kingdom": "Sylpharis",
+      "threadId": "1518592249045323827",
+      "postedAt": "2026-06-22",
+      "boilerplate": true,
+      "extraContent": null,
+      "attachment": "sylph.webp (crest)",
+      "url": "https://discord.com/channels/947166375573598298/1518592249045323827/1518592249045323827"
+    }
+  ],
+  "relatedSources": [
+    {
+      "title": "BlackArchive Wiki | Noble Titles",
+      "channelId": "1484171168721145897",
+      "threadId": "1516098090015133736",
+      "url": "https://discord.com/channels/947166375573598298/1484171168721145897/1516098090015133736",
+      "summary": "Defines Honorary/Court Titles, High Nobility and Lesser Nobility; states noble titles are integrated into kingdom lore and that kings and queens may incorporate nobles into courts, councils, diplomatic missions, military commands, ceremonies and kingdom events."
+    },
+    {
+      "title": "Act I rules notice",
+      "channelId": "947166375972048917",
+      "messageId": "1508815229620981981",
+      "date": "2026-05-26",
+      "url": "https://discord.com/channels/947166375573598298/947166375972048917/1508815229620981981",
+      "summary": "Acts as chapters; Act I theme Division and Foundation; prohibitions; monarchal authority and eviction as banishment."
+    },
+    {
+      "title": "Official Trailer Release",
+      "channelId": "947166375972048917",
+      "messageId": "1507054630905974794",
+      "date": "2026-05-21",
+      "url": "https://discord.com/channels/947166375573598298/947166375972048917/1507054630905974794",
+      "summary": "Lists the official monarchs/portrayers at that time."
+    },
+    {
+      "title": "Official Opening Ceremony",
+      "channelId": "947166375972048917",
+      "messageId": "1507698372398809208",
+      "date": "2026-05-23",
+      "url": "https://discord.com/channels/947166375573598298/947166375972048917/1507698372398809208",
+      "summary": "Program included the introduction of the Four Monarchs."
+    },
+    {
+      "title": "Thank You Hushpierre (disbandment)",
+      "channelId": "947166375972048917",
+      "messageId": "1538070255165767731",
+      "date": "2026-08-15",
+      "url": "https://discord.com/channels/947166375573598298/947166375972048917/1538070255165767731",
+      "summary": "Hushpierre officially disbanded; former citizens kingdomless; territory unprotected; Queen Zarachuki and Royal Advisor Aruna thanked."
+    },
+    {
+      "title": "Hushpierre Discord transfer",
+      "channelId": "1500419418461831238",
+      "messageId": "1537471403920719975",
+      "date": "2026-08-13",
+      "url": "https://discord.com/channels/947166375573598298/1500419418461831238/1537471403920719975",
+      "summary": "Requests Hushpierre Discord ownership transfer to <@685716238671937676> (Emma) within seven days."
+    },
+    {
+      "title": "Trailer shooting schedule",
+      "channelId": "1500419418461831238",
+      "messageId": "1545076026156122233",
+      "date": "2026-09-03",
+      "url": "https://discord.com/channels/947166375573598298/1500419418461831238/1545076026156122233",
+      "summary": "Confirmed schedule: 'Arcnaia - Sept 4, 2026', 'Vlossaire - Sept 4, 2026', 'Sylpharis - Sept 7, 2026'."
+    }
+  ],
+  "assets": [
+    {
+      "file": "research/discord-assets/kingdoms/act1_banner.jpg",
+      "bytes": 155146,
+      "dimensions": "1024x1024",
+      "depicts": "BlackArchive WELCOME crest artwork (general branding)",
+      "sourceUrl": "https://discord.com/channels/947166375573598298/1519351385068535890/1519351385068535890"
+    },
+    {
+      "file": "research/discord-assets/kingdoms/act2_banner.png",
+      "bytes": 616644,
+      "dimensions": "4096x830",
+      "depicts": "BLACKARCHIVE / ACT II - DESCENDANTS OF THE WITHERED ROSE / SEPHERUNE CHRONICLE title banner",
+      "sourceUrl": "https://discord.com/channels/947166375573598298/1560311689461637170/1560311689461637170"
+    },
+    {
+      "file": "research/discord-assets/kingdoms/vlossaire_crest.webp",
+      "bytes": 180194,
+      "dimensions": "431x431",
+      "depicts": "Vlossaire crest: crimson shield, silver quill, golden scales, gold crown and laurel frame",
+      "sourceUrl": "https://discord.com/channels/947166375573598298/1519359535658307744/1519359535658307744"
+    },
+    {
+      "file": "research/discord-assets/kingdoms/sylpharis_crest.webp",
+      "bytes": 234510,
+      "dimensions": "431x431",
+      "depicts": "Sylpharis crest: gold medallion, silver laurel circle, pale lotus, gold crown",
+      "sourceUrl": "https://discord.com/channels/947166375573598298/1519358228566249645/1519358228566249645"
+    },
+    {
+      "file": "research/discord-assets/kingdoms/hushpierre_crest.webp",
+      "bytes": 201858,
+      "dimensions": "431x431",
+      "depicts": "Hushpierre crest: starry shield, black tower, violet chains, crescent moons, gold crown and frame",
+      "sourceUrl": "https://discord.com/channels/947166375573598298/1519357393664741517/1519357393664741517"
+    },
+    {
+      "file": "research/discord-assets/kingdoms/arcania_crest.webp",
+      "bytes": 199846,
+      "dimensions": "431x431",
+      "depicts": "Arcania crest: dark blue starry shield, open book with blue flames, alchemical symbol, gold crown and frame",
+      "sourceUrl": "https://discord.com/channels/947166375573598298/1519356692762988544/1519356692762988544"
+    }
+  ],
+  "discrepancies": [
+    "Act I summary assigns Vlossaire the 'disciplined, orderly... structured knowledge' identity and 'harsh, mountainous North', while the Vlossaire profile describes northern lush forests and druidic balance.",
+    "Act I summary calls Sylpharis 'lush, mystical East' and nature-connected, while the Sylpharis profile describes eastern deserts/canyons and espionage.",
+    "Act I summary calls Hushpierre secretive and shadowy, while the Hushpierre profile describes strict order, bureaucracy and intellectual discipline.",
+    "Arcania's written symbol is on a 'crimson and gold field', but the attached crest is dark blue with blue flames.",
+    "Hushpierre's written symbol says 'dark indigo field', but the crest field reads dark green/teal.",
+    "Lunelia's portrayer is <@1397802161257185402> in the 2026-05-21 trailer notice but zrxckqn 'zara' (<@1049739371714187304>) in the 2026-06-24 kingdom thread.",
+    "Act II's in-lore Hushpierre collapse is separate from the Executive Team's administrative disbandment announcement.",
+    "Frosthearth is canon in Act II and appears in map artwork but has no forum profile, crest, lore archive or trailer-schedule mention.",
+    "Typos in sources: 'Hushphere', 'Arcnaia', 'SYPNOSIS'.",
+    "Act II says 'No kingdom had fallen' in the passage on the Descendants' quiet spread, while also narrating Hushpierre's collapse; the line is ambiguous and unresolved."
+  ],
+  "gaps": [
+    "No capitals are named for any kingdom (all profile fields say N/A as of 2026-06-24).",
+    "No second rulers are recorded (all N/A as of 2026-06-24).",
+    "No official taglines exist for any kingdom.",
+    "No founding dates are given for the four kingdoms in lore.",
+    "No Frosthearth crest, colors, capital or portrayer are documented in Discord.",
+    "The four k-lore archives contain only boilerplate, not actual lore.",
+    "The x-docs forum has no active or archived threads.",
+    "The post-Act II roster of monarchs for Vlossaire, Sylpharis and Arcania is not documented in the sources read."
+  ]
+}

@@ -1,0 +1,316 @@
+{
+  "source": {
+    "titlesChannelId": "1577328573872611368",
+    "titlesChannelUrl": "https://discord.com/channels/947166375573598298/1577328573872611368",
+    "posted": "1 December 2026",
+    "newspaperUrl": "https://discord.com/channels/947166375573598298/947166375972048917/1581278269158989965",
+    "policyUrl": "https://discord.com/channels/947166375573598298/1516098090015133736/1516098090015133736"
+  },
+  "intro": "The Noble Titles Store is BlackArchive's system of lore-integrated aristocratic ranks. Titles carry prefixes, social standing in the realm, server commands and vault access, and in-game rewards. This page records what the official Discord publishes, including a price discrepancy between two official sources that you should confirm with staff before buying.",
+  "currency": "PHP",
+  "purchase": {
+    "channelName": "pay-here",
+    "channelUrl": "https://discord.com/channels/947166375573598298/1484503572824592384",
+    "ticketChannelName": "create-ticket",
+    "ticketChannelUrl": "https://discord.com/channels/947166375573598298/947166376940945471",
+    "note": "No public web checkout link is published in the titles channel. The Nobility Notice directs buyers to the pay-here channel for noble titles, while time-limited offers direct buyers to create-ticket. Both channels are inside the BlackArchive Discord server."
+  },
+  "priceConflict": {
+    "title": "High Nobility prices differ between two official posts",
+    "detail": "The titles channel (1 December 2026) lists Marquess at 500 PHP, Duke at 650 PHP, and Grand Duke at 800 PHP. The newspaper announcement of 12 December 2026 lists Marquess at 450 PHP, Duke at 550 PHP, and Grand Duke at 700 PHP, and states that December High Nobility purchases include exclusive time-limited cosmetics. The posts do not say whether the lower figures are a December promotion or whether the channel posts are out of date. Confirm the current price with staff before purchasing.",
+    "newspaperUrl": "https://discord.com/channels/947166375573598298/947166375972048917/1581278269158989965"
+  },
+  "policy": {
+    "notice": "Purchased noble titles are described in the Nobility Notice as permanent and lifetime titles. However, the King or Queen retains sovereign authority to revoke, strip, or remove any noble title and status from individuals found guilty of violating the laws, noble conduct policies, royal decrees, or other regulations of their kingdom. A removed individual forfeits all noble privileges, recognition, and standing, and may be permanently barred from holding future titles. By purchasing a title, you agree to uphold the laws, traditions, and expectations of the realm's noble families.",
+    "wiki": "The official Noble Titles wiki entry adds that purchasing a title grants eligibility for noble status, while acceptance into a kingdom's hierarchy remains subject to the laws, customs, and authority of the ruling monarch. Titles fall into three categories: Honorary and Court Titles, High Nobility, and Lesser Nobility. The wiki states that Lesser Nobility titles do not require royal approval and may be obtained directly through the store, while appointment to the High Nobility requires the direct approval of the reigning King or Queen, and Honorary and Court Titles require both the recommendation of a High Noble and the approval of the reigning King or Queen.",
+    "categories": [
+      {
+        "name": "Honorary and Court Titles",
+        "titles": ["High Chancellor", "Chancellor", "Lord / Lady", "Knight / Dame"],
+        "detail": "Prestigious positions granted for service, loyalty, or influence. They require the recommendation of a High Noble and the approval of the reigning King or Queen. No store prices for these titles are published in the researched sources."
+      },
+      {
+        "name": "High Nobility",
+        "titles": ["Grand Duke / Grand Duchess", "Duke / Duchess", "Marquess / Marchioness"],
+        "detail": "The most influential aristocratic class beneath the royal family. Appointment requires the direct approval of the reigning King or Queen. All three appear in the store posts with prices, which are the figures in conflict noted above."
+      },
+      {
+        "name": "Lesser Nobility",
+        "titles": ["Count / Countess", "Viscount / Viscountess", "Baron / Baroness"],
+        "detail": "The foundation of the aristocratic class and the pathway into the noble hierarchy. The wiki states these titles do not require royal approval and may be obtained directly through the BlackArchive Store."
+      }
+    ],
+    "integration": [
+      "Noble Titles are official positions within the world's political and social structure and are acknowledged throughout BlackArchive's lore.",
+      "Kings and Queens may incorporate nobles into courts, councils, diplomatic missions, military commands, ceremonies, and kingdom events.",
+      "Noble Titles may be used in official ceremonies, roleplay events, diplomatic functions, and kingdom administration.",
+      "Kingdoms may establish additional customs, responsibilities, and privileges for title holders at their discretion."
+    ]
+  },
+  "tiers": [
+    {
+      "rank": 1,
+      "slug": "baron",
+      "name": "Baron / Baroness",
+      "group": "Lesser Nobility",
+      "subtitle": "The First Step Into the Nobility",
+      "postedPrice": 150,
+      "announcementPrice": 150,
+      "privileges": [
+        "[Baron] / [Baroness] prefix",
+        "Official Lesser Nobility status",
+        "Recognition within kingdom hierarchies",
+        "Eligibility for future noble advancement",
+        "Listed among the realm's nobility"
+      ],
+      "benefits": [
+        "Priority consideration for future court appointments",
+        "Eligibility for High Noble recommendation",
+        "Access to noble-exclusive events and activities",
+        "Noble recognition across the realm"
+      ],
+      "perks": {
+        "inherits": null,
+        "chatColors": "Chat Colors 1 to 5 (on GUI)",
+        "commands": ["/hat", "/workbench", "/afk", "/recipe", "/chatcolor"],
+        "vaults": "+2 PlayerVaults (3 total)"
+      },
+      "rewards": [
+        "20,000 In-Game Money",
+        "10,000 Kingdom Resourcepoints",
+        "2x Common",
+        "5x Uncommon Keys"
+      ],
+      "sourceUrl": "https://discord.com/channels/947166375573598298/1577328573872611368/1577328762494918801"
+    },
+    {
+      "rank": 2,
+      "slug": "viscount",
+      "name": "Viscount / Viscountess",
+      "group": "Lesser Nobility",
+      "subtitle": "An Esteemed Rank Within the Lesser Nobility",
+      "postedPrice": 250,
+      "announcementPrice": 250,
+      "privileges": [
+        "[Viscount] / [Viscountess] prefix",
+        "Official Lesser Nobility status",
+        "Recognition within kingdom hierarchies",
+        "Eligibility for future noble advancement",
+        "Listed among the realm's nobility"
+      ],
+      "benefits": [
+        "Priority consideration for future court appointments",
+        "Eligibility for High Noble recommendation",
+        "Access to noble-exclusive events and activities",
+        "Greater influence within the realm's noble society"
+      ],
+      "perks": {
+        "inherits": "Baron / Baroness perks",
+        "chatColors": "Chat Colors 5 to 10 (on GUI)",
+        "commands": ["/ignore", "/near", "/anvil", "/itemdb", "/itemname", "/nick", "/crawl"],
+        "vaults": "+2 PlayerVaults (5 total)"
+      },
+      "rewards": [
+        "45,000 In-Game Money",
+        "20,000 Kingdom Resourcepoints",
+        "5x Common",
+        "10x Uncommon Keys"
+      ],
+      "sourceUrl": "https://discord.com/channels/947166375573598298/1577328573872611368/1577328975099859076"
+    },
+    {
+      "rank": 3,
+      "slug": "count",
+      "name": "Count / Countess",
+      "group": "Lesser Nobility",
+      "subtitle": "The Pinnacle of the Lesser Nobility",
+      "postedPrice": 350,
+      "announcementPrice": 350,
+      "privileges": [
+        "[Count] / [Countess] prefix",
+        "Official Lesser Nobility status",
+        "Recognition within kingdom hierarchies",
+        "Highest standing within the Lesser Nobility",
+        "Eligibility for future advancement into the High Nobility",
+        "Listed among the realm's most distinguished noble houses",
+        "Listed among the realm's nobility"
+      ],
+      "benefits": [
+        "Recognition as a senior member of the Lesser Nobility",
+        "Priority consideration for future court appointments",
+        "Access to noble-exclusive events and activities",
+        "Greater influence within the realm's noble society"
+      ],
+      "perks": {
+        "inherits": "Viscount / Viscountess perks",
+        "chatColors": "All available regular chat colors",
+        "commands": ["/back", "/bellyflop"],
+        "vaults": "+5 PlayerVaults (10 total)"
+      },
+      "rewards": [
+        "70,000 In-Game Money",
+        "30,000 Kingdom Resourcepoints",
+        "10x Common",
+        "15x Uncommon Keys",
+        "5x Crownfall Keys",
+        "1x Conqueror Key"
+      ],
+      "sourceUrl": "https://discord.com/channels/947166375573598298/1577328573872611368/1577329198350074018"
+    },
+    {
+      "rank": 4,
+      "slug": "marquess",
+      "name": "Marquess / Marchioness",
+      "group": "High Nobility",
+      "subtitle": "The Vanguard of the High Nobility",
+      "postedPrice": 500,
+      "announcementPrice": 450,
+      "privileges": [
+        "[Marquess] / [Marchioness] prefix",
+        "Official High Nobility status",
+        "Recognition within kingdom hierarchies",
+        "Vanguard standing within the High Nobility",
+        "Eligibility for future noble advancement",
+        "Listed among the realm's High Noble Houses",
+        "Elevated authority within royal and noble circles"
+      ],
+      "benefits": [
+        "Recognition as a member of the High Nobility",
+        "High priority for royal court appointments and advisory roles",
+        "VIP access to noble-exclusive events and High Council gatherings",
+        "Substantial influence over realm affairs and noble society"
+      ],
+      "perks": {
+        "inherits": "All Count / Countess perks",
+        "chatColors": "Included with inherited perks",
+        "commands": ["/spin", "/smithingtable", "/cartography", "/loom"],
+        "vaults": "+3 PlayerVaults (13 total)"
+      },
+      "rewards": [
+        "100,000 In-Game Money",
+        "50,000 Kingdom Resourcepoints",
+        "15x Common Keys",
+        "20x Uncommon Keys",
+        "10x Crownfall Keys",
+        "3x Conqueror Keys"
+      ],
+      "sourceUrl": "https://discord.com/channels/947166375573598298/1577328573872611368/1577337364022435961"
+    },
+    {
+      "rank": 5,
+      "slug": "duke",
+      "name": "Duke / Duchess",
+      "group": "High Nobility",
+      "subtitle": "The Sovereign Pillars of the High Nobility",
+      "postedPrice": 650,
+      "announcementPrice": 550,
+      "privileges": [
+        "[Duke] / [Duchess] prefix",
+        "Prestigious Upper High Nobility status",
+        "Paramount recognition within kingdom hierarchies",
+        "Sovereign-tier standing within the High Nobility",
+        "Eligibility for future advancement to Grand Duke / Grand Duchess",
+        "Listed among the realm's most powerful noble houses",
+        "Direct advisory voice within royal and High Court circles"
+      ],
+      "benefits": [
+        "Recognition as a senior pillar of the High Nobility",
+        "Top priority for royal court appointments and High Council seats",
+        "Exclusive royal-tier invitations to realm summits and galas",
+        "Commanding influence over kingdom politics and noble society"
+      ],
+      "perks": {
+        "inherits": "All Marquess / Marchioness perks",
+        "chatColors": "Included with inherited perks",
+        "commands": ["/grindstone", "/stonecutter", "/disposal"],
+        "vaults": "+2 PlayerVaults (15 total)"
+      },
+      "rewards": [
+        "125,000 In-Game Money",
+        "80,000 Kingdom Resourcepoints",
+        "20x Common Keys",
+        "25x Uncommon Keys",
+        "13x Crownfall Keys",
+        "5x Conqueror Keys",
+        "2x Prestige or Collector Keys"
+      ],
+      "sourceUrl": "https://discord.com/channels/947166375573598298/1577328573872611368/1577338066073428038"
+    },
+    {
+      "rank": 6,
+      "slug": "grand-duke",
+      "name": "Grand Duke / Grand Duchess",
+      "group": "High Nobility",
+      "subtitle": "The Supreme Apex of the High Nobility",
+      "postedPrice": 800,
+      "announcementPrice": 700,
+      "privileges": [
+        "[GrandDuke] / [GrandDuchess] prefix",
+        "Supreme Apex High Nobility status",
+        "Unrivaled recognition across all kingdom hierarchies",
+        "Sovereign-adjacent authority and royal court distinction",
+        "Direct counsel and peer standing alongside royal leadership"
+      ],
+      "benefits": [
+        "Recognition as the highest-ranking noble in the realm",
+        "Guaranteed eligibility for premier royal court and High Council appointments",
+        "All-access royal-tier invitations to every realm summit, banquet, and event",
+        "Absolute influence over kingdom affairs, alliances, and noble society"
+      ],
+      "perks": {
+        "inherits": "All Duke / Duchess perks",
+        "chatColors": "Included with inherited perks",
+        "commands": ["/condense", "/near", "/smelt"],
+        "vaults": "+4 PlayerVaults (20 total)"
+      },
+      "rewards": [
+        "150,000 In-Game Money",
+        "150,000 Kingdom Resourcepoints",
+        "25x Common Keys",
+        "30x Uncommon Keys",
+        "15x Crownfall Keys",
+        "7x Conqueror Keys",
+        "2x Prestige or Collector Keys",
+        "1x Basic Key"
+      ],
+      "sourceUrl": "https://discord.com/channels/947166375573598298/1577328573872611368/1577339041425395905"
+    }
+  ],
+  "timeLimited": {
+    "intro": "The time-limited store forum and the 12 December 2026 newspaper announcement also list limited cosmetic offers. The forum posts contain internal date and naming inconsistencies, so the dates below are recorded with that warning rather than treated as settled.",
+    "warning": "Dates, names, and descriptions in the official time-limited threads conflict internally. Curse of the Duskborn Dragonlord is dated both 6 December 2026 to 6 January 2027 and 12 December 2026 to 12 January 2027. Veil of the Transcendent Wind is dated both 17 December 2025 to 18 January 2026 and 12 December 2026 to 12 January 2026. The 12 December announcement calls the Curse offer by a slightly different name and lists Christmas Cosmetics with no forum thread. Confirm availability in the ticket channel before ordering.",
+    "offers": [
+      {
+        "name": "Curse of the Duskborn Dragonlord",
+        "type": "Time-limited cosmetic",
+        "price": 450,
+        "listedDates": "6 December 2026 to 6 January 2027 (header); 12 December 2026 to 12 January 2027 (availability block)",
+        "summary": "A cosmetic bundle described in the thread as including Cursed Duskborn Wings, cosmetic armor and weapons, and wing skills. The thread is titled Curse of the Duskborn Dragonlord; the newspaper announcement calls it Curse of the Duskborn Lord.",
+        "sourceUrl": "https://discord.com/channels/947166375573598298/1581277906884235274/1581277906884235274"
+      },
+      {
+        "name": "Veil of the Transcendent Wind",
+        "type": "Time-limited cosmetic",
+        "price": 450,
+        "listedDates": "17 December 2025 to 18 January 2026 (header); 12 December 2026 to 12 January 2026 (availability block)",
+        "summary": "A celestial cosmetic bundle described in the thread as including Transcendent Wind Wings, cosmetic armor and tools, and wing skills.",
+        "sourceUrl": "https://discord.com/channels/947166375573598298/1581277467379761342/1581277467379761342"
+      },
+      {
+        "name": "Christmas Cosmetics (Seasonal)",
+        "type": "Seasonal cosmetic",
+        "price": 350,
+        "listedDates": "December exclusive, per the 12 December 2026 newspaper announcement; no separate forum thread was found.",
+        "summary": "Listed in the 12 December 2026 announcement as a December exclusive seasonal cosmetic offer.",
+        "sourceUrl": "https://discord.com/channels/947166375573598298/947166375972048917/1581278269158989965"
+      }
+    ]
+  },
+  "disclaimers": [
+    "Prices are shown in Philippine pesos (PHP) exactly as published in the official Discord.",
+    "This page does not process payments and has no checkout. Purchases happen only inside the official BlackArchive Discord through the channels named above.",
+    "Titles are digital perks and lore positions, not real-world aristocratic status or investment. Benefits, commands, keys, and rewards are subject to server operation and staff policy.",
+    "Noble title holders must follow the realm's laws and noble conduct policies. Monarchs may revoke titles for violations.",
+    "Confirm current prices, inclusions, and availability with BlackArchive staff before paying. The High Nobility price discrepancy is unresolved in the official sources reviewed on 23 December 2026."
+  ]
+}

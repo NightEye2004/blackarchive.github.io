@@ -1,0 +1,101 @@
+{
+  "slug": "frosthearth",
+  "name": "Kingdom of Frosthearth",
+  "shortName": "Frosthearth",
+  "house": null,
+  "status": "current",
+  "statusLabel": "Current kingdom",
+  "act": "Act II realm",
+  "order": 4,
+  "realm": "The Reforged West",
+  "accent": "#8fc9e0",
+  "accentSoft": "#d8eff7",
+  "accentDeep": "#132a35",
+  "summary": "Born from the ruins of Hushpierre and the fires of the Cold Revolution, Frosthearth is the western kingdom of strength, resilience, and the black wolf.",
+  "motto": null,
+  "mottoSource": null,
+  "overview": [
+    "Frosthearth was born from the ruins of another kingdom. When Hushpierre's queen fled and its councils vanished, Merida Elswartz became the figure around whom the people gathered. She did not attempt to restore Hushpierre. She founded a new realm on strength, resilience, independence, and the protection of its people, taking the throne as Queen Alfreya.",
+    "The frozen western mountains that had once isolated Hushpierre became Frosthearth's greatest defensive advantage. Its people adapted to the brutal climate, its mines continued to provide valuable resources, and its military became the foundation on which the young kingdom meant to survive whatever came next. Unlike the other kingdoms, Frosthearth's ten years were years of rebirth: its infrastructure was still developing, its institutions were still being strengthened, and its people were still defining what their kingdom would become."
+  ],
+  "pullQuote": "Queen Alfreya's answer to the prophecy was therefore not hidden knowledge, ancient communion, or invention. It was preparation.",
+  "profile": null,
+  "profileNote": "Frosthearth has no separate kingdom profile thread or lore archive entry in the official Discord as of 23 December 2026. Everything on this page comes from the Act II narrative and the server's kingdom banner artwork.",
+  "history": [
+    {
+      "heading": "The Cold Revolution",
+      "paragraphs": [
+        "Long before the fall of Hushpierre, the noble House Elswartz was known for producing knights and commanders. Among them was Merida Elswartz, a gifted heir whose skill with the sword showed itself early. She entered the Academy alongside the heirs and representatives of the Four Great Houses, carrying the expectations of a family that had long served Hushpierre.",
+        "When Hushpierre established itself in the frozen western mountains, Merida expected her family's contributions to earn her a place in the new order. Instead she was pushed aside, and the noble status she believed her family had earned was never granted. Merida became a peasant within the very kingdom her family had helped defend. Dissatisfaction grew into a revolutionary movement. What began as unrest became the Cold Revolution, and the revolution succeeded."
+      ]
+    },
+    {
+      "heading": "A Kingdom Founded on Strength",
+      "paragraphs": [
+        "After Hushpierre's queen disappeared with the old councils, Merida became the people's figurehead. She did not attempt to restore the fallen kingdom. She built something new: a realm founded on strength, resilience, independence, and the protection of its people. Merida Elswartz took the throne as Queen Alfreya.",
+        "The black wolf upon Frosthearth's banner came to embody the kingdom's character. It stood for independence, survival, courage, and the willingness to defend one's own. The mountains became a shield, the mines a source of strength, and the military the foundation of the young realm."
+      ]
+    },
+    {
+      "heading": "Years of Rebirth",
+      "paragraphs": [
+        "While older kingdoms looked to hidden knowledge, ancient communion, or invention for an answer to the broken world, Frosthearth's answer was preparation. Its infrastructure continued to develop, its institutions were still being strengthened, and its people were still deciding what their new kingdom would become."
+      ]
+    },
+    {
+      "heading": "The Descendants in the West",
+      "paragraphs": [
+        "In the western mountains, Frosthearth's patrols found strange tracks, and hunters reported unknown creatures. A remote settlement was attacked by something with corrupted characteristics far beyond the Zone's expected reach. Soldiers expecting ordinary corrupted mobs found creatures that lured them away from fortified positions and retreated when injured. Some of those creatures were found weeks later with different physical characteristics.",
+        "Of the four kingdoms of Sepherune, Frosthearth saw an enemy that would eventually test every defence it had spent ten years building."
+      ]
+    }
+  ],
+  "culture": [
+    "Act II describes Frosthearth's character through strength, discipline, resilience, independence, courage, and the protection of one's own. Its people are described as still forging a new identity after the Cold Revolution.",
+    "The kingdom's remaining public detail is sparse: no full profile, court list, or lore archive entry has been published in the official Discord. The page records only what the Act II narrative and banner artwork establish."
+  ],
+  "figures": [
+    {
+      "name": "Queen Alfreya",
+      "role": "Founder and reigning Queen",
+      "description": "Born Merida Elswartz of House Elswartz, a gifted swordswoman pushed aside by the old Hushpierre order. She led the Cold Revolution, refused to restore Hushpierre, and founded Frosthearth on strength, resilience, independence, and protection of its people.",
+      "portrayer": "Not named in the Act II Discord text"
+    }
+  ],
+  "locations": [
+    { "name": "Frozen western mountains", "description": "The former lands of Hushpierre, turned by Frosthearth into a defensive advantage." },
+    { "name": "Western mines", "description": "The resource base inherited from the mountains and continued under the new kingdom." },
+    { "name": "Frosthearth fortifications", "description": "Defensive works built or strengthened over the kingdom's first ten years." },
+    { "name": "Remote western settlement", "description": "An unnamed settlement attacked by a corrupted creature from beyond the expected reach of the Zone." }
+  ],
+  "heraldry": {
+    "symbol": "A black wolf upon Frosthearth's banner.",
+    "crestImage": null,
+    "crestAlt": null,
+    "bannerImage": "/images/kingdoms/frosthearth-banner.png",
+    "bannerAlt": "Frosthearth kingdom banner showing a snowbound mountain citadel and a white wolf crest in black, silver, and gold, with the name Frosthearth and a ruler line naming Queen Alfreya",
+    "cityImage": "/images/kingdoms/frosthearth-citadel.webp",
+    "cityAlt": "Frosthearth citadel vista from the kingdom's long banner artwork: a dark frozen castle with waterfalls beneath hanging icicles and snow",
+    "colors": ["Black", "Silver", "Frost white", "Cold gold"],
+    "notes": [
+      "No Frosthearth crest was published in the official Discord. The banner image is part of the server's in-game map-wall artwork, reconstructed for this archive. The Discord narrative confirms the black wolf as the kingdom's banner symbol.",
+      "The banner artwork credits a portrait artist and includes a ruler line naming Queen Alfreya; the additional surname in the artwork is not reliably legible and is not used on this page. Act II names the founder as Merida Elswartz, who took the throne as Queen Alfreya."
+    ]
+  },
+  "recordNotes": [
+    "Frosthearth is canon in Act II and appears in the server's map-wall banner artwork, but it has no kingdom forum profile, lore archive thread, or crest image in the Discord sources reviewed on 23 December 2026.",
+    "The relationship between the in-lore rise of Frosthearth and the administrative disbandment of Hushpierre in August 2026 is not explained in the sources."
+  ],
+  "gaps": [
+    "Full kingdom profile and lore archive entry",
+    "Official crest",
+    "Formal colours beyond the black wolf and banner artwork",
+    "Capital, population, and exact founding date",
+    "Monarch's portrayer and full court",
+    "Official tagline and motto"
+  ],
+  "sources": [
+    { "label": "ACT II: Descendants of the Withered Rose (Frosthearth's founding)", "url": "https://discord.com/channels/947166375573598298/1560311689461637170/1560314764171812906" },
+    { "label": "ACT II: The ten-year summary", "url": "https://discord.com/channels/947166375573598298/1560311689461637170/1560316784316256317" }
+  ]
+}

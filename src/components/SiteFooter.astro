@@ -1,0 +1,66 @@
+---
+import BrandMark from '@/components/BrandMark.astro';
+import { site } from '@/lib/site';
+import { url } from '@/lib/url';
+
+const year = 2026;
+const discord = site.links.discord;
+---
+
+<footer class="site-footer">
+  <div class="shell shell--wide">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href={url('/')}>
+          <BrandMark class="brand__mark" />
+          <span class="brand__text">
+            <span class="brand__name">BLACKARCHIVE</span>
+            <span class="brand__sub">Fantasy Roleplay Archive</span>
+          </span>
+        </a>
+        <p>
+          A living record of the realm: its kingdoms and their rivalries, its mechanics and
+          cosmetics, and the rules that keep the chronicle worth writing.
+        </p>
+      </div>
+
+      <nav class="footer-col" aria-label="Archive">
+        <h2>Archive</h2>
+        <ul>
+          <li><a href={url('/kingdoms/')}>Kingdoms</a></li>
+          <li><a href={url('/wiki/')}>Wiki</a></li>
+          <li><a href={url('/cosmetics/')}>Cosmetics</a></li>
+          <li><a href={url('/news/')}>Chronicle</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Community">
+        <h2>Community</h2>
+        <ul>
+          <li><a href={discord} target="_blank" rel="noopener noreferrer">Discord server</a></li>
+          <li><a href={url('/voting/')}>Vote for BlackArchive</a></li>
+          <li><a href={url('/ranks/')}>Noble Titles</a></li>
+          <li><a href={url('/#join')}>How to join</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Reference">
+        <h2>Reference</h2>
+        <ul>
+          <li><a href={url('/rules/')}>Rules and conduct</a></li>
+          <li><a href={url('/wiki/faq/')}>Frequently asked questions</a></li>
+          <li><a href={url('/wiki/getting-started/')}>Getting started</a></li>
+          <li><a href={url('/wiki/sources-and-verification/')}>Sources and verification</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© {year} BlackArchive. Built as a static community archive. Not affiliated with Mojang Studios or Microsoft.</p>
+      <p>
+        Facts reviewed {site.reviewed} from the live server and official Discord.
+        <a href={url('/wiki/sources-and-verification/')}>How this archive is verified</a>.
+      </p>
+    </div>
+  </div>
+</footer>

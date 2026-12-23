@@ -1,0 +1,116 @@
+{
+  "slug": "arcania",
+  "name": "Kingdom of Arcania",
+  "shortName": "Arcania",
+  "house": "House Arcania",
+  "status": "current",
+  "statusLabel": "Current kingdom",
+  "act": "Act II realm",
+  "order": 3,
+  "realm": "The South",
+  "accent": "#5f95ef",
+  "accentSoft": "#c9deff",
+  "accentDeep": "#12213d",
+  "summary": "The southern kingdom of inventors, obsidian spires, and steam-powered drills driven to engineer a path into the Black Archive.",
+  "motto": "Where innovation ascends, and legacy endures.",
+  "mottoSource": "Displayed on the official kingdom banner artwork",
+  "overview": [
+    "Arcania is the southern realm of bold invention. Misty canyons, deep chasms, volcanic glass fields, and vast cave systems define its landscape, while obsidian spires and shadow-filled valleys stand above bioluminescent fungi and hidden workshops. Its people celebrate invention, experimentation, and progress, and their festivals often feature fireworks, mechanical displays, and public demonstrations of new creations.",
+    "A monarchy draws strong support from guilds of engineers, scholars, and inventors, and innovation is encouraged even when risky. In the tenth year after the rise of the kingdoms, that appetite for risk turned toward the Descendants: what began as a scientific mystery became a race to build a way into the Corrupted Zone before the creatures evolved beyond reach."
+  ],
+  "pullQuote": "Arcania was no longer racing merely toward knowledge. It was racing against evolution.",
+  "profile": {
+    "location": "Southern volcanic ridges and golden deserts",
+    "climate": "Misty canyons, deep chasms, volcanic glass fields, and vast underground cave systems. Dimmer sunlight, frequent fog, and cooler temperatures.",
+    "capital": "Not recorded. The official profile lists the capital as N/A.",
+    "highlights": [
+      { "name": "Obsidian spires", "description": "Towering spires and deep ravines." },
+      { "name": "Cave networks", "description": "Extensive cave systems suited to hiding secrets and workshops." },
+      { "name": "Bioluminescent fungi", "description": "Glowing growths in shadow-filled valleys." },
+      { "name": "Mechanical festivals", "description": "Public celebrations of invention with fireworks, mechanical displays, and demonstrations." }
+    ],
+    "culture": "Bold, innovative, and energetic. Invention, experimentation, and progress are celebrated. Festivals often involve fireworks, mechanical displays, and public demonstrations of new creations.",
+    "governance": "Monarchy with strong support from guilds of engineers, scholars, and inventors. Innovation is encouraged, even if risky.",
+    "strengths": [
+      "Cutting-edge technology and experimental Arcane engineering",
+      "High creativity and adaptability",
+      "Powerful industrial and military production capacity",
+      "Charismatic leadership that inspires loyalty"
+    ],
+    "weaknesses": [
+      "Tendency toward recklessness and over-ambition",
+      "Occasional catastrophic failures from untested experiments",
+      "Resource-heavy, requiring constant mining and trade"
+    ],
+    "currentFocus": "Constructing giant steam-powered drills and experimental machines to physically breach the Corrupted Zone and reach the Black Archive.",
+    "values": ["Innovation", "Fire", "Boldness", "Invention", "Ambition"]
+  },
+  "history": [
+    {
+      "heading": "The Southern House",
+      "paragraphs": [
+        "Von Theodore Arcania was one of the four heirs of the Four Great Houses trained together by Magnus in the lower chambers of the Black Archive. After the First Requiem and the execution of Magnus, the old kingdom of Alcnaria broke apart and the Four Houses claimed their own realms.",
+        "Arcania rose in the South, bold, experimental, and hungry to reclaim the power of the past. Its guilds of engineers, scholars, and inventors became the engine of the realm."
+      ]
+    },
+    {
+      "heading": "Engineering the Impossible",
+      "paragraphs": [
+        "The original steam-powered drills were designed to penetrate the outskirts of the Corrupted Zone. When reports of the Descendants reached the South, Arcania treated them as both a threat and an unprecedented scientific mystery.",
+        "Engineers studied the creatures' physical traits. Researchers examined whether environment influenced their mutations, noting that creatures from volcanic regions endured extreme heat while underground ones were suited to darkness. The massive drills were reinforced and redesigned."
+      ]
+    },
+    {
+      "heading": "Racing Against Evolution",
+      "paragraphs": [
+        "King Von Theodore Arcania believed that waiting for the corruption to reveal its secrets could lose the chance to stop it. If the path to the Black Archive could not be understood, it would be engineered.",
+        "Arcania was no longer racing merely toward knowledge. It was racing against evolution."
+      ]
+    }
+  ],
+  "culture": [
+    "Arcania celebrates the maker. Guilds of engineers, scholars, and inventors stand beside the monarchy, and public festivals turn new machines into spectacle.",
+    "The same drive that produces extraordinary technology also produces risk: over-ambition, untested experiments, and a hunger for resources that keeps the mines and trade routes busy."
+  ],
+  "figures": [
+    {
+      "name": "King Von Theodore Arcania",
+      "role": "First Ruler",
+      "description": "First ruler of the Kingdom of Arcania. Trained under Magnus with the other heirs, he leads the southern guilds and has staked the kingdom's response to the Descendants on engineering a route into the Corrupted Zone.",
+      "portrayer": "MGVMcUncle \"tito\" (@MGVmcUncle)"
+    }
+  ],
+  "locations": [
+    { "name": "Obsidian spires and ravines", "description": "Towering dark stone formations above misty canyons and deep chasms." },
+    { "name": "Cave networks and underground workshops", "description": "Extensive cave systems that hide experiments, workshops, and secrets." },
+    { "name": "Bioluminescent valleys", "description": "Shadow-filled lowlands lit by glowing fungi." },
+    { "name": "Corrupted Zone outskirts", "description": "The frontier where Arcania's reinforced steam drills are meant to break through." }
+  ],
+  "heraldry": {
+    "symbol": "A rising flame shaped like an open book on a crimson and gold field.",
+    "crestImage": "/images/kingdoms/arcania-crest.webp",
+    "crestAlt": "Arcania crest: an open book with blue flames rising from its pages on a dark blue starry shield, beneath an alchemical diamond and a gold crown",
+    "bannerImage": "/images/kingdoms/arcania-banner.png",
+    "bannerAlt": "Arcania kingdom banner showing a mountain citadel above a blue-flamed book crest on a dark blue and gold field, with the motto, King Von Theodore Arcania, and portrait credit to MGVMcUncle",
+    "cityImage": "/images/kingdoms/arcania-citadel.webp",
+    "cityAlt": "Arcania citadel vista from the kingdom's long banner artwork: a tall blue-black spire city beneath a sunlit clouded sky, framed by a jewelled crown",
+    "colors": ["Royal blue", "Gold", "Arcane flame blue", "Crimson (written symbol)"],
+    "notes": [
+      "The written symbol describes a crimson and gold field with a rising flame shaped like an open book. The official crest and banner artwork show a dark blue starry field and blue flames rising from an open book. Both are official; the discrepancy is unresolved."
+    ]
+  },
+  "recordNotes": [
+    "Arcania's written symbol and crest artwork disagree on field and flame colours. The page displays the official crest and banner while recording the written description word for word."
+  ],
+  "gaps": [
+    "Capital (listed as N/A)",
+    "Second ruler (listed as N/A)",
+    "Official tagline",
+    "Founding date and population"
+  ],
+  "sources": [
+    { "label": "Kingdom of Arcania profile", "url": "https://discord.com/channels/947166375573598298/1519356692762988544/1519356692762988544" },
+    { "label": "ACT I: The Rise of Kingdoms", "url": "https://discord.com/channels/947166375573598298/1519351385068535890/1519354286302298262" },
+    { "label": "ACT II: Descendants of the Withered Rose", "url": "https://discord.com/channels/947166375573598298/1560311689461637170/1560314764171812906" }
+  ]
+}

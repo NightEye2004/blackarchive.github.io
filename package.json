@@ -1,0 +1,34 @@
+{
+  "name": "blackarchive-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Official website for the BlackArchive Minecraft fantasy roleplay server",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "qa": "node scripts/qa.mjs && node scripts/qa-browser.mjs",
+    "qa:static": "node scripts/qa.mjs",
+    "qa:browser": "node scripts/qa-browser.mjs",
+    "qa:visual": "node scripts/visual-audit.mjs",
+    "sync:cosmetics": "node scripts/sync-cosmetics.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/cinzel": "^5.3.1",
+    "@fontsource-variable/cormorant-garamond": "^5.3.1",
+    "@fontsource/spectral": "^5.2.8",
+    "astro": "^7.5.3",
+    "gray-matter": "^4.0.3",
+    "marked": "^18.4.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.66.1",
+    "typescript": "^5.9.3"
+  }
+}

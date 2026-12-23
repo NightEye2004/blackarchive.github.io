@@ -1,0 +1,47 @@
+[
+  {
+    "id": "getting-started",
+    "name": "Getting Started",
+    "description": "Your first hour in the realm: connecting, choosing a path, and finding your footing."
+  },
+  {
+    "id": "server-guide",
+    "name": "Server Guide",
+    "description": "How the world is organised and how everyday play works."
+  },
+  {
+    "id": "gameplay-systems",
+    "name": "Gameplay Systems",
+    "description": "Kingdoms, skills, custom gear, bosses, events, economy, and voting."
+  },
+  {
+    "id": "kingdoms",
+    "name": "Kingdoms",
+    "description": "The realms, their chronicles, and the politics between them."
+  },
+  {
+    "id": "ranks",
+    "name": "Ranks",
+    "description": "Noble titles and how the Noble Titles Store works."
+  },
+  {
+    "id": "cosmetics",
+    "name": "Cosmetics",
+    "description": "Wardrobe items, wings, and how to browse the cosmetics catalogue."
+  },
+  {
+    "id": "rules",
+    "name": "Rules",
+    "description": "The covenant of conduct, roleplay expectations, and enforcement."
+  },
+  {
+    "id": "faq",
+    "name": "Frequently Asked Questions",
+    "description": "Direct answers to the questions new and returning players ask most."
+  },
+  {
+    "id": "reference",
+    "name": "Archive Notes",
+    "description": "Editorial standards, sources, and how this archive handles missing information."
+  }
+]
