@@ -19,7 +19,7 @@ A Minecraft fantasy roleplay server set on the continent of Sepherune. Its offic
 
 ### What version and address do I need?
 
-BlackArchive runs **Minecraft 1.21.11**. The Java address is `play.blackarchive.fun`, with `blackarchive.usga.me` as an alternate. Bedrock players use `play.blackarchive.fun` on port **12009**.
+BlackArchive runs **Minecraft 1.21.11**. The Java address is `play.blackarchive.fun`, with `blackarchive.usga.me` as an alternate. Bedrock players use `play.blackarchive.fun` on port **18984**.
 
 ### Is it Java only?
 

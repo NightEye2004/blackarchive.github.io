@@ -17,13 +17,13 @@ BlackArchive runs one shared world for Java and Bedrock players. This page colle
 | --- | --- |
 | Java address | `play.blackarchive.fun` (alternate: `blackarchive.usga.me`) |
 | Bedrock address | `play.blackarchive.fun` (alternate: `blackarchive.usga.me`) |
-| Bedrock port | `12009` |
+| Bedrock port | `18984` |
 | Minecraft version | `1.21.11` |
 | Server software | Purpur, running on Java 25 |
 | Player capacity | 50 players |
 | World difficulty | Hard in survival worlds; easier settings in event and minigame worlds |
 
-The public addresses and Bedrock port come from the official BlackArchive Discord information post. The version and capacity come from the server copy's configuration. The server list advertises Java compatibility from 1.8 to 1.21; the cleanest experience is a current 1.21.11 client.
+The public addresses come from the official BlackArchive Discord information post, and the Bedrock port is the server's current connection port. The version and capacity come from the server copy's configuration. The server list advertises Java compatibility from 1.8 to 1.21; the cleanest experience is a current 1.21.11 client.
 
 ## How each edition connects
 

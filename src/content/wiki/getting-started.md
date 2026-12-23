@@ -25,7 +25,7 @@ This guide takes you from opening Minecraft to standing on solid ground in the h
 | Edition | Address | Port | Notes |
 | --- | --- | --- | --- |
 | Java | `play.blackarchive.fun` | Default (25565) | Alternate address: `blackarchive.usga.me` |
-| Bedrock | `play.blackarchive.fun` | `12009` | Alternate address: `blackarchive.usga.me` |
+| Bedrock | `play.blackarchive.fun` | `18984` | Alternate address: `blackarchive.usga.me` |
 
 The server version is **Minecraft 1.21.11** on Purpur. ViaVersion and ViaBackwards are installed for Java clients, and the server list advertises 1.8 to 1.21 compatibility. For the cleanest experience, connect with a current 1.21.11 client. Bedrock players connect through Geyser and Floodgate.
 
